@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-25">
-<meta name="description" content="Du möchtest mit KiCad loslegen? Dieses externe Tutorial begleitet dich bei den ersten Schritten.">
+<meta name="dcterms.date" content="2026-11-30">
+<meta name="description" content="Vom KiCad-Projekt und Schaltplan bis zum Layout, DRC und den Fertigungsdaten für ein ETI-Nachtlicht.">
 
-<title>KiCad: Erste Schritte – KiCad Blog</title>
+<title>KiCad: Erste Schritte - Schaltplan und Leiterplatte – KiCad Blog</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,9 +78,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="KiCad: Erste Schritte – KiCad Blog">
-<meta property="og:description" content="Du möchtest mit KiCad loslegen? Dieses externe Tutorial begleitet dich bei den ersten Schritten.">
+<meta property="og:title" content="KiCad: Erste Schritte - Schaltplan und Leiterplatte – KiCad Blog">
+<meta property="og:description" content="Vom KiCad-Projekt und Schaltplan bis zum Layout, DRC und den Fertigungsdaten für ein ETI-Nachtlicht.">
+<meta property="og:image" content="https://alfred-hermes-bot.github.io/kicad-blog/posts/04-kicad-erste-schritte/images/titel.png">
 <meta property="og:site_name" content="KiCad Blog">
+<meta property="og:image:height" content="1300">
+<meta property="og:image:width" content="1100">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -119,25 +122,57 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#so-funktioniert-die-schaltung" id="toc-so-funktioniert-die-schaltung" class="nav-link active" data-scroll-target="#so-funktioniert-die-schaltung">So funktioniert die Schaltung</a></li>
+  <li><a href="#schritt-1-neues-projekt-anlegen" id="toc-schritt-1-neues-projekt-anlegen" class="nav-link" data-scroll-target="#schritt-1-neues-projekt-anlegen">Schritt 1: Neues Projekt anlegen</a></li>
+  <li><a href="#schritt-2-schaltplaneditor-öffnen" id="toc-schritt-2-schaltplaneditor-öffnen" class="nav-link" data-scroll-target="#schritt-2-schaltplaneditor-öffnen">Schritt 2: Schaltplaneditor öffnen</a></li>
+  <li><a href="#schritt-3-symbole-hinzufügen" id="toc-schritt-3-symbole-hinzufügen" class="nav-link" data-scroll-target="#schritt-3-symbole-hinzufügen">Schritt 3: Symbole hinzufügen</a></li>
+  <li><a href="#schritt-4-bauteile-anordnen" id="toc-schritt-4-bauteile-anordnen" class="nav-link" data-scroll-target="#schritt-4-bauteile-anordnen">Schritt 4: Bauteile anordnen</a></li>
+  <li><a href="#schritt-5-verdrahten" id="toc-schritt-5-verdrahten" class="nav-link" data-scroll-target="#schritt-5-verdrahten">Schritt 5: Verdrahten</a></li>
+  <li><a href="#schritt-6-netze-beschriften" id="toc-schritt-6-netze-beschriften" class="nav-link" data-scroll-target="#schritt-6-netze-beschriften">Schritt 6: Netze beschriften</a></li>
+  <li><a href="#schritt-7-werte-und-eigenschaften-eintragen" id="toc-schritt-7-werte-und-eigenschaften-eintragen" class="nav-link" data-scroll-target="#schritt-7-werte-und-eigenschaften-eintragen">Schritt 7: Werte und Eigenschaften eintragen</a></li>
+  <li><a href="#schritt-8-annotieren" id="toc-schritt-8-annotieren" class="nav-link" data-scroll-target="#schritt-8-annotieren">Schritt 8: Annotieren</a></li>
+  <li><a href="#schritt-9-footprints-zuweisen" id="toc-schritt-9-footprints-zuweisen" class="nav-link" data-scroll-target="#schritt-9-footprints-zuweisen">Schritt 9: Footprints zuweisen</a></li>
+  <li><a href="#schritt-10-elektrische-regeln-prüfen-erc" id="toc-schritt-10-elektrische-regeln-prüfen-erc" class="nav-link" data-scroll-target="#schritt-10-elektrische-regeln-prüfen-erc">Schritt 10: Elektrische Regeln prüfen (ERC)</a></li>
+  <li><a href="#ergebnis" id="toc-ergebnis" class="nav-link" data-scroll-target="#ergebnis">Ergebnis</a></li>
+  <li><a href="#leiterplatte-designen" id="toc-leiterplatte-designen" class="nav-link" data-scroll-target="#leiterplatte-designen">Leiterplatte designen</a></li>
+  <li><a href="#die-werkstatt-vorgaben" id="toc-die-werkstatt-vorgaben" class="nav-link" data-scroll-target="#die-werkstatt-vorgaben">Die Werkstatt-Vorgaben</a></li>
+  <li><a href="#schritt-1-leiterplatteneditor-öffnen" id="toc-schritt-1-leiterplatteneditor-öffnen" class="nav-link" data-scroll-target="#schritt-1-leiterplatteneditor-öffnen">Schritt 1: Leiterplatteneditor öffnen</a></li>
+  <li><a href="#schritt-2-platinenumriss-zeichnen" id="toc-schritt-2-platinenumriss-zeichnen" class="nav-link" data-scroll-target="#schritt-2-platinenumriss-zeichnen">Schritt 2: Platinenumriss zeichnen</a></li>
+  <li><a href="#schritt-3-platinenkonfiguration" id="toc-schritt-3-platinenkonfiguration" class="nav-link" data-scroll-target="#schritt-3-platinenkonfiguration">Schritt 3: Platinenkonfiguration</a></li>
+  <li><a href="#schritt-4-platine-aus-dem-schaltplan-aktualisieren" id="toc-schritt-4-platine-aus-dem-schaltplan-aktualisieren" class="nav-link" data-scroll-target="#schritt-4-platine-aus-dem-schaltplan-aktualisieren">Schritt 4: Platine aus dem Schaltplan aktualisieren</a></li>
+  <li><a href="#schritt-5-bauteile-platzieren" id="toc-schritt-5-bauteile-platzieren" class="nav-link" data-scroll-target="#schritt-5-bauteile-platzieren">Schritt 5: Bauteile platzieren</a></li>
+  <li><a href="#schritt-6-leiterbahnen-auf-der-unterseite-routen" id="toc-schritt-6-leiterbahnen-auf-der-unterseite-routen" class="nav-link" data-scroll-target="#schritt-6-leiterbahnen-auf-der-unterseite-routen">Schritt 6: Leiterbahnen auf der Unterseite routen</a></li>
+  <li><a href="#schritt-7-oberseite-routen-seitenwechsel-ohne-durchkontaktierung" id="toc-schritt-7-oberseite-routen-seitenwechsel-ohne-durchkontaktierung" class="nav-link" data-scroll-target="#schritt-7-oberseite-routen-seitenwechsel-ohne-durchkontaktierung">Schritt 7: Oberseite routen, Seitenwechsel ohne Durchkontaktierung</a></li>
+  <li><a href="#schritt-8-kupferlagen-einzeln-kontrollieren" id="toc-schritt-8-kupferlagen-einzeln-kontrollieren" class="nav-link" data-scroll-target="#schritt-8-kupferlagen-einzeln-kontrollieren">Schritt 8: Kupferlagen einzeln kontrollieren</a></li>
+  <li><a href="#schritt-9-designregeln-prüfen-drc" id="toc-schritt-9-designregeln-prüfen-drc" class="nav-link" data-scroll-target="#schritt-9-designregeln-prüfen-drc">Schritt 9: Designregeln prüfen (DRC)</a></li>
+  <li><a href="#schritt-10-3d-ansicht" id="toc-schritt-10-3d-ansicht" class="nav-link" data-scroll-target="#schritt-10-3d-ansicht">Schritt 10: 3D-Ansicht</a></li>
+  <li><a href="#schritt-11-fertigungsdaten-erzeugen" id="toc-schritt-11-fertigungsdaten-erzeugen" class="nav-link" data-scroll-target="#schritt-11-fertigungsdaten-erzeugen">Schritt 11: Fertigungsdaten erzeugen</a></li>
+  <li><a href="#schritt-12-der-nutzen" id="toc-schritt-12-der-nutzen" class="nav-link" data-scroll-target="#schritt-12-der-nutzen">Schritt 12: Der Nutzen</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/edit/main/posts/04-kicad-erste-schritte/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/blob/main/posts/04-kicad-erste-schritte/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">KiCad: Erste Schritte</h1>
+<h1 class="title">KiCad: Erste Schritte - Schaltplan und Leiterplatte</h1>
   <div class="quarto-categories">
-    <div class="quarto-category">Anleitung</div>
-    <div class="quarto-category">Einstieg</div>
     <div class="quarto-category">KiCad</div>
+    <div class="quarto-category">Nachtlicht</div>
+    <div class="quarto-category">Schaltplan</div>
+    <div class="quarto-category">Leiterplatte</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Du möchtest mit KiCad loslegen? Dieses externe Tutorial begleitet dich bei den ersten Schritten.
+    Vom KiCad-Projekt und Schaltplan bis zum Layout, DRC und den Fertigungsdaten für ein ETI-Nachtlicht.
   </div>
 </div>
 
@@ -148,7 +183,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 25, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -160,10 +195,722 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Du möchtest mit KiCad loslegen? Da es hier noch keine eigene Anleitung zu den ersten Schritten gibt, empfehlen wir dieses Tutorial:</p>
-<p><a href="https://www.build-electronic-circuits.com/kicad-tutorial/">KiCad-Tutorial: Erste Schritte mit KiCad</a></p>
+<p>In diesem Beitrag zeichnen wir den Schaltplan des ETI-Nachtlichts in KiCad. Am Ende haben wir einen geprüften Schaltplan, in dem jedes Bauteil schon weiß, welchen <strong>Footprint</strong> (Lötpads auf der Platine) es bekommt. Das ist die Grundlage für das Leiterplattenlayout weiter unten.</p>
+<section id="so-funktioniert-die-schaltung" class="level2">
+<h2 class="anchored" data-anchor-id="so-funktioniert-die-schaltung">So funktioniert die Schaltung</h2>
+<p>Bevor wir zeichnen, kurz zur Idee: <strong>R1 (47 kΩ)</strong> und der <strong>Fotowiderstand LDR1</strong> bilden einen Spannungsteiler an der Basis des Transistors <strong>Q1 (BC547B)</strong>.</p>
+<ul>
+<li><strong>Hell:</strong> Der LDR hat etwa 1 kΩ, die Basisspannung bleibt unter 0,1 V, Q1 sperrt, die LED ist aus.</li>
+<li><strong>Dunkel:</strong> Der LDR steigt über etwa 7 kΩ, die Basis erreicht 0,65 V, Q1 leitet und die LED leuchtet.</li>
+<li><strong>R2 (100 Ω)</strong> begrenzt den LED-Strom: (5 V − 3,1 V − 0,2 V) / 100 Ω ≈ <strong>17 mA</strong>.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ref.</th>
+<th>Bauteil</th>
+<th>Wert / Typ</th>
+<th>KiCad-Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J1</td>
+<td>USB-A-Stecker (Kupferkontakte auf der Platine)</td>
+<td>–</td>
+<td><code>Nachtlicht:USB_A_Platinenstecker</code> (Projektbibliothek)</td>
+</tr>
+<tr class="even">
+<td>R1</td>
+<td>Widerstand</td>
+<td>47 kΩ</td>
+<td><code>PCM_InHouse_Libary:R</code></td>
+</tr>
+<tr class="odd">
+<td>R2</td>
+<td>Widerstand</td>
+<td>100 Ω</td>
+<td><code>PCM_InHouse_Libary:R</code></td>
+</tr>
+<tr class="even">
+<td>LDR1</td>
+<td>Fotowiderstand</td>
+<td>GL5528</td>
+<td><code>Device:R_Photo</code> (KiCad-Standard)</td>
+</tr>
+<tr class="odd">
+<td>Q1</td>
+<td>NPN-Transistor</td>
+<td>BC547B (oder C)</td>
+<td><code>PCM_InHouse_Libary:BC547B</code></td>
+</tr>
+<tr class="even">
+<td>D1</td>
+<td>LED 5 mm</td>
+<td>warmweiß</td>
+<td><code>PCM_InHouse_Libary:LED</code></td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Versorgung</td>
+<td>+5 V und GND</td>
+<td><code>power:+5V</code>, <code>power:GND</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="schritt-1-neues-projekt-anlegen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-1-neues-projekt-anlegen">Schritt 1: Neues Projekt anlegen</h2>
+<p>Starte KiCad und wähle <strong>Datei → Neues Projekt</strong> (<kbd>Strg</kbd>+<kbd>N</kbd>). KiCad 10 zeigt zuerst die <strong>Projektvorlagenauswahl</strong>. Wähle die Schulvorlage <strong>InHouse</strong> und bestätige mit <strong>OK</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k02a_vorlagenauswahl.png" class="img-fluid figure-img"></p>
+<figcaption>Die Projektvorlagenauswahl. Die Vorlage „InHouse“ ist markiert, rechts steht ihre Beschreibung (HTL InHouse, Version 2.8).</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Die Vorlage InHouse
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die Vorlage kommt mit dem KiCad-Paket <strong>„HTL InHouse“</strong> (Plugin- und Content-Verwaltung). Sie bringt mit:</p>
+<ul>
+<li>das <strong>HTL-Schriftfeld</strong> mit Logo, Blattgröße A4, Firma „HTL Anichstrasse“,</li>
+<li>Designregeln für den Inhouse-Druck: Leiterbahn mindestens <strong>1,0 mm</strong>, Abstand <strong>0,5 mm</strong>, Bohrung <strong>0,8 mm</strong>,</li>
+<li>die Bibliotheken <strong>PCM_InHouse_Libary</strong> (Symbole, auch mit SPICE-Modellen) und <strong>PCM_InHouse_Libary_Footprints</strong> (Footprints mit 2-mm-Pads und 0,8-mm-Bohrung),</li>
+<li>ein Jobset, das Vorder- und Rückseite als PDF in den Ordner <code>export</code> schreibt.</li>
+</ul>
+<p>Fehlt „InHouse“ in der Liste: einmal den Leiterplatteneditor öffnen, das Paket legt die Vorlage dabei an.</p>
+</div>
+</div>
+<p>Danach kommt der Dateidialog <strong>„Neuer Projektordner“</strong>. Gib als Namen <code>ETI_Nachtlicht</code> ein und lass <strong>„Ein neues Verzeichnis für das Projekt erstellen“</strong> angehakt. So landen alle Dateien sauber in einem eigenen Ordner.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k02_neues_projekt.png" class="img-fluid figure-img"></p>
+<figcaption>Dateidialog „Neuer Projektordner“ mit dem Namen ETI_Nachtlicht.</figcaption>
+</figure>
+</div>
+<p>KiCad legt jetzt drei Dateien an: das Projekt (<code>.kicad_pro</code>), den Schaltplan (<code>.kicad_sch</code>) und die Leiterplatte (<code>.kicad_pcb</code>). Im Projektmanager links siehst du sie, rechts startest du die einzelnen Werkzeuge.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k01_projektmanager.png" class="img-fluid figure-img"></p>
+<figcaption>Der KiCad-Projektmanager mit dem Projekt ETI_Nachtlicht. In unserem Projekt liegen zusätzlich die eigene Footprint-Bibliothek <code>Nachtlicht.pretty</code>, die Symbolbibliothek <code>Nachtlicht.kicad_sym</code> und der Ordner <code>3dmodels</code>.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Eigene Bibliotheken im Projekt
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Widerstände, Transistor und LED kommen aus der <strong>InHouse-Bibliothek</strong>. Zwei Teile gibt es dort nicht: den <strong>USB-Platinenstecker</strong> (Symbol und Footprint) und den Footprint für den <strong>LDR</strong>. Die liegen in der kleinen Projektbibliothek <strong>Nachtlicht</strong> <em>im Projektordner</em> und sind in <code>fp-lib-table</code> und <code>sym-lib-table</code> eingetragen. So funktioniert das Projekt auf jedem Rechner, auf dem das Paket „HTL InHouse“ installiert ist.</p>
+</div>
+</div>
+</section>
+<section id="schritt-2-schaltplaneditor-öffnen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-2-schaltplaneditor-öffnen">Schritt 2: Schaltplaneditor öffnen</h2>
+<p>Klicke im Projektmanager auf <strong>Schaltplaneditor</strong>. Du siehst ein leeres A4-Blatt mit Schriftfeld rechts unten. Rechts ist die Werkzeugleiste zum Zeichnen, links die Anzeigeoptionen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k03_schaltplan_leer.png" class="img-fluid figure-img"></p>
+<figcaption>Leerer Schaltplan mit dem HTL-Schriftfeld aus der Vorlage. Titel, Revision und Datum füllst du über <strong>Datei → Seiteneinstellungen</strong> aus.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-3-symbole-hinzufügen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-3-symbole-hinzufügen">Schritt 3: Symbole hinzufügen</h2>
+<p>Drücke <kbd>A</kbd> (oder klicke rechts auf das Symbol mit dem Operationsverstärker). Es öffnet sich der Dialog <strong>„Symbol wählen“</strong>. Tippe oben den Namen ein, z. B. <code>BC547B</code>, und nimm den Treffer aus <strong>PCM_InHouse_Libary</strong>. Rechts siehst du eine Vorschau mit Pinnummern und dem passenden Footprint. Die InHouse-Symbole haben den Footprint schon eingetragen. Mit <strong>OK</strong> hängt das Symbol am Mauszeiger, ein Linksklick setzt es ab.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k05_symbol_bc547.png" class="img-fluid figure-img"></p>
+<figcaption>Symbolauswahl mit Suchbegriff BC547B aus der InHouse-Bibliothek, rechts die Vorschau mit Footprint <code>HTLinn_BJT_TO-92A-2</code>. Pin 1 = Kollektor, 2 = Basis, 3 = Emitter.</figcaption>
+</figure>
+</div>
+<p>Setze so alle Bauteile aus der Tabelle oben. Die Versorgungssymbole <code>+5V</code> und <code>GND</code> findest du am schnellsten mit <kbd>P</kbd> (Power-Symbol hinzufügen).</p>
+<p>Die wichtigsten Tasten beim Platzieren:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><kbd>A</kbd></td>
+<td>Symbol hinzufügen</td>
+</tr>
+<tr class="even">
+<td><kbd>P</kbd></td>
+<td>Versorgungssymbol (+5V, GND) hinzufügen</td>
+</tr>
+<tr class="odd">
+<td><kbd>R</kbd></td>
+<td>Drehen um 90°</td>
+</tr>
+<tr class="even">
+<td><kbd>X</kbd> / <kbd>Y</kbd></td>
+<td>Spiegeln</td>
+</tr>
+<tr class="odd">
+<td><kbd>M</kbd></td>
+<td>Verschieben (Verbindungen reißen ab)</td>
+</tr>
+<tr class="even">
+<td><kbd>G</kbd></td>
+<td>Ziehen (Verbindungen bleiben dran)</td>
+</tr>
+<tr class="odd">
+<td><kbd>E</kbd></td>
+<td>Eigenschaften bearbeiten</td>
+</tr>
+<tr class="even">
+<td><kbd>Entf</kbd></td>
+<td>Löschen</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="schritt-4-bauteile-anordnen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-4-bauteile-anordnen">Schritt 4: Bauteile anordnen</h2>
+<p>Ordne die Symbole so an, dass der Strom von <strong>oben (+5 V) nach unten (GND)</strong> fließt. Links der USB-Stecker, in der Mitte der Spannungsteiler R1/LDR1, rechts der Laststrang LED → R2 → Q1. So kann man den Plan später leicht lesen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k06_symbole_platziert.png" class="img-fluid figure-img"></p>
+<figcaption>Alle Symbole sind platziert, aber noch nicht verbunden.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-5-verdrahten" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-5-verdrahten">Schritt 5: Verdrahten</h2>
+<p>Drücke <kbd>W</kbd> (Leitung zeichnen) oder wähle rechts das Werkzeug mit der grünen Linie. Klicke auf das Pin-Ende (kleiner Kreis), auf jeden Knick und zum Schluss auf das Ziel-Pin. Ein Doppelklick oder <kbd>Esc</kbd> beendet die Leitung.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k09_draht_zeichnen.png" class="img-fluid figure-img"></p>
+<figcaption>Die Leitung von J1 Pin 1 (VBUS) wird gerade zu +5V gezogen. Die blaue Linie hängt noch am Mauszeiger.</figcaption>
+</figure>
+</div>
+<p>Wo drei Leitungen zusammenkommen, setzt KiCad automatisch einen <strong>Verbindungspunkt</strong> (grüner Punkt). Kreuzen sich zwei Leitungen ohne Punkt, sind sie <strong>nicht</strong> verbunden.</p>
+<p>Die Pins D− und D+ des USB-Steckers bleiben frei. Damit der Elektrische-Regeln-Check (Schritt 10) nicht meckert, setzt du dort mit <kbd>Q</kbd> ein <strong>Nicht-verbunden-Kreuz</strong> (blaues ×).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k07_verdrahtet.png" class="img-fluid figure-img"></p>
+<figcaption>Fertig verdrahtet. D− und D+ sind mit einem blauen × als absichtlich offen markiert.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-6-netze-beschriften" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-6-netze-beschriften">Schritt 6: Netze beschriften</h2>
+<p>Gib wichtigen Leitungen einen Namen: Drücke <kbd>L</kbd> (Label), tippe den Namen und setze das Label auf die Leitung. Wir nennen die Netze <code>BASIS</code>, <code>KOLLEKTOR</code> und <code>LED_K</code>. Diese Namen tauchen später im Leiterplatteneditor wieder auf und helfen beim Routen und Messen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k10_labels.png" class="img-fluid figure-img"></p>
+<figcaption>Schaltplan mit Netzlabels BASIS, KOLLEKTOR und LED_K.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-7-werte-und-eigenschaften-eintragen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-7-werte-und-eigenschaften-eintragen">Schritt 7: Werte und Eigenschaften eintragen</h2>
+<p>Fahre mit der Maus auf ein Bauteil und drücke <kbd>E</kbd>. Im Dialog <strong>Symboleigenschaften</strong> trägst du den <strong>Wert</strong> ein (z. B. <code>47k</code>) und, wenn du es schon weißt, den <strong>Footprint</strong>. Eigene Felder wie „Bauform“ kannst du mit <strong>+</strong> hinzufügen, sie landen später in der Stückliste.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k11_eigenschaften_r1.png" class="img-fluid figure-img"></p>
+<figcaption>Symboleigenschaften von R1: Wert 47k, Footprint <code>PCM_InHouse_Libary_Footprints:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code>.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>R1 ist mehr als ein Widerstand
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Unsere Platine ist zweiseitig, aber die Werkstatt hat <strong>keine Durchkontaktierung</strong>. R1 wird deshalb oben <strong>und</strong> unten gelötet und verbindet so die beiden Kupferseiten. Der Footprint ist derselbe wie bei R2, der Unterschied entsteht erst beim Löten. Mehr dazu im Abschnitt <strong>Leiterplatte designen</strong>.</p>
+</div>
+</div>
+</section>
+<section id="schritt-8-annotieren" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-8-annotieren">Schritt 8: Annotieren</h2>
+<p>Neue Symbole heißen zuerst <code>R?</code>, <code>Q?</code> usw. Unter <strong>Werkzeuge → Schaltplan annotieren</strong> vergibt KiCad automatisch Nummern (R1, R2, …). Lass die Voreinstellungen und klicke <strong>Annotieren</strong>. Der Transistor aus der InHouse-Bibliothek bekommt das Kürzel <strong>T</strong> (T1). In unserem Projekt heißt er aus älteren Unterlagen noch <strong>Q1</strong>, beides ist richtig.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k12_annotieren.png" class="img-fluid figure-img"></p>
+<figcaption>Dialog „Schaltplan annotieren“.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-9-footprints-zuweisen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-9-footprints-zuweisen">Schritt 9: Footprints zuweisen</h2>
+<p>Jedes Symbol braucht einen Footprint, also die Pads, die später auf die Platine kommen. Öffne <strong>Werkzeuge → Footprints zuweisen</strong>. Das Fenster heißt in KiCad 10 <strong>„Bauteilfootprints zuweisen“</strong>. Links wählst du die Bibliothek. Für R1, R2, Q1 und D1 ist das <strong>PCM_InHouse_Libary_Footprints</strong>, für J1 und LDR1 die Projektbibliothek <strong>Nachtlicht</strong>. In der Mitte wählst du das Bauteil, rechts per Doppelklick den passenden Footprint. Bei den InHouse-Symbolen ist er schon eingetragen, du prüfst hier also nur.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k13_footprints_zuweisen.png" class="img-fluid figure-img"></p>
+<figcaption>Footprint-Zuordnung. Links ist die Bibliothek „PCM_InHouse_Libary_Footprints“ gewählt, für Q1 ist <code>HTLinn_BJT_TO-92A-2</code> markiert.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ref.</th>
+<th>Footprint</th>
+<th>Bibliothek</th>
+<th>Warum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J1</td>
+<td><code>USB_A_Platinenstecker</code></td>
+<td>Nachtlicht</td>
+<td>4 Kupferkontakte auf der Oberseite, Platine genau 12,0 mm breit</td>
+</tr>
+<tr class="even">
+<td>R1, R2</td>
+<td><code>R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</code></td>
+<td>InHouse</td>
+<td>liegend, Rastermaß 10,16 mm, Pads Ø 2 mm</td>
+</tr>
+<tr class="odd">
+<td>Q1</td>
+<td><code>HTLinn_BJT_TO-92A-2</code></td>
+<td>InHouse</td>
+<td>TO-92, Pads 2 × 2 mm im Raster 2,54 mm</td>
+</tr>
+<tr class="even">
+<td>D1</td>
+<td><code>LED_D5.0mm</code></td>
+<td>InHouse</td>
+<td>eckiges Pad = Kathode, Bohrung 0,9 mm</td>
+</tr>
+<tr class="odd">
+<td>LDR1</td>
+<td><code>LDR_5mm_P3.4mm_Werkstatt</code></td>
+<td>Nachtlicht</td>
+<td>Rastermaß 3,4 mm passt zum GL5528 ohne Biegen</td>
+</tr>
+</tbody>
+</table>
+<p>Alle InHouse-Footprints haben ihre Pads <strong>oben und unten</strong> (Bohrung 0,8 mm, nur die LED 0,9 mm). Was das für eine Platine ohne Durchkontaktierung heißt, steht im Abschnitt <strong>Leiterplatte designen</strong>.</p>
+<p>Mit <strong>OK</strong> werden die Zuordnungen in den Schaltplan übernommen.</p>
+</section>
+<section id="schritt-10-elektrische-regeln-prüfen-erc" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-10-elektrische-regeln-prüfen-erc">Schritt 10: Elektrische Regeln prüfen (ERC)</h2>
+<p>Starte <strong>Inspektion → Elektrische Regeln überprüfen (ERC)</strong> und klicke <strong>ERC starten</strong>. Der ERC findet offene Pins, nicht angeschlossene Versorgungen und Konflikte zwischen Pin-Typen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k14_erc.png" class="img-fluid figure-img"></p>
+<figcaption>ERC: 0 Fehler. Falls die Liste leer bleibt: unten bei <strong>Zeige</strong> das Häkchen <strong>Alle</strong> setzen.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Warum kein PWR_FLAG?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In vielen Anleitungen steht, dass man an +5V und GND ein <strong>PWR_FLAG</strong> setzen soll, damit der ERC weiß, dass die Netze versorgt werden. Beim Nachtlicht ist das falsch: Im Symbol des USB-Steckers sind <strong>VBUS und GND schon als Stromausgang</strong> definiert, denn die Spannung kommt ja aus dem Ladegerät. Ein zusätzliches PWR_FLAG ist ein zweiter Stromausgang am selben Netz, und der ERC meldet dann „Pins vom Typ Stromausgang und Stromausgang sind verbunden“. Die alte Projektversion (Rev 3) hatte genau diese zwei Fehler.</p>
+</div>
+</div>
+</section>
+<section id="ergebnis" class="level2">
+<h2 class="anchored" data-anchor-id="ergebnis">Ergebnis</h2>
+<p>Der fertige Schaltplan mit Beschreibungstexten. Speichern mit <kbd>Strg</kbd>+<kbd>S</kbd>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k08_schaltplan_fertig.png" class="img-fluid figure-img"></p>
+<figcaption>Der fertige Schaltplan im Editor.</figcaption>
+</figure>
+</div>
+<p>Für die Werkstattmappe exportiert man den Plan als PDF (<strong>Datei → Plotten</strong>, Format PDF):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/export_schaltplan.png" class="img-fluid figure-img"></p>
+<figcaption>Schaltplan als PDF exportiert (<code>kicad-cli sch export pdf</code>).</figcaption>
+</figure>
+</div>
+</section>
+<section id="leiterplatte-designen" class="level2">
+<h2 class="anchored" data-anchor-id="leiterplatte-designen">Leiterplatte designen</h2>
+<p>Jetzt wird aus dem Schaltplan eine echte Platine. Das Besondere am Nachtlicht: Die Platine <strong>ist der USB-Stecker</strong>. Sie muss also genau <strong>12,0 mm</strong> breit sein, und die vier Kontakte müssen an der richtigen Stelle sitzen.</p>
+</section>
+<section id="die-werkstatt-vorgaben" class="level2">
+<h2 class="anchored" data-anchor-id="die-werkstatt-vorgaben">Die Werkstatt-Vorgaben</h2>
+<p>Bevor wir anfangen, die Regeln, nach denen die Platine gebaut wird. Die meisten bringt die Vorlage <strong>InHouse</strong> schon mit, sie passen zur Werkstatt (Fotoätzen, Handbohren, Handlöten):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vorgabe</th>
+<th>Wert</th>
+<th>Grund</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Größe</td>
+<td>12,0 × 48 mm</td>
+<td>12,0 mm = Breite der USB-A-Buchse</td>
+</tr>
+<tr class="even">
+<td>Lagen</td>
+<td>zweiseitig (F.Cu oben, B.Cu unten)</td>
+<td>sonst passen die Leiterbahnen nicht</td>
+</tr>
+<tr class="odd">
+<td>Durchkontaktierung</td>
+<td><strong>keine</strong></td>
+<td>gibt es in der Werkstatt nicht</td>
+</tr>
+<tr class="even">
+<td>Leiterbahnen</td>
+<td>mindestens <strong>1,0 mm</strong> (InHouse)</td>
+<td>sicher zu ätzen</td>
+</tr>
+<tr class="odd">
+<td>Mindestabstand</td>
+<td><strong>0,5 mm</strong> (InHouse)</td>
+<td>Toleranz beim Belichten</td>
+</tr>
+<tr class="even">
+<td>Bohrungen</td>
+<td>0,8 mm, LED 0,9 mm (InHouse-Footprints)</td>
+<td>Standardbohrer der Werkstatt</td>
+</tr>
+<tr class="odd">
+<td>Pads</td>
+<td>Ø 2 mm, <strong>oben und unten</strong> (InHouse-Footprints)</td>
+<td>leichter zu treffen und zu löten</td>
+</tr>
+<tr class="even">
+<td>Abstand zum Rand</td>
+<td>0,5 mm (selbst eingehalten)</td>
+<td>Kupfer darf beim Sägen/Fräsen nicht ausreißen</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Ohne Durchkontaktierung zweiseitig: so geht’s
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ein Loch verbindet oben und unten <strong>nicht</strong> automatisch. Wo eine Leiterbahn die Seite wechselt, muss das Bauteilbein <strong>auf beiden Seiten gelötet</strong> werden. Beim Nachtlicht gibt es genau zwei solche Stellen: <strong>R1</strong> (beide Beine oben und unten gelötet) und <strong>eine Drahtbrücke für GND</strong>.</p>
+<p>Die InHouse-Footprints haben ihre Pads auf <strong>beiden</strong> Seiten. Oben sind sie also auch als Kupferring da, obwohl dort meist nicht gelötet wird. Für das Layout heißt das: Eine Leiterbahn auf der Oberseite muss genauso Abstand zu allen Pads halten wie auf der Unterseite. Der DRC prüft das.</p>
+</div>
+</div>
+</section>
+<section id="schritt-1-leiterplatteneditor-öffnen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-1-leiterplatteneditor-öffnen">Schritt 1: Leiterplatteneditor öffnen</h2>
+<p>Klicke im Projektmanager auf <strong>Leiterplatteneditor</strong>. Am Anfang ist nur der schwarze Arbeitsbereich zu sehen. Rechts ist die <strong>Lagenliste</strong>: Hier wählst du, auf welcher Lage du zeichnest (F.Cu = Kupfer oben, B.Cu = Kupfer unten, Edge.Cuts = Platinenumriss).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k16_pcb_leer.png" class="img-fluid figure-img"></p>
+<figcaption>Leiterplatteneditor mit nur dem Platinenumriss 12 × 48 mm (Lage Edge.Cuts).</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-2-platinenumriss-zeichnen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-2-platinenumriss-zeichnen">Schritt 2: Platinenumriss zeichnen</h2>
+<p>Wähle rechts in der Lagenliste <strong>Edge.Cuts</strong> und zeichne mit dem Rechteck-Werkzeug (rechte Werkzeugleiste) den Umriss. Am genauesten geht es so: Rechteck grob zeichnen, dann <kbd>E</kbd> drücken und die Eckpunkte als Zahlen eintragen. Beim Nachtlicht ist der Umriss von (100 / 97) bis (112 / 145) mm, also genau 12 × 48 mm. Die Steckerspitze liegt unten.</p>
+</section>
+<section id="schritt-3-platinenkonfiguration" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-3-platinenkonfiguration">Schritt 3: Platinenkonfiguration</h2>
+<p>Unter <strong>Datei → Platinenkonfiguration</strong> stellst du die Werkstatt-Regeln ein.</p>
+<p><strong>Lagen:</strong> Zwei Kupferlagen, F.Cu und B.Cu, beide als <em>Signal</em>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k22_setup_lagen.png" class="img-fluid figure-img"></p>
+<figcaption>Platinenkonfiguration → Lagenaufbau der Platine → Platineneditor-Lagen. F.Cu und B.Cu sind die beiden Kupferlagen.</figcaption>
+</figure>
+</div>
+<p><strong>Einschränkungen:</strong> Hier stehen die Mindestwerte, gegen die der DRC (Schritt 9) prüft. Die Vorlage InHouse trägt schon ein: Mindestfreiraum <strong>0,5 mm</strong>, minimale Leiterbahnbreite <strong>1,0 mm</strong>, minimales Durchloch <strong>0,8 mm</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k23_setup_einschraenkungen.png" class="img-fluid figure-img"></p>
+<figcaption>Designregeln → Einschränkungen.</figcaption>
+</figure>
+</div>
+<p><strong>Netzklassen:</strong> Die Netzklasse <em>Default</em> gibt die Breite vor, mit der jede neue Leiterbahn gezeichnet wird: <strong>1,0 mm</strong>, Freiraum <strong>0,5 mm</strong>. Auch das kommt aus der Vorlage.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k24_setup_netzklassen.png" class="img-fluid figure-img"></p>
+<figcaption>Designregeln → Netzklassen. Default: Freiraum 0,5 mm, Leiterbahnbreite 1,0 mm.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-4-platine-aus-dem-schaltplan-aktualisieren" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-4-platine-aus-dem-schaltplan-aktualisieren">Schritt 4: Platine aus dem Schaltplan aktualisieren</h2>
+<p>Jetzt holen wir die Bauteile aus dem Schaltplan: <strong>Werkzeuge → Platine aus Schaltplan aktualisieren</strong> (<kbd>F8</kbd>). Der Dialog listet, was hinzugefügt wird: sechs Footprints und ihre Verbindungen. Unten muss <strong>Fehler: 0</strong> stehen. Dann <strong>Platine aktualisieren</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k17_platine_aktualisieren.png" class="img-fluid figure-img"></p>
+<figcaption>„Platine aus Schaltplan aktualisieren“: D1, J1, LDR1, Q1, R1, R2 werden hinzugefügt, 0 Warnungen, 0 Fehler.</figcaption>
+</figure>
+</div>
+<p>Nach <strong>Schließen</strong> hängen alle Footprints als Haufen am Mauszeiger. Klicke neben die Platine, um sie abzulegen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k18_footprints_eingelesen.png" class="img-fluid figure-img"></p>
+<figcaption>Die Footprints liegen neben der Platine, die Luftlinien zeigen schon die Verbindungen. Mit <kbd>Strg</kbd>+<kbd>Pos1</kbd> zoomst du auf alle Objekte, <kbd>Pos1</kbd> passt nur die Platine ein.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-5-bauteile-platzieren" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-5-bauteile-platzieren">Schritt 5: Bauteile platzieren</h2>
+<p>Jetzt kommt der wichtigste Teil des Layouts: die Lage der Bauteile. Ziehe jeden Footprint mit <kbd>M</kbd> an seinen Platz, drehe mit <kbd>R</kbd>. Die dünnen Linien sind <strong>Luftlinien</strong> (Ratsnest): Sie zeigen, welche Pads noch verbunden werden müssen. Gutes Platzieren heißt: möglichst kurze Luftlinien, möglichst wenige Kreuzungen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k19_luftlinien.png" class="img-fluid figure-img"></p>
+<figcaption>Alle Bauteile sind platziert, aber noch nicht geroutet. Die dünnen Linien sind die Luftlinien (unten: „Ungeroutet 8“).</figcaption>
+</figure>
+</div>
+<p>So sind die Bauteile beim Nachtlicht angeordnet, und warum:</p>
+<ul>
+<li><strong>J1 (USB-Kontakte)</strong> ganz unten an der Steckerspitze, auf der <strong>Oberseite</strong>. VBUS (+) rechts, GND (−) links, von oben gesehen mit der Spitze unten.</li>
+<li><strong>D1 (LED)</strong> ganz oben am Ende: Dort steckt später das Acryl darüber.</li>
+<li><strong>LDR1</strong> mittig, als <strong>einziges Bauteil auf der Unterseite</strong>: Er schaut nach unten durch ein Fenster im Halter, damit ihn die eigene LED nicht blendet.</li>
+<li><strong>R1, R2, Q1</strong> in der Mitte, Widerstände liegend: R2 links, Q1 in der Mitte, R1 rechts. Auf 12 mm Breite passen drei Reihen 2-mm-Pads mit je 0,5 mm Abstand gerade so nebeneinander, dazu links und rechts je eine 1-mm-Bahn am Rand.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Polarität prüfen!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die erste Version des Nachtlichts (Rev 1) war <strong>verpolt</strong>: +5 V lag auf dem Kontakt, der in der Buchse GND ist. Prüfe deshalb immer: Von oben gesehen, Steckerspitze unten, ist <strong>VBUS (Pin 1) rechts</strong>. Der Kupfertext „+“ und „–“ über den Kontakten hilft später bei der Kontrolle.</p>
+</div>
+</div>
+</section>
+<section id="schritt-6-leiterbahnen-auf-der-unterseite-routen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-6-leiterbahnen-auf-der-unterseite-routen">Schritt 6: Leiterbahnen auf der Unterseite routen</h2>
+<p>Wähle rechts <strong>B.Cu</strong> (oder drücke <kbd>Bild ↓</kbd>). Fahre auf ein Pad und drücke <kbd>X</kbd> (Leiterbahn routen). Klicke an jedem Knick, Doppelklick am Ziel-Pad beendet die Bahn. Die Luftlinie des Netzes verschwindet, sobald es verbunden ist.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k20_routing_unten.png" class="img-fluid figure-img"></p>
+<figcaption>Die Unterseite (blau, B.Cu) ist geroutet. Es fehlen nur noch die Verbindungen zu den USB-Kontakten oben.</figcaption>
+</figure>
+</div>
+<p>Nützliche Tasten beim Routen:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Taste</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><kbd>X</kbd></td>
+<td>Leiterbahn routen</td>
+</tr>
+<tr class="even">
+<td><kbd>V</kbd></td>
+<td>beim Routen: Lage wechseln (setzt ein Via)</td>
+</tr>
+<tr class="odd">
+<td><kbd>Bild ↑</kbd> / <kbd>Bild ↓</kbd></td>
+<td>aktive Lage F.Cu / B.Cu</td>
+</tr>
+<tr class="even">
+<td><kbd>/</kbd></td>
+<td>Knickrichtung wechseln</td>
+</tr>
+<tr class="odd">
+<td><kbd>W</kbd> / <kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td>nächste / vorherige Leiterbahnbreite</td>
+</tr>
+<tr class="even">
+<td><kbd>Rücktaste</kbd></td>
+<td>letztes Segment zurücknehmen</td>
+</tr>
+<tr class="odd">
+<td><kbd>U</kbd></td>
+<td>ganze Verbindung markieren</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="schritt-7-oberseite-routen-seitenwechsel-ohne-durchkontaktierung" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-7-oberseite-routen-seitenwechsel-ohne-durchkontaktierung">Schritt 7: Oberseite routen, Seitenwechsel ohne Durchkontaktierung</h2>
+<p>Die USB-Kontakte liegen oben (F.Cu). Also müssen +5V, GND und das Netz BASIS irgendwo auf die Oberseite wechseln. Da es keine Durchkontaktierung gibt, nutzen wir:</p>
+<ul>
+<li><strong>R1</strong> hat auf beiden Seiten Pads. Seine Beine werden oben und unten gelötet und tragen <strong>+5V</strong> und <strong>BASIS</strong> auf die andere Seite.</li>
+<li>Für <strong>GND</strong> setzt man ein <strong>Via</strong> (beim Routen <kbd>V</kbd>) zwischen R2 und Q1. In der Werkstatt wird daraus eine <strong>Drahtbrücke</strong>: ein Stück Draht durchs Loch, oben und unten gelötet. Das Via ist mit 2,2 mm Durchmesser und 0,8 mm Bohrung bewusst groß.</li>
+<li>Oben läuft <strong>GND</strong> am linken Rand, <strong>+5V</strong> am rechten Rand. Zwischen den Pads von R2, Q1 und R1 ist für eine 1-mm-Bahn kein Platz, deshalb geht GND quer unter dem Körper von R2 hindurch zum Via.</li>
+</ul>
+<p>Alle Bahnen sind 1,0 mm breit (Netzklasse Default). Den Text „Elektronik &amp; Technische Informatik“ setzt du mit <kbd>Strg</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> direkt in die Lage F.Cu: Er wird mitgeätzt.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k21_platine_fertig.png" class="img-fluid figure-img"></p>
+<figcaption>Fertig geroutet: rot = Oberseite (F.Cu), blau = Unterseite (B.Cu). Unten steht „Ungeroutet 0“.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-8-kupferlagen-einzeln-kontrollieren" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-8-kupferlagen-einzeln-kontrollieren">Schritt 8: Kupferlagen einzeln kontrollieren</h2>
+<p>So sehen die beiden Seiten allein aus, jeweils <strong>von oben</strong> betrachtet:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/kupferlagen.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Links F.Cu wie im Editor, Mitte F.Cu gespiegelt (so kommt die Oberseite auf die Folie), rechts B.Cu (von oben gesehen, die Schrift ist deshalb spiegelverkehrt). Exportiert mit <code>kicad-cli pcb export pdf</code>.</figcaption>
+</figure>
+</div>
+<p>Kontrolle: Oben ist „Elektronik &amp; Technische Informatik“ lesbar und „+“ steht rechts. Auf der Unterseite ist „LÖTSEITE“ lesbar, wenn man die Platine umdreht.</p>
+</section>
+<section id="schritt-9-designregeln-prüfen-drc" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-9-designregeln-prüfen-drc">Schritt 9: Designregeln prüfen (DRC)</h2>
+<p><strong>Inspektion → Designregeln überprüfen (DRC)</strong> und <strong>DRC starten</strong>. Wichtig sind <strong>Fehler: 0</strong> und <strong>Unverbundene Elemente: 0</strong>: Dann ist jede Verbindung aus dem Schaltplan als Leiterbahn da und nichts ist zu eng.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k25_drc.png" class="img-fluid figure-img"></p>
+<figcaption>DRC: 0 Fehler, 22 Warnungen, 0 unverbundene Elemente.</figcaption>
+</figure>
+</div>
+<p>Die Warnungen betreffen den <strong>Bestückungsdruck</strong> (Silkscreen) und sich überlappende <strong>Courtyards</strong> (die Sperrflächen um die Bauteile). Den Bestückungsdruck drucken wir in der Werkstatt nicht. Bei den Courtyards ist das Absicht: Q1 sitzt nicht direkt auf der Platine, sondern wird mit der Lötlehre <strong>3 mm hoch</strong> gelötet und steht damit über R1 und R2. In der Vorlage sind Courtyard-Verstöße Fehler. Im Projekt haben wir unter <strong>Platinenkonfiguration → Designregeln → Verstoß-Schweregrade</strong> die Punkte „Abstandsflächenüberschneidung“ und „Metallisierte Bohrung innerhalb Abstandsfläche“ auf <strong>Warnung</strong> gestellt. Ändere das nur, wenn du wie hier weißt, warum sich die Flächen überlappen dürfen.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fehler verstehen, nicht wegklicken
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Klickt man eine Meldung an, springt der Editor an die Stelle. Ein echter Fehler ist zum Beispiel eine Bahn auf der Oberseite, die zu nah an einem Pad vorbeiläuft. Weil die InHouse-Pads auf beiden Seiten Kupfer haben, wäre das auf der geätzten Platine ein Kurzschluss.</p>
+</div>
+</div>
+</section>
+<section id="schritt-10-3d-ansicht" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-10-3d-ansicht">Schritt 10: 3D-Ansicht</h2>
+<p>Mit <strong>Ansicht → 3D-Betrachter</strong> (<kbd>Alt</kbd>+<kbd>3</kbd>) siehst du die bestückte Platine. Hier fallen Fehler auf, die man im 2D-Layout übersieht: Bauteile, die sich berühren, falsch herum stehende Transistoren, ein LDR auf der falschen Seite.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k26_3d_oben.png" class="img-fluid figure-img"></p>
+<figcaption>3D-Betrachter, Ansicht von oben.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k27_3d_schraeg.png" class="img-fluid figure-img"></p>
+<figcaption>Schräg von vorne. Mit der Maus (linke Taste) drehen, Mausrad zoomt.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k28_3d_unten.png" class="img-fluid figure-img"></p>
+<figcaption>Unterseite (im 3D-Betrachter <strong>Ansicht → Ansicht unten</strong>, <kbd>Shift</kbd>+<kbd>Z</kbd>): Hier sitzt nur der LDR. Damit Q1 im 3D-Bild wie auf der echten Platine 3 mm hoch steht, ist bei seinem 3D-Modell in den Footprint-Eigenschaften ein Versatz Z = 3 mm eingetragen.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-11-fertigungsdaten-erzeugen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-11-fertigungsdaten-erzeugen">Schritt 11: Fertigungsdaten erzeugen</h2>
+<p>Für das Inhouse-Druck-Programm reicht die Datei <code>.kicad_pcb</code> direkt. Für Fräse, LPKF oder einen Leiterplattenhersteller erzeugt man <strong>Gerber-</strong> und <strong>Bohrdateien</strong>.</p>
+<p><strong>Gerber:</strong> <strong>Datei → Fertigungsdaten → Gerberdatei(en)</strong> (oder <strong>Datei → Plotten</strong>). Format <em>Gerber</em>, Ausgabeverzeichnis <code>gerber/</code>. Angehakt werden F.Cu, B.Cu, F.Mask, B.Mask und Edge.Cuts. Dann <strong>Plotten</strong>.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k29_plotten_gerber.png" class="img-fluid figure-img"></p>
+<figcaption>Dialog „Plotten“ mit den Lagen für die Fertigung.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k30_plotten_ergebnis.png" class="img-fluid figure-img"></p>
+<figcaption>Nach „Plotten“: unten die Meldungen, am Ende „Fertig.“</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Bohrdatei:</strong> im selben Dialog <strong>Bohrdateien erzeugen</strong> (oder <strong>Datei → Fertigungsdaten → Bohrdateien</strong>), Format <em>Excellon</em>, Ursprung <em>Absolut</em>, Einheit <strong>Millimeter</strong>, dann <strong>Erstellen</strong>. Die Platine hat 11 Bauteillöcher und 1 Via (Drahtbrücke) = <strong>12 Löcher</strong>: 10 × 0,8 mm und 2 × 0,9 mm (LED).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k31_bohrdateien.png" class="img-fluid figure-img"></p>
+<figcaption>Bohrdateien erzeugen: Excellon, Millimeter. Unten bei „Meldungen“ steht nach „Erstellen“ „Fertig.“</figcaption>
+</figure>
+</div>
+<p><strong>Kontrolle im Gerber-Betrachter:</strong> Öffne die erzeugten Dateien im <strong>Gerber-Betrachter</strong> aus dem Projektmanager. So siehst du genau, was die Maschine oder der Hersteller bekommt.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k32_gerbview.png" class="img-fluid figure-img"></p>
+<figcaption>Gerber-Betrachter mit F.Cu, B.Cu, Umriss und Bohrdateien aus dem Ordner <code>gerber/</code>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-12-der-nutzen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-12-der-nutzen">Schritt 12: Der Nutzen</h2>
+<p>Eine einzelne Platine von 12 × 48 mm ist zum Belichten und Bohren unpraktisch. Deshalb gibt es im Projekt <strong>Nutzen</strong>: mehrere Platinen auf einem Rohling.</p>
+<ul>
+<li><strong>10er-Nutzen</strong> (<code>ETI_Nachtlicht_InHouse_Nutzen10.kicad_pcb</code>): 5 × 2 Platinen auf <strong>86 × 113 mm</strong></li>
+</ul>
+<p>In zwei gegenüberliegenden Ecken sitzen <strong>Passbohrungen</strong> (runde Kupferpads Ø 4,8 mm mit 0,8-mm-Bohrpunkt, links unten und rechts oben). Mit ihnen werden später die Folien und die LPKF-Kamera ausgerichtet.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/k33_nutzen10.png" class="img-fluid figure-img"></p>
+<figcaption>Der 10er-Nutzen im Leiterplatteneditor. Links unten und rechts oben die gelben Passbohrungen.</figcaption>
+</figure>
+</div>
+<p>Damit sind Schaltplan, Leiterplatte und Fertigungsdaten für das ETI-Nachtlicht vorbereitet.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -574,7 +1321,7 @@ ul.task-list li input[type="checkbox"] {
     </div>   
     <div class="nav-footer-center">
 <p>© 2026 · <a href="https://www.kicad.org">KiCad</a> ist eine eingetragene Marke der KiCad Developers.</p>
-<div class="toc-actions"><ul><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/edit/main/posts/04-kicad-erste-schritte/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/blob/main/posts/04-kicad-erste-schritte/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/edit/main/posts/04-kicad-erste-schritte/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/blob/main/posts/04-kicad-erste-schritte/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

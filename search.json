@@ -56,195 +56,6 @@
     "text": "Windows, Git Bash. KiCad 10.0: C:\\Program Files\\KiCad\\10.0\\bin\\kicad.exe (bundled Python: ...\\bin\\python.exe).\nRepo checkout: C:\\Users\\leo\\Documents\\KiCad\\MCP Server\\KiCAD-MCP-Server.\nKiCad config root: %APPDATA%\\kicad (Roaming). User files root: C:\\Users\\leo\\Documents\\KiCad."
   },
   {
-    "objectID": "posts/04-kicad-erste-schritte/index.html",
-    "href": "posts/04-kicad-erste-schritte/index.html",
-    "title": "KiCad: Erste Schritte",
-    "section": "",
-    "text": "Du möchtest mit KiCad loslegen? Da es hier noch keine eigene Anleitung zu den ersten Schritten gibt, empfehlen wir dieses Tutorial:\nKiCad-Tutorial: Erste Schritte mit KiCad"
-  },
-  {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html",
-    "href": "posts/02-kicad-inhouse-plugin/index.html",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "",
-    "text": "Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse Components) und der InHouse-Vorlage (InHouse Template) über die Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Die Pakete stammen aus der HTLinn Cloud."
-  },
-  {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html#voraussetzungen",
-    "href": "posts/02-kicad-inhouse-plugin/index.html#voraussetzungen",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "Voraussetzungen",
-    "text": "Voraussetzungen\n\nKiCad 10 ist installiert.\nDu hast die ZIP-Datei des InHouse-Pakets von HTLinn Cloud heruntergeladen.\nDie ZIP-Datei wurde nicht entpackt."
-  },
-  {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html#paket-installieren",
-    "href": "posts/02-kicad-inhouse-plugin/index.html#paket-installieren",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "Paket installieren",
-    "text": "Paket installieren\n\nLade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.\nStarte die KiCad-Projektverwaltung (KiCad Project Manager).\nÖffne über Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) die PCM.\nWähle oben rechts Aus Datei installieren (Install from file…).\nWähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.\nDie PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf Installieren (Install), falls ein Bestätigungsdialog angezeigt wird.\nSchließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) nach der Installation.\nÖffne den Leiterplatteneditor (PCB Editor) einmalig, damit die Bibliotheken und Vorlagen vollständig initialisiert werden.\nWenn du noch kein Projekt hast: Lege zunächst in der KiCad-Projektverwaltung (KiCad Project Manager) ein neues Projekt an, ganz egal welche Vorlage du verwendest. Es wird nur benötigt, um einmalig den Leiterplatteneditor zu öffnen.\nÖffne anschließend den Leiterplatteneditor (PCB Editor) über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.\nWenn du bereits ein Projekt hast: Öffne es in der Projektverwaltung und starte den Leiterplatteneditor über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.\nSchließe den Leiterplatteneditor danach wieder.\nSchließe alle geöffneten KiCad-Fenster und starte KiCad neu, um die Installation abzuschließen.\n\n\n\n\n\n\n\nImportantEmpfohlen für Einsteiger: Standard-Bibliotheken deaktivieren\n\n\n\nKiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog Symbol wählen (Choose Symbol) dadurch hunderte ähnliche Bauteile – und verlierst leicht den Überblick. Deaktiviere die KiCad-Standard-Bibliotheken und arbeitete ausschließlich mit der InHouse-Bibliothek. Diese Einstellung ist besonders für Einsteiger dringend empfohlen.\n\nSymbol-Bibliotheken deaktivieren\n\n\nÖffne den Schaltplaneditor (Schematic Editor).\nWähle Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries).\nEntferne in der Spalte Aktiv (Active) das Häkchen bei allen Bibliotheken außer der InHouse-Symbolbibliothek (InHouse Symbol Library).\nBestätige mit OK.\n\n\nFootprint-Bibliotheken deaktivieren\n\n\nÖffne den Leiterplatteneditor (PCB Editor).\nWähle Einstellungen (Preferences) → Footprint-Bibliotheken verwalten (Manage Footprint Libraries).\nEntferne in der Spalte Aktiv (Active) das Häkchen bei allen Bibliotheken außer der InHouse-Footprint-Bibliothek (InHouse Footprint Library).\nBestätige mit OK.\n\nIm Dialog Symbol wählen (Choose Symbol) bzw. Footprint wählen (Choose Footprint) erscheinen danach nur noch die InHouse-Bauteile – übersichtlich und einheitlich.\nKeine Sorge: Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte Aktiv (Active) erneut, bringt du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren."
-  },
-  {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html#inhouse-vorlage-testen",
-    "href": "posts/02-kicad-inhouse-plugin/index.html#inhouse-vorlage-testen",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "InHouse-Vorlage testen",
-    "text": "InHouse-Vorlage testen\n\nÖffne die KiCad-Projektverwaltung (KiCad Project Manager).\nWähle Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…).\nSuche in der Vorlagenauswahl (Template Chooser) nach der InHouse-Vorlage (InHouse Template).\nWähle die Vorlage aus und erstelle das neue Projekt.\n\nDie Vorlage enthält die für die InHouse-Fertigung vorbereiteten Projekteinstellungen. Bei einer erfolgreichen Installation erscheint der Vorlageneintrag in der Vorlagenauswahl (Template Chooser)."
-  },
-  {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html#inhouse-bauteile-testen",
-    "href": "posts/02-kicad-inhouse-plugin/index.html#inhouse-bauteile-testen",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "InHouse-Bauteile testen",
-    "text": "InHouse-Bauteile testen\n\nÖffne ein neues oder bestehendes Projekt.\nStarte den Schaltplaneditor (Schematic Editor).\nWähle die Aktion zum Platzieren eines Symbols (Place Symbol).\nÖffne den Dialog Symbol wählen (Choose Symbol).\nPrüfe, ob die InHouse-Symbolbibliothek (InHouse Symbol Library) in der Bibliotheksliste verfügbar ist.\n\nFalls du die Footprint-Zuweisung prüfen möchtest, öffne anschließend den Leiterplatteneditor (PCB Editor). Die InHouse-Footprint-Bibliothek (InHouse Footprint Library) sollte ebenfalls in der Bibliotheksverwaltung verfügbar sein."
-  },
-  {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html#hintergrund-und-tipps",
-    "href": "posts/02-kicad-inhouse-plugin/index.html#hintergrund-und-tipps",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "Hintergrund und Tipps",
-    "text": "Hintergrund und Tipps\n\n\n\n\n\n\nTipDownload vereinfachen: Nextcloud-Desktop-App\n\n\n\nStatt die ZIP-Datei jedes Mal im Browser herunterzuladen, installiere dir einmalig die Nextcloud-Desktop-App (Nextcloud Desktop Client) und melde dich mit deinem HTLinn-Konto bei https://cloud.htlinn.ac.at an. Die Dateien der HTLinn Cloud werden dann automatisch mit deinem Nextcloud-Ordner synchronisiert – immer auf dem neuesten Stand. Wähle die ZIP-Datei bei der Installation direkt aus diesem Ordner aus, ein separater Browser-Download entfällt.\nDie App ist auch für die Bibliotheken aus dem Beitrag KiCad: Eigene Bibliotheken als Plug-in installieren nützlich."
-  },
-  {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html#nächste-schritte",
-    "href": "posts/02-kicad-inhouse-plugin/index.html#nächste-schritte",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "Nächste Schritte",
-    "text": "Nächste Schritte\n\nNach der Installation stehen dir die InHouse-Bauteile und die InHouse-Vorlage in allen Projekten zur Verfügung.\nDie grundlegende Bedienung der PCM wird im Beitrag KiCad: Plugin- und Content-Verwaltung erklärt.\nDie dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag KiCad: Eigene Bibliotheken als Plug-in installieren beschrieben."
-  },
-  {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html#inhouse-plug-in-aktualisieren",
-    "href": "posts/02-kicad-inhouse-plugin/index.html#inhouse-plug-in-aktualisieren",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "InHouse-Plug-in aktualisieren",
-    "text": "InHouse-Plug-in aktualisieren\nLade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…). Wähle die ZIP-Datei unausgepackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "KiCad Blog",
-    "section": "",
-    "text": "Herzlich willkommen! Dieser Blog beschäftigt sich mit KiCad, der freien Open-Source-Suite für Elektronikdesign.\nIm speziellen wird auf die Verwendung von KiCAD an der HTL Anichstraße Innsbruck eingegangen.\nNeue Themen und Verbesserungsvorschläge können gerne als issue auf GitHub eingereicht werden. Wir freuen uns über Feedback und Anregungen!\nDie beste Möglichkeit ist über GitHub-Issue-Tracker.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad 10 installieren – Schritt für Schritt\n\n\n\nAnleitung\n\nInstallation\n\nKiCad\n\n\n\nVon null zum Schaltplan in 15 Minuten: Die komplette Installation von KiCad 10 auf Windows, macOS und Linux.\n\n\n\n\n\nNov 24, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: InHouse-Plug-in installieren\n\n\n\nAnleitung\n\nPlugins\n\nKiCad\n\nPCM\n\n\n\nInstalliere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager).\n\n\n\n\n\nNov 28, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Eigene Bibliotheken als Plug-in installieren\n\n\n\nAnleitung\n\nBibliotheken\n\nKiCad\n\nPCM\n\n\n\nImportiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Plug-in-Paket von der HTLinn Cloud über die Plugin- und Content-Verwaltung (Plugin and Content Manager).\n\n\n\n\n\nNov 25, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Erste Schritte\n\n\n\nAnleitung\n\nEinstieg\n\nKiCad\n\n\n\nDu möchtest mit KiCad loslegen? Dieses externe Tutorial begleitet dich bei den ersten Schritten.\n\n\n\n\n\nNov 25, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung\n\n\n\nAnleitung\n\nSimulation\n\nKiCad\n\nRC-Schaltung\n\n\n\nLerne, wie du in KiCad eine einfache RC-Schaltung simulierst und die Ladung eines Kondensators analysierst – inklusive Zeitkonstante und Spannungsverlauf.\n\n\n\n\n\nNov 26, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nDesign Rules in the InHouse template\n\n\n\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "Über diesen Blog",
-    "section": "",
-    "text": "Herzlich willkommen! Dieser Blog beschäftigt sich mit KiCad, der freien Open-Source-Suite für Elektronikdesign.\nIm speziellen wird auf die Verwendung von KiCAD an der HTL Anichstraße Innsbruck eingegangen.\nNeue Themen und Verbesserungsvorschläge können gerne als issue auf GitHub eingereicht werden. Wir freuen uns über Feedback und Anregungen!\nhttps://github.com/alfred-hermes-bot/kicad-blog/issues"
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html",
-    "href": "posts/01-kicad-installation/index.html",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "",
-    "text": "KiCad 10 ist die aktuelle stabile Version (Stand September 2026). Hier führen wir dich durch die Installation auf allen drei Betriebssystemen – inklusive der ersten Startvorbereitung."
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-1-download",
-    "href": "posts/01-kicad-installation/index.html#schritt-1-download",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 1: Download",
-    "text": "Schritt 1: Download\nGehe auf die offizielle Download-Seite https://www.kicad.org/download/ und wähle dein Betriebssystem. Nimm die stabile Version (10.0.x), nicht die Nightly-Builds – die sind nur für Tester gedacht.\n\n\n\n\n\n\nWarningImmer vom offiziellen Server laden\n\n\n\nDownloade KiCad ausschließlich von kicad.org. Inoffizielle Spiegelserver können veraltete oder veränderte Pakete enthalten.\n\n\n\n\n\nDownload-Seite auf kicad.org – wähle dein Betriebssystem\n\n\nBei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst – die Dateien sind identisch. Wähle einfach einen Server in deiner Nähe.\n\n\n\nMirror-Auswahl auf der Download-Seite"
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-2-windows-1011",
-    "href": "posts/01-kicad-installation/index.html#schritt-2-windows-1011",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 2: Windows (10/11)",
-    "text": "Schritt 2: Windows (10/11)\n\nLade den Windows-Installer (64-bit) als .exe herunter.\nDoppelklick auf die Datei – Windows fragt ggf. nach einer Freigabe (“Dieser App erlauben, Änderungen vorzunehmen”) → Ja.\nDer Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und akzeptiere die GPLv3-Lizenz – die du übrigens tatsächlich lesen kannst, weil sie keine versteckten Klauseln hat.\nKomponentenauswahl: Standardmäßig wird alles installiert, inklusive der offiziellen Bibliotheken und Support-Pakete für 3D-Modelle. Für Einsteiger: Standard lassen. \nZielordner bestätigen (Standard: C:\\Program Files\\KiCad\\10.0), Install klicken, kurzer Warte-Vorgang, Finish."
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-3-macos",
-    "href": "posts/01-kicad-installation/index.html#schritt-3-macos",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 3: macOS",
-    "text": "Schritt 3: macOS\n\nLade die .dmg-Datei von kicad.org (Apple Silicon oder Intel, je nach Mac).\nDoppelklick auf die .dmg – das Fenster mit dem KiCad-Icon erscheint.\nZiehe das KiCad-Icon in den Programme-Ordner.\nErster Start: macOS blockiert ggf. Apps “von einem nicht überprüften Entwickler” (KiCad wird ordnungsgemäß signiert – falls trotzdem eine Meldung kommt: Systemeinstellungen → Sicherheit → Trotzdem öffnen)."
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-4-linux",
-    "href": "posts/01-kicad-installation/index.html#schritt-4-linux",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 4: Linux",
-    "text": "Schritt 4: Linux\n\nUbuntu / Debian (und Derivate)\nDas offizielle KiCad-Team pflegt ein stabiles PPA:\nsudo add-apt-repository ppa:kicad/kicad-10.0-releases\nsudo apt update\nsudo apt install kicad\n\n\nFedora\nsudo dnf install kicad\n\n\nArch Linux\nsudo pacman -S kicad"
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-5-erster-start-projekt-anlegen",
-    "href": "posts/01-kicad-installation/index.html#schritt-5-erster-start-projekt-anlegen",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 5: Erster Start – Projekt anlegen",
-    "text": "Schritt 5: Erster Start – Projekt anlegen\n\nStarte KiCad (Windows: Startmenü; macOS: Programme; Linux: kicad &).\nDer Projektmanager begrüßt dich – ohne Login, ohne Aktivierung, direkt einsatzbereit.\nDatei → Neues Projekt…, Name vergeben (z. B. blinkende-led), Speicherort wählen.\nDu hast jetzt Schaltplan (.kicad_sch) und Board (.kicad_pcb) in einem Projekt – beide öffnest du direkt aus dem Projektmanager.\n\n\n\n\nKiCad-Projektmanager mit frisch angelegtem Projekt\n\n\n\n\n\n\n\n\nTipTipp: Englisch behalten\n\n\n\nDa die englischen Begriffe in Tutorials und Foren üblich sind, ist es oft einfacher, die englische Oberfläche zu nutzen. Du kannst jederzeit unter Einstellungen → Sprache wechseln."
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-6-sprachpaket-optional",
-    "href": "posts/01-kicad-installation/index.html#schritt-6-sprachpaket-optional",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 6: Sprachpaket (optional)",
-    "text": "Schritt 6: Sprachpaket (optional)\nFalls KiCad nicht auf Deutsch startet: Einstellungen → Sprache → Deutsch, anschließend KiCad neu starten. Die Übersetzungen kommen direkt mit dem Installer."
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html#troubleshooting",
-    "href": "posts/01-kicad-installation/index.html#troubleshooting",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Troubleshooting",
-    "text": "Troubleshooting\n\n\n\n\n\n\nNoteHäufige Fehler\n\n\n\n\nWindows: Installer bricht ab → als Administrator ausführen.\nmacOS: “App ist beschädigt” → xattr -cr /Applications/kicad.app im Terminal ausführen (passiert selten beim offiziellen Download).\nLinux: PPA-Fehler → Distribution prüfen; auf Debian ggf. das offizielle KiCad-Repository verwenden."
-  },
-  {
-    "objectID": "posts/01-kicad-installation/index.html#nächste-schritte",
-    "href": "posts/01-kicad-installation/index.html#nächste-schritte",
-    "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Nächste Schritte",
-    "text": "Nächste Schritte\nJetzt, wo KiCad läuft, kannst du direkt loslegen: Öffne die mitgelieferten Demoprojekte unter Datei → Demoprojekt öffnen – oder wirf einen Blick auf die offizielle Dokumentation: https://docs.kicad.org\nViel Erfolg beim ersten eigenen Board!"
-  },
-  {
-    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html",
-    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html",
-    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
-    "section": "",
-    "text": "Installiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Plug-in-Paket über die Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Die Pakete stammen aus der HTLinn Cloud – derselben Quelle wie das InHouse-Plug-in."
-  },
-  {
-    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#voraussetzungen",
-    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#voraussetzungen",
-    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
-    "section": "Voraussetzungen",
-    "text": "Voraussetzungen\n\nKiCad 10 ist installiert.\nDu hast die ZIP-Datei des Bibliotheks-Pakets (Libraries) von HTLinn Cloud heruntergeladen.\nDie ZIP-Datei wurde nicht entpackt."
-  },
-  {
-    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#paket-installieren",
-    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#paket-installieren",
-    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
-    "section": "Paket installieren",
-    "text": "Paket installieren\n\nLade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.\nStarte die KiCad-Projektverwaltung (KiCad Project Manager).\nÖffne über Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) die PCM.\nWähle oben rechts Aus Datei installieren (Install from file…).\nWähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.\nDie PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf Installieren (Install), falls ein Bestätigungsdialog angezeigt wird.\nSchließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) nach der Installation.\nDie Bauteile stehen nun zur Verfügung.\n\n\n\n\n\n\n\nImportantEmpfohlen für Einsteiger: Standard-Bibliotheken deaktivieren\n\n\n\nKiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du in der Bauteilauswahl dadurch Hunderte ähnliche Bauteile – und verlierst leicht den Überblick. Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der installierten Bibliothek. Diese Einstellung ist besonders für Einsteiger dringend empfohlen.\n\nSymbol-Bibliotheken deaktivieren\n\nÖffne den Schaltplaneditor (Schematic Editor).\nWähle Einstellungen → Verwalten Bauteilbibliotheken.\nEntferne in der Spalte Aktiv (Active) das Häkchen bei allen Bibliotheken außer den selbst installierten Bibliotheken aus dem Bibliotheks-Paket.\nBestätige mit OK.\n\n\n\nFootprint-Bibliotheken deaktivieren\n\nÖffne den Leiterplatteneditor (PCB Editor).\nWähle Einstellungen → Verwalten Footprintbibliotheken.\nEntferne in der Spalte Aktiv (Active) das Häkchen bei allen Bibliotheken außer den selbst installierten Bibliotheken aus dem Bibliotheks-Paket.\nBestätige mit OK.\n\nIn der Bauteilauswahl bzw. Auswahl Footprint erscheinen danach nur noch die Bauteile deiner installierten Bibliotheken – übersichtlich und einheitlich.\nKeine Sorge: Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte Aktiv (Active) erneut, bringst du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren."
-  },
-  {
-    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#symbolbibliothek-testen",
-    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#symbolbibliothek-testen",
-    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
-    "section": "Symbolbibliothek testen",
-    "text": "Symbolbibliothek testen\n\nÖffne ein neues oder bestehendes Projekt.\nStarte den Schaltplaneditor (Schematic Editor).\nWähle die Aktion zum Platzieren eines Symbols (Place Symbol).\nÖffne die Bauteilauswahl.\nPrüfe, ob die neue Symbolbibliothek in der Bibliotheksliste verfügbar ist."
-  },
-  {
-    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#hintergrund-und-tipps",
-    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#hintergrund-und-tipps",
-    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
-    "section": "Hintergrund und Tipps",
-    "text": "Hintergrund und Tipps\n\n\n\n\n\n\nNoteWas ist im Paket enthalten?\n\n\n\nEin Bibliotheks-Paket kann mehr als nur Symbole (Symbols) und Footprints enthalten:\n\nSPICE-Modelle – erlauben die Simulation der Bauteile direkt im Schaltplaneditor (Schematic Editor)\n3D-Modelle (.step/.wrl) – sind den Footprints bereits zugeordnet und erscheinen automatisch in der 3D-Ansicht (3D Viewer) des Leiterplatteneditors (PCB Editor)\n\nAll diese Dateien werden gemeinsam vom Paket installiert – du musst sie nicht einzeln einbinden oder konfigurieren.\n\n\n\n\n\n\n\n\nTipDownload vereinfachen: Nextcloud-Desktop-App\n\n\n\nStatt die ZIP-Datei jedes Mal im Browser herunterzuladen, installiere dir einmalig die Nextcloud-Desktop-App (Nextcloud Desktop Client) und melde dich mit deinem HTLinn-Konto bei https://cloud.htlinn.ac.at an. Die Dateien der HTLinn Cloud werden dann automatisch mit deinem Nextcloud-Ordner synchronisiert – immer auf dem neuesten Stand. Wähle die ZIP-Datei bei der Installation direkt aus diesem Ordner aus, ein separater Browser-Download entfällt.\nDie App ist auch für das InHouse-Plug-in aus dem Beitrag KiCad: InHouse-Plug-in installieren nützlich."
-  },
-  {
-    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#pakete-aktualisieren",
-    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#pakete-aktualisieren",
-    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
-    "section": "Pakete aktualisieren",
-    "text": "Pakete aktualisieren\nLade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…). Wähle die ZIP-Datei unausgepackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu."
-  },
-  {
-    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#nächste-schritte",
-    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#nächste-schritte",
-    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
-    "section": "Nächste Schritte",
-    "text": "Nächste Schritte\n\nNach der Installation stehen dir die Inhalte des Bibliotheks-Pakets in allen Projekten zur Verfügung – Symbole, Footprints, SPICE- und 3D-Modelle, egal ob InHouse-Bibliothek oder ein anderes Baukasten-Paket.\nDie grundlegende Bedienung der PCM wird im Beitrag KiCad: Plugin- und Content-Verwaltung erklärt.\nIm Beitrag KiCad: InHouse-Plug-in installieren erfährst du, wie du zusätzlich die InHouse-Vorlage (InHouse Template) für neue Projekte nutzt."
-  },
-  {
     "objectID": "posts/04-kicad-kondensator-simulation/index.html",
     "href": "posts/04-kicad-kondensator-simulation/index.html",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
@@ -326,7 +137,378 @@
     "href": "posts/04-kicad-kondensator-simulation/index.html#nächste-schritte",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Nächste Schritte",
-    "text": "Nächste Schritte\n\nFilter-Schaltungen simulieren (Tiefpass, Hochpass)\nOszillator-Schaltungen analysieren\nKomplexere Schaltungen mit mehreren RC-Gliedern aufbauen\n\nIm nächsten Beitrag wird aus dieser Simulation eine echte Platine."
+    "text": "Nächste Schritte\n\nFilter-Schaltungen simulieren (Tiefpass, Hochpass)\nOszillator-Schaltungen analysieren\nKomplexere Schaltungen mit mehreren RC-Gliedern aufbauen"
+  },
+  {
+    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html",
+    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html",
+    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
+    "section": "",
+    "text": "Installiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Plug-in-Paket über die Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Die Pakete stammen aus der HTLinn Cloud – derselben Quelle wie das InHouse-Plug-in."
+  },
+  {
+    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#voraussetzungen",
+    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#voraussetzungen",
+    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
+    "section": "Voraussetzungen",
+    "text": "Voraussetzungen\n\nKiCad 10 ist installiert.\nDu hast die ZIP-Datei des Bibliotheks-Pakets (Libraries) von HTLinn Cloud heruntergeladen.\nDie ZIP-Datei wurde nicht entpackt."
+  },
+  {
+    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#paket-installieren",
+    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#paket-installieren",
+    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
+    "section": "Paket installieren",
+    "text": "Paket installieren\n\nLade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.\nStarte die KiCad-Projektverwaltung (KiCad Project Manager).\nÖffne über Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) die PCM.\nWähle oben rechts Aus Datei installieren (Install from file…).\nWähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.\nDie PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf Installieren (Install), falls ein Bestätigungsdialog angezeigt wird.\nSchließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) nach der Installation.\nDie Bauteile stehen nun zur Verfügung.\n\n\n\n\n\n\n\nImportantEmpfohlen für Einsteiger: Standard-Bibliotheken deaktivieren\n\n\n\nKiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du in der Bauteilauswahl dadurch Hunderte ähnliche Bauteile – und verlierst leicht den Überblick. Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der installierten Bibliothek. Diese Einstellung ist besonders für Einsteiger dringend empfohlen.\n\nSymbol-Bibliotheken deaktivieren\n\nÖffne den Schaltplaneditor (Schematic Editor).\nWähle Einstellungen → Verwalten Bauteilbibliotheken.\nEntferne in der Spalte Aktiv (Active) das Häkchen bei allen Bibliotheken außer den selbst installierten Bibliotheken aus dem Bibliotheks-Paket.\nBestätige mit OK.\n\n\n\nFootprint-Bibliotheken deaktivieren\n\nÖffne den Leiterplatteneditor (PCB Editor).\nWähle Einstellungen → Verwalten Footprintbibliotheken.\nEntferne in der Spalte Aktiv (Active) das Häkchen bei allen Bibliotheken außer den selbst installierten Bibliotheken aus dem Bibliotheks-Paket.\nBestätige mit OK.\n\nIn der Bauteilauswahl bzw. Auswahl Footprint erscheinen danach nur noch die Bauteile deiner installierten Bibliotheken – übersichtlich und einheitlich.\nKeine Sorge: Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte Aktiv (Active) erneut, bringst du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren."
+  },
+  {
+    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#symbolbibliothek-testen",
+    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#symbolbibliothek-testen",
+    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
+    "section": "Symbolbibliothek testen",
+    "text": "Symbolbibliothek testen\n\nÖffne ein neues oder bestehendes Projekt.\nStarte den Schaltplaneditor (Schematic Editor).\nWähle die Aktion zum Platzieren eines Symbols (Place Symbol).\nÖffne die Bauteilauswahl.\nPrüfe, ob die neue Symbolbibliothek in der Bibliotheksliste verfügbar ist."
+  },
+  {
+    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#hintergrund-und-tipps",
+    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#hintergrund-und-tipps",
+    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
+    "section": "Hintergrund und Tipps",
+    "text": "Hintergrund und Tipps\n\n\n\n\n\n\nNoteWas ist im Paket enthalten?\n\n\n\nEin Bibliotheks-Paket kann mehr als nur Symbole (Symbols) und Footprints enthalten:\n\nSPICE-Modelle – erlauben die Simulation der Bauteile direkt im Schaltplaneditor (Schematic Editor)\n3D-Modelle (.step/.wrl) – sind den Footprints bereits zugeordnet und erscheinen automatisch in der 3D-Ansicht (3D Viewer) des Leiterplatteneditors (PCB Editor)\n\nAll diese Dateien werden gemeinsam vom Paket installiert – du musst sie nicht einzeln einbinden oder konfigurieren.\n\n\n\n\n\n\n\n\nTipDownload vereinfachen: Nextcloud-Desktop-App\n\n\n\nStatt die ZIP-Datei jedes Mal im Browser herunterzuladen, installiere dir einmalig die Nextcloud-Desktop-App (Nextcloud Desktop Client) und melde dich mit deinem HTLinn-Konto bei https://cloud.htlinn.ac.at an. Die Dateien der HTLinn Cloud werden dann automatisch mit deinem Nextcloud-Ordner synchronisiert – immer auf dem neuesten Stand. Wähle die ZIP-Datei bei der Installation direkt aus diesem Ordner aus, ein separater Browser-Download entfällt.\nDie App ist auch für das InHouse-Plug-in aus dem Beitrag KiCad: InHouse-Plug-in installieren nützlich."
+  },
+  {
+    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#pakete-aktualisieren",
+    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#pakete-aktualisieren",
+    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
+    "section": "Pakete aktualisieren",
+    "text": "Pakete aktualisieren\nLade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…). Wähle die ZIP-Datei unausgepackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu."
+  },
+  {
+    "objectID": "posts/03-kicad-bibliotheken-als-plugin/index.html#nächste-schritte",
+    "href": "posts/03-kicad-bibliotheken-als-plugin/index.html#nächste-schritte",
+    "title": "KiCad: Eigene Bibliotheken als Plug-in installieren",
+    "section": "Nächste Schritte",
+    "text": "Nächste Schritte\n\nNach der Installation stehen dir die Inhalte des Bibliotheks-Pakets in allen Projekten zur Verfügung – Symbole, Footprints, SPICE- und 3D-Modelle, egal ob InHouse-Bibliothek oder ein anderes Baukasten-Paket.\nDie grundlegende Bedienung der PCM wird im Beitrag KiCad: Plugin- und Content-Verwaltung erklärt.\nIm Beitrag KiCad: InHouse-Plug-in installieren erfährst du, wie du zusätzlich die InHouse-Vorlage (InHouse Template) für neue Projekte nutzt."
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html",
+    "href": "posts/01-kicad-installation/index.html",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "",
+    "text": "KiCad 10 ist die aktuelle stabile Version (Stand September 2026). Hier führen wir dich durch die Installation auf allen drei Betriebssystemen – inklusive der ersten Startvorbereitung."
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html#schritt-1-download",
+    "href": "posts/01-kicad-installation/index.html#schritt-1-download",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "Schritt 1: Download",
+    "text": "Schritt 1: Download\nGehe auf die offizielle Download-Seite https://www.kicad.org/download/ und wähle dein Betriebssystem. Nimm die stabile Version (10.0.x), nicht die Nightly-Builds – die sind nur für Tester gedacht.\n\n\n\n\n\n\nWarningImmer vom offiziellen Server laden\n\n\n\nDownloade KiCad ausschließlich von kicad.org. Inoffizielle Spiegelserver können veraltete oder veränderte Pakete enthalten.\n\n\n\n\n\nDownload-Seite auf kicad.org – wähle dein Betriebssystem\n\n\nBei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst – die Dateien sind identisch. Wähle einfach einen Server in deiner Nähe.\n\n\n\nMirror-Auswahl auf der Download-Seite"
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html#schritt-2-windows-1011",
+    "href": "posts/01-kicad-installation/index.html#schritt-2-windows-1011",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "Schritt 2: Windows (10/11)",
+    "text": "Schritt 2: Windows (10/11)\n\nLade den Windows-Installer (64-bit) als .exe herunter.\nDoppelklick auf die Datei – Windows fragt ggf. nach einer Freigabe (“Dieser App erlauben, Änderungen vorzunehmen”) → Ja.\nDer Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und akzeptiere die GPLv3-Lizenz – die du übrigens tatsächlich lesen kannst, weil sie keine versteckten Klauseln hat.\nKomponentenauswahl: Standardmäßig wird alles installiert, inklusive der offiziellen Bibliotheken und Support-Pakete für 3D-Modelle. Für Einsteiger: Standard lassen. \nZielordner bestätigen (Standard: C:\\Program Files\\KiCad\\10.0), Install klicken, kurzer Warte-Vorgang, Finish."
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html#schritt-3-macos",
+    "href": "posts/01-kicad-installation/index.html#schritt-3-macos",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "Schritt 3: macOS",
+    "text": "Schritt 3: macOS\n\nLade die .dmg-Datei von kicad.org (Apple Silicon oder Intel, je nach Mac).\nDoppelklick auf die .dmg – das Fenster mit dem KiCad-Icon erscheint.\nZiehe das KiCad-Icon in den Programme-Ordner.\nErster Start: macOS blockiert ggf. Apps “von einem nicht überprüften Entwickler” (KiCad wird ordnungsgemäß signiert – falls trotzdem eine Meldung kommt: Systemeinstellungen → Sicherheit → Trotzdem öffnen)."
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html#schritt-4-linux",
+    "href": "posts/01-kicad-installation/index.html#schritt-4-linux",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "Schritt 4: Linux",
+    "text": "Schritt 4: Linux\n\nUbuntu / Debian (und Derivate)\nDas offizielle KiCad-Team pflegt ein stabiles PPA:\nsudo add-apt-repository ppa:kicad/kicad-10.0-releases\nsudo apt update\nsudo apt install kicad\n\n\nFedora\nsudo dnf install kicad\n\n\nArch Linux\nsudo pacman -S kicad"
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html#schritt-5-erster-start-projekt-anlegen",
+    "href": "posts/01-kicad-installation/index.html#schritt-5-erster-start-projekt-anlegen",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "Schritt 5: Erster Start – Projekt anlegen",
+    "text": "Schritt 5: Erster Start – Projekt anlegen\n\nStarte KiCad (Windows: Startmenü; macOS: Programme; Linux: kicad &).\nDer Projektmanager begrüßt dich – ohne Login, ohne Aktivierung, direkt einsatzbereit.\nDatei → Neues Projekt…, Name vergeben (z. B. blinkende-led), Speicherort wählen.\nDu hast jetzt Schaltplan (.kicad_sch) und Board (.kicad_pcb) in einem Projekt – beide öffnest du direkt aus dem Projektmanager.\n\n\n\n\nKiCad-Projektmanager mit frisch angelegtem Projekt\n\n\n\n\n\n\n\n\nTipTipp: Englisch behalten\n\n\n\nDa die englischen Begriffe in Tutorials und Foren üblich sind, ist es oft einfacher, die englische Oberfläche zu nutzen. Du kannst jederzeit unter Einstellungen → Sprache wechseln."
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html#schritt-6-sprachpaket-optional",
+    "href": "posts/01-kicad-installation/index.html#schritt-6-sprachpaket-optional",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "Schritt 6: Sprachpaket (optional)",
+    "text": "Schritt 6: Sprachpaket (optional)\nFalls KiCad nicht auf Deutsch startet: Einstellungen → Sprache → Deutsch, anschließend KiCad neu starten. Die Übersetzungen kommen direkt mit dem Installer."
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html#troubleshooting",
+    "href": "posts/01-kicad-installation/index.html#troubleshooting",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "Troubleshooting",
+    "text": "Troubleshooting\n\n\n\n\n\n\nNoteHäufige Fehler\n\n\n\n\nWindows: Installer bricht ab → als Administrator ausführen.\nmacOS: “App ist beschädigt” → xattr -cr /Applications/kicad.app im Terminal ausführen (passiert selten beim offiziellen Download).\nLinux: PPA-Fehler → Distribution prüfen; auf Debian ggf. das offizielle KiCad-Repository verwenden."
+  },
+  {
+    "objectID": "posts/01-kicad-installation/index.html#nächste-schritte",
+    "href": "posts/01-kicad-installation/index.html#nächste-schritte",
+    "title": "KiCad 10 installieren – Schritt für Schritt",
+    "section": "Nächste Schritte",
+    "text": "Nächste Schritte\nJetzt, wo KiCad läuft, kannst du direkt loslegen: Öffne die mitgelieferten Demoprojekte unter Datei → Demoprojekt öffnen – oder wirf einen Blick auf die offizielle Dokumentation: https://docs.kicad.org\nViel Erfolg beim ersten eigenen Board!"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Über diesen Blog",
+    "section": "",
+    "text": "Herzlich willkommen! Dieser Blog beschäftigt sich mit KiCad, der freien Open-Source-Suite für Elektronikdesign.\nIm speziellen wird auf die Verwendung von KiCAD an der HTL Anichstraße Innsbruck eingegangen.\nNeue Themen und Verbesserungsvorschläge können gerne als issue auf GitHub eingereicht werden. Wir freuen uns über Feedback und Anregungen!\nhttps://github.com/alfred-hermes-bot/kicad-blog/issues"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "KiCad Blog",
+    "section": "",
+    "text": "Herzlich willkommen! Dieser Blog beschäftigt sich mit KiCad, der freien Open-Source-Suite für Elektronikdesign.\nIm speziellen wird auf die Verwendung von KiCAD an der HTL Anichstraße Innsbruck eingegangen.\nNeue Themen und Verbesserungsvorschläge können gerne als issue auf GitHub eingereicht werden. Wir freuen uns über Feedback und Anregungen!\nDie beste Möglichkeit ist über GitHub-Issue-Tracker.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad 10 installieren – Schritt für Schritt\n\n\n\nAnleitung\n\nInstallation\n\nKiCad\n\n\n\nVon null zum Schaltplan in 15 Minuten: Die komplette Installation von KiCad 10 auf Windows, macOS und Linux.\n\n\n\n\n\nNov 24, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: InHouse-Plug-in installieren\n\n\n\nAnleitung\n\nPlugins\n\nKiCad\n\nPCM\n\n\n\nInstalliere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager).\n\n\n\n\n\nNov 28, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Eigene Bibliotheken als Plug-in installieren\n\n\n\nAnleitung\n\nBibliotheken\n\nKiCad\n\nPCM\n\n\n\nImportiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Plug-in-Paket von der HTLinn Cloud über die Plugin- und Content-Verwaltung (Plugin and Content Manager).\n\n\n\n\n\nNov 25, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Erste Schritte - Schaltplan und Leiterplatte\n\n\n\nKiCad\n\nNachtlicht\n\nSchaltplan\n\nLeiterplatte\n\n\n\nVom KiCad-Projekt und Schaltplan bis zum Layout, DRC und den Fertigungsdaten für ein ETI-Nachtlicht.\n\n\n\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung\n\n\n\nAnleitung\n\nSimulation\n\nKiCad\n\nRC-Schaltung\n\n\n\nLerne, wie du in KiCad eine einfache RC-Schaltung simulierst und die Ladung eines Kondensators analysierst – inklusive Zeitkonstante und Spannungsverlauf.\n\n\n\n\n\nNov 26, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nDesign Rules in the InHouse template\n\n\n\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/02-kicad-inhouse-plugin/index.html",
+    "href": "posts/02-kicad-inhouse-plugin/index.html",
+    "title": "KiCad: InHouse-Plug-in installieren",
+    "section": "",
+    "text": "Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse Components) und der InHouse-Vorlage (InHouse Template) über die Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Die Pakete stammen aus der HTLinn Cloud."
+  },
+  {
+    "objectID": "posts/02-kicad-inhouse-plugin/index.html#voraussetzungen",
+    "href": "posts/02-kicad-inhouse-plugin/index.html#voraussetzungen",
+    "title": "KiCad: InHouse-Plug-in installieren",
+    "section": "Voraussetzungen",
+    "text": "Voraussetzungen\n\nKiCad 10 ist installiert.\nDu hast die ZIP-Datei des InHouse-Pakets von HTLinn Cloud heruntergeladen.\nDie ZIP-Datei wurde nicht entpackt."
+  },
+  {
+    "objectID": "posts/02-kicad-inhouse-plugin/index.html#paket-installieren",
+    "href": "posts/02-kicad-inhouse-plugin/index.html#paket-installieren",
+    "title": "KiCad: InHouse-Plug-in installieren",
+    "section": "Paket installieren",
+    "text": "Paket installieren\n\nLade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.\nStarte die KiCad-Projektverwaltung (KiCad Project Manager).\nÖffne über Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) die PCM.\nWähle oben rechts Aus Datei installieren (Install from file…).\nWähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.\nDie PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf Installieren (Install), falls ein Bestätigungsdialog angezeigt wird.\nSchließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) nach der Installation.\nÖffne den Leiterplatteneditor (PCB Editor) einmalig, damit die Bibliotheken und Vorlagen vollständig initialisiert werden.\nWenn du noch kein Projekt hast: Lege zunächst in der KiCad-Projektverwaltung (KiCad Project Manager) ein neues Projekt an, ganz egal welche Vorlage du verwendest. Es wird nur benötigt, um einmalig den Leiterplatteneditor zu öffnen.\nÖffne anschließend den Leiterplatteneditor (PCB Editor) über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.\nWenn du bereits ein Projekt hast: Öffne es in der Projektverwaltung und starte den Leiterplatteneditor über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.\nSchließe den Leiterplatteneditor danach wieder.\nSchließe alle geöffneten KiCad-Fenster und starte KiCad neu, um die Installation abzuschließen.\n\n\n\n\n\n\n\nImportantEmpfohlen für Einsteiger: Standard-Bibliotheken deaktivieren\n\n\n\nKiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog Symbol wählen (Choose Symbol) dadurch hunderte ähnliche Bauteile – und verlierst leicht den Überblick. Deaktiviere die KiCad-Standard-Bibliotheken und arbeitete ausschließlich mit der InHouse-Bibliothek. Diese Einstellung ist besonders für Einsteiger dringend empfohlen.\n\nSymbol-Bibliotheken deaktivieren\n\n\nÖffne den Schaltplaneditor (Schematic Editor).\nWähle Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries).\nEntferne in der Spalte Aktiv (Active) das Häkchen bei allen Bibliotheken außer der InHouse-Symbolbibliothek (InHouse Symbol Library).\nBestätige mit OK.\n\n\nFootprint-Bibliotheken deaktivieren\n\n\nÖffne den Leiterplatteneditor (PCB Editor).\nWähle Einstellungen (Preferences) → Footprint-Bibliotheken verwalten (Manage Footprint Libraries).\nEntferne in der Spalte Aktiv (Active) das Häkchen bei allen Bibliotheken außer der InHouse-Footprint-Bibliothek (InHouse Footprint Library).\nBestätige mit OK.\n\nIm Dialog Symbol wählen (Choose Symbol) bzw. Footprint wählen (Choose Footprint) erscheinen danach nur noch die InHouse-Bauteile – übersichtlich und einheitlich.\nKeine Sorge: Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte Aktiv (Active) erneut, bringt du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren."
+  },
+  {
+    "objectID": "posts/02-kicad-inhouse-plugin/index.html#inhouse-vorlage-testen",
+    "href": "posts/02-kicad-inhouse-plugin/index.html#inhouse-vorlage-testen",
+    "title": "KiCad: InHouse-Plug-in installieren",
+    "section": "InHouse-Vorlage testen",
+    "text": "InHouse-Vorlage testen\n\nÖffne die KiCad-Projektverwaltung (KiCad Project Manager).\nWähle Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…).\nSuche in der Vorlagenauswahl (Template Chooser) nach der InHouse-Vorlage (InHouse Template).\nWähle die Vorlage aus und erstelle das neue Projekt.\n\nDie Vorlage enthält die für die InHouse-Fertigung vorbereiteten Projekteinstellungen. Bei einer erfolgreichen Installation erscheint der Vorlageneintrag in der Vorlagenauswahl (Template Chooser)."
+  },
+  {
+    "objectID": "posts/02-kicad-inhouse-plugin/index.html#inhouse-bauteile-testen",
+    "href": "posts/02-kicad-inhouse-plugin/index.html#inhouse-bauteile-testen",
+    "title": "KiCad: InHouse-Plug-in installieren",
+    "section": "InHouse-Bauteile testen",
+    "text": "InHouse-Bauteile testen\n\nÖffne ein neues oder bestehendes Projekt.\nStarte den Schaltplaneditor (Schematic Editor).\nWähle die Aktion zum Platzieren eines Symbols (Place Symbol).\nÖffne den Dialog Symbol wählen (Choose Symbol).\nPrüfe, ob die InHouse-Symbolbibliothek (InHouse Symbol Library) in der Bibliotheksliste verfügbar ist.\n\nFalls du die Footprint-Zuweisung prüfen möchtest, öffne anschließend den Leiterplatteneditor (PCB Editor). Die InHouse-Footprint-Bibliothek (InHouse Footprint Library) sollte ebenfalls in der Bibliotheksverwaltung verfügbar sein."
+  },
+  {
+    "objectID": "posts/02-kicad-inhouse-plugin/index.html#hintergrund-und-tipps",
+    "href": "posts/02-kicad-inhouse-plugin/index.html#hintergrund-und-tipps",
+    "title": "KiCad: InHouse-Plug-in installieren",
+    "section": "Hintergrund und Tipps",
+    "text": "Hintergrund und Tipps\n\n\n\n\n\n\nTipDownload vereinfachen: Nextcloud-Desktop-App\n\n\n\nStatt die ZIP-Datei jedes Mal im Browser herunterzuladen, installiere dir einmalig die Nextcloud-Desktop-App (Nextcloud Desktop Client) und melde dich mit deinem HTLinn-Konto bei https://cloud.htlinn.ac.at an. Die Dateien der HTLinn Cloud werden dann automatisch mit deinem Nextcloud-Ordner synchronisiert – immer auf dem neuesten Stand. Wähle die ZIP-Datei bei der Installation direkt aus diesem Ordner aus, ein separater Browser-Download entfällt.\nDie App ist auch für die Bibliotheken aus dem Beitrag KiCad: Eigene Bibliotheken als Plug-in installieren nützlich."
+  },
+  {
+    "objectID": "posts/02-kicad-inhouse-plugin/index.html#nächste-schritte",
+    "href": "posts/02-kicad-inhouse-plugin/index.html#nächste-schritte",
+    "title": "KiCad: InHouse-Plug-in installieren",
+    "section": "Nächste Schritte",
+    "text": "Nächste Schritte\n\nNach der Installation stehen dir die InHouse-Bauteile und die InHouse-Vorlage in allen Projekten zur Verfügung.\nDie grundlegende Bedienung der PCM wird im Beitrag KiCad: Plugin- und Content-Verwaltung erklärt.\nDie dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag KiCad: Eigene Bibliotheken als Plug-in installieren beschrieben."
+  },
+  {
+    "objectID": "posts/02-kicad-inhouse-plugin/index.html#inhouse-plug-in-aktualisieren",
+    "href": "posts/02-kicad-inhouse-plugin/index.html#inhouse-plug-in-aktualisieren",
+    "title": "KiCad: InHouse-Plug-in installieren",
+    "section": "InHouse-Plug-in aktualisieren",
+    "text": "InHouse-Plug-in aktualisieren\nLade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…). Wähle die ZIP-Datei unausgepackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html",
+    "href": "posts/04-kicad-erste-schritte/index.html",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "",
+    "text": "In diesem Beitrag zeichnen wir den Schaltplan des ETI-Nachtlichts in KiCad. Am Ende haben wir einen geprüften Schaltplan, in dem jedes Bauteil schon weiß, welchen Footprint (Lötpads auf der Platine) es bekommt. Das ist die Grundlage für das Leiterplattenlayout weiter unten."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#so-funktioniert-die-schaltung",
+    "href": "posts/04-kicad-erste-schritte/index.html#so-funktioniert-die-schaltung",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "So funktioniert die Schaltung",
+    "text": "So funktioniert die Schaltung\nBevor wir zeichnen, kurz zur Idee: R1 (47 kΩ) und der Fotowiderstand LDR1 bilden einen Spannungsteiler an der Basis des Transistors Q1 (BC547B).\n\nHell: Der LDR hat etwa 1 kΩ, die Basisspannung bleibt unter 0,1 V, Q1 sperrt, die LED ist aus.\nDunkel: Der LDR steigt über etwa 7 kΩ, die Basis erreicht 0,65 V, Q1 leitet und die LED leuchtet.\nR2 (100 Ω) begrenzt den LED-Strom: (5 V − 3,1 V − 0,2 V) / 100 Ω ≈ 17 mA.\n\n\n\n\n\n\n\n\n\n\nRef.\nBauteil\nWert / Typ\nKiCad-Symbol\n\n\n\n\nJ1\nUSB-A-Stecker (Kupferkontakte auf der Platine)\n–\nNachtlicht:USB_A_Platinenstecker (Projektbibliothek)\n\n\nR1\nWiderstand\n47 kΩ\nPCM_InHouse_Libary:R\n\n\nR2\nWiderstand\n100 Ω\nPCM_InHouse_Libary:R\n\n\nLDR1\nFotowiderstand\nGL5528\nDevice:R_Photo (KiCad-Standard)\n\n\nQ1\nNPN-Transistor\nBC547B (oder C)\nPCM_InHouse_Libary:BC547B\n\n\nD1\nLED 5 mm\nwarmweiß\nPCM_InHouse_Libary:LED\n\n\n–\nVersorgung\n+5 V und GND\npower:+5V, power:GND"
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-1-neues-projekt-anlegen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-1-neues-projekt-anlegen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 1: Neues Projekt anlegen",
+    "text": "Schritt 1: Neues Projekt anlegen\nStarte KiCad und wähle Datei → Neues Projekt (Strg+N). KiCad 10 zeigt zuerst die Projektvorlagenauswahl. Wähle die Schulvorlage InHouse und bestätige mit OK.\n\n\n\nDie Projektvorlagenauswahl. Die Vorlage „InHouse“ ist markiert, rechts steht ihre Beschreibung (HTL InHouse, Version 2.8).\n\n\n\n\n\n\n\n\nNoteDie Vorlage InHouse\n\n\n\nDie Vorlage kommt mit dem KiCad-Paket „HTL InHouse“ (Plugin- und Content-Verwaltung). Sie bringt mit:\n\ndas HTL-Schriftfeld mit Logo, Blattgröße A4, Firma „HTL Anichstrasse“,\nDesignregeln für den Inhouse-Druck: Leiterbahn mindestens 1,0 mm, Abstand 0,5 mm, Bohrung 0,8 mm,\ndie Bibliotheken PCM_InHouse_Libary (Symbole, auch mit SPICE-Modellen) und PCM_InHouse_Libary_Footprints (Footprints mit 2-mm-Pads und 0,8-mm-Bohrung),\nein Jobset, das Vorder- und Rückseite als PDF in den Ordner export schreibt.\n\nFehlt „InHouse“ in der Liste: einmal den Leiterplatteneditor öffnen, das Paket legt die Vorlage dabei an.\n\n\nDanach kommt der Dateidialog „Neuer Projektordner“. Gib als Namen ETI_Nachtlicht ein und lass „Ein neues Verzeichnis für das Projekt erstellen“ angehakt. So landen alle Dateien sauber in einem eigenen Ordner.\n\n\n\nDateidialog „Neuer Projektordner“ mit dem Namen ETI_Nachtlicht.\n\n\nKiCad legt jetzt drei Dateien an: das Projekt (.kicad_pro), den Schaltplan (.kicad_sch) und die Leiterplatte (.kicad_pcb). Im Projektmanager links siehst du sie, rechts startest du die einzelnen Werkzeuge.\n\n\n\nDer KiCad-Projektmanager mit dem Projekt ETI_Nachtlicht. In unserem Projekt liegen zusätzlich die eigene Footprint-Bibliothek Nachtlicht.pretty, die Symbolbibliothek Nachtlicht.kicad_sym und der Ordner 3dmodels.\n\n\n\n\n\n\n\n\nTipEigene Bibliotheken im Projekt\n\n\n\nWiderstände, Transistor und LED kommen aus der InHouse-Bibliothek. Zwei Teile gibt es dort nicht: den USB-Platinenstecker (Symbol und Footprint) und den Footprint für den LDR. Die liegen in der kleinen Projektbibliothek Nachtlicht im Projektordner und sind in fp-lib-table und sym-lib-table eingetragen. So funktioniert das Projekt auf jedem Rechner, auf dem das Paket „HTL InHouse“ installiert ist."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-2-schaltplaneditor-öffnen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-2-schaltplaneditor-öffnen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 2: Schaltplaneditor öffnen",
+    "text": "Schritt 2: Schaltplaneditor öffnen\nKlicke im Projektmanager auf Schaltplaneditor. Du siehst ein leeres A4-Blatt mit Schriftfeld rechts unten. Rechts ist die Werkzeugleiste zum Zeichnen, links die Anzeigeoptionen.\n\n\n\nLeerer Schaltplan mit dem HTL-Schriftfeld aus der Vorlage. Titel, Revision und Datum füllst du über Datei → Seiteneinstellungen aus."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-3-symbole-hinzufügen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-3-symbole-hinzufügen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 3: Symbole hinzufügen",
+    "text": "Schritt 3: Symbole hinzufügen\nDrücke A (oder klicke rechts auf das Symbol mit dem Operationsverstärker). Es öffnet sich der Dialog „Symbol wählen“. Tippe oben den Namen ein, z. B. BC547B, und nimm den Treffer aus PCM_InHouse_Libary. Rechts siehst du eine Vorschau mit Pinnummern und dem passenden Footprint. Die InHouse-Symbole haben den Footprint schon eingetragen. Mit OK hängt das Symbol am Mauszeiger, ein Linksklick setzt es ab.\n\n\n\nSymbolauswahl mit Suchbegriff BC547B aus der InHouse-Bibliothek, rechts die Vorschau mit Footprint HTLinn_BJT_TO-92A-2. Pin 1 = Kollektor, 2 = Basis, 3 = Emitter.\n\n\nSetze so alle Bauteile aus der Tabelle oben. Die Versorgungssymbole +5V und GND findest du am schnellsten mit P (Power-Symbol hinzufügen).\nDie wichtigsten Tasten beim Platzieren:\n\n\n\nTaste\nWirkung\n\n\n\n\nA\nSymbol hinzufügen\n\n\nP\nVersorgungssymbol (+5V, GND) hinzufügen\n\n\nR\nDrehen um 90°\n\n\nX / Y\nSpiegeln\n\n\nM\nVerschieben (Verbindungen reißen ab)\n\n\nG\nZiehen (Verbindungen bleiben dran)\n\n\nE\nEigenschaften bearbeiten\n\n\nEntf\nLöschen"
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-4-bauteile-anordnen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-4-bauteile-anordnen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 4: Bauteile anordnen",
+    "text": "Schritt 4: Bauteile anordnen\nOrdne die Symbole so an, dass der Strom von oben (+5 V) nach unten (GND) fließt. Links der USB-Stecker, in der Mitte der Spannungsteiler R1/LDR1, rechts der Laststrang LED → R2 → Q1. So kann man den Plan später leicht lesen.\n\n\n\nAlle Symbole sind platziert, aber noch nicht verbunden."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-5-verdrahten",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-5-verdrahten",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 5: Verdrahten",
+    "text": "Schritt 5: Verdrahten\nDrücke W (Leitung zeichnen) oder wähle rechts das Werkzeug mit der grünen Linie. Klicke auf das Pin-Ende (kleiner Kreis), auf jeden Knick und zum Schluss auf das Ziel-Pin. Ein Doppelklick oder Esc beendet die Leitung.\n\n\n\nDie Leitung von J1 Pin 1 (VBUS) wird gerade zu +5V gezogen. Die blaue Linie hängt noch am Mauszeiger.\n\n\nWo drei Leitungen zusammenkommen, setzt KiCad automatisch einen Verbindungspunkt (grüner Punkt). Kreuzen sich zwei Leitungen ohne Punkt, sind sie nicht verbunden.\nDie Pins D− und D+ des USB-Steckers bleiben frei. Damit der Elektrische-Regeln-Check (Schritt 10) nicht meckert, setzt du dort mit Q ein Nicht-verbunden-Kreuz (blaues ×).\n\n\n\nFertig verdrahtet. D− und D+ sind mit einem blauen × als absichtlich offen markiert."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-6-netze-beschriften",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-6-netze-beschriften",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 6: Netze beschriften",
+    "text": "Schritt 6: Netze beschriften\nGib wichtigen Leitungen einen Namen: Drücke L (Label), tippe den Namen und setze das Label auf die Leitung. Wir nennen die Netze BASIS, KOLLEKTOR und LED_K. Diese Namen tauchen später im Leiterplatteneditor wieder auf und helfen beim Routen und Messen.\n\n\n\nSchaltplan mit Netzlabels BASIS, KOLLEKTOR und LED_K."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-7-werte-und-eigenschaften-eintragen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-7-werte-und-eigenschaften-eintragen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 7: Werte und Eigenschaften eintragen",
+    "text": "Schritt 7: Werte und Eigenschaften eintragen\nFahre mit der Maus auf ein Bauteil und drücke E. Im Dialog Symboleigenschaften trägst du den Wert ein (z. B. 47k) und, wenn du es schon weißt, den Footprint. Eigene Felder wie „Bauform“ kannst du mit + hinzufügen, sie landen später in der Stückliste.\n\n\n\nSymboleigenschaften von R1: Wert 47k, Footprint PCM_InHouse_Libary_Footprints:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.\n\n\n\n\n\n\n\n\nImportantR1 ist mehr als ein Widerstand\n\n\n\nUnsere Platine ist zweiseitig, aber die Werkstatt hat keine Durchkontaktierung. R1 wird deshalb oben und unten gelötet und verbindet so die beiden Kupferseiten. Der Footprint ist derselbe wie bei R2, der Unterschied entsteht erst beim Löten. Mehr dazu im Abschnitt Leiterplatte designen."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-8-annotieren",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-8-annotieren",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 8: Annotieren",
+    "text": "Schritt 8: Annotieren\nNeue Symbole heißen zuerst R?, Q? usw. Unter Werkzeuge → Schaltplan annotieren vergibt KiCad automatisch Nummern (R1, R2, …). Lass die Voreinstellungen und klicke Annotieren. Der Transistor aus der InHouse-Bibliothek bekommt das Kürzel T (T1). In unserem Projekt heißt er aus älteren Unterlagen noch Q1, beides ist richtig.\n\n\n\nDialog „Schaltplan annotieren“."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-9-footprints-zuweisen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-9-footprints-zuweisen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 9: Footprints zuweisen",
+    "text": "Schritt 9: Footprints zuweisen\nJedes Symbol braucht einen Footprint, also die Pads, die später auf die Platine kommen. Öffne Werkzeuge → Footprints zuweisen. Das Fenster heißt in KiCad 10 „Bauteilfootprints zuweisen“. Links wählst du die Bibliothek. Für R1, R2, Q1 und D1 ist das PCM_InHouse_Libary_Footprints, für J1 und LDR1 die Projektbibliothek Nachtlicht. In der Mitte wählst du das Bauteil, rechts per Doppelklick den passenden Footprint. Bei den InHouse-Symbolen ist er schon eingetragen, du prüfst hier also nur.\n\n\n\nFootprint-Zuordnung. Links ist die Bibliothek „PCM_InHouse_Libary_Footprints“ gewählt, für Q1 ist HTLinn_BJT_TO-92A-2 markiert.\n\n\n\n\n\n\n\n\n\n\n\nRef.\nFootprint\nBibliothek\nWarum\n\n\n\n\nJ1\nUSB_A_Platinenstecker\nNachtlicht\n4 Kupferkontakte auf der Oberseite, Platine genau 12,0 mm breit\n\n\nR1, R2\nR_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\nInHouse\nliegend, Rastermaß 10,16 mm, Pads Ø 2 mm\n\n\nQ1\nHTLinn_BJT_TO-92A-2\nInHouse\nTO-92, Pads 2 × 2 mm im Raster 2,54 mm\n\n\nD1\nLED_D5.0mm\nInHouse\neckiges Pad = Kathode, Bohrung 0,9 mm\n\n\nLDR1\nLDR_5mm_P3.4mm_Werkstatt\nNachtlicht\nRastermaß 3,4 mm passt zum GL5528 ohne Biegen\n\n\n\nAlle InHouse-Footprints haben ihre Pads oben und unten (Bohrung 0,8 mm, nur die LED 0,9 mm). Was das für eine Platine ohne Durchkontaktierung heißt, steht im Abschnitt Leiterplatte designen.\nMit OK werden die Zuordnungen in den Schaltplan übernommen."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-10-elektrische-regeln-prüfen-erc",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-10-elektrische-regeln-prüfen-erc",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 10: Elektrische Regeln prüfen (ERC)",
+    "text": "Schritt 10: Elektrische Regeln prüfen (ERC)\nStarte Inspektion → Elektrische Regeln überprüfen (ERC) und klicke ERC starten. Der ERC findet offene Pins, nicht angeschlossene Versorgungen und Konflikte zwischen Pin-Typen.\n\n\n\nERC: 0 Fehler. Falls die Liste leer bleibt: unten bei Zeige das Häkchen Alle setzen.\n\n\n\n\n\n\n\n\nNoteWarum kein PWR_FLAG?\n\n\n\nIn vielen Anleitungen steht, dass man an +5V und GND ein PWR_FLAG setzen soll, damit der ERC weiß, dass die Netze versorgt werden. Beim Nachtlicht ist das falsch: Im Symbol des USB-Steckers sind VBUS und GND schon als Stromausgang definiert, denn die Spannung kommt ja aus dem Ladegerät. Ein zusätzliches PWR_FLAG ist ein zweiter Stromausgang am selben Netz, und der ERC meldet dann „Pins vom Typ Stromausgang und Stromausgang sind verbunden“. Die alte Projektversion (Rev 3) hatte genau diese zwei Fehler."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#ergebnis",
+    "href": "posts/04-kicad-erste-schritte/index.html#ergebnis",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Ergebnis",
+    "text": "Ergebnis\nDer fertige Schaltplan mit Beschreibungstexten. Speichern mit Strg+S.\n\n\n\nDer fertige Schaltplan im Editor.\n\n\nFür die Werkstattmappe exportiert man den Plan als PDF (Datei → Plotten, Format PDF):\n\n\n\nSchaltplan als PDF exportiert (kicad-cli sch export pdf)."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#leiterplatte-designen",
+    "href": "posts/04-kicad-erste-schritte/index.html#leiterplatte-designen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Leiterplatte designen",
+    "text": "Leiterplatte designen\nJetzt wird aus dem Schaltplan eine echte Platine. Das Besondere am Nachtlicht: Die Platine ist der USB-Stecker. Sie muss also genau 12,0 mm breit sein, und die vier Kontakte müssen an der richtigen Stelle sitzen."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#die-werkstatt-vorgaben",
+    "href": "posts/04-kicad-erste-schritte/index.html#die-werkstatt-vorgaben",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Die Werkstatt-Vorgaben",
+    "text": "Die Werkstatt-Vorgaben\nBevor wir anfangen, die Regeln, nach denen die Platine gebaut wird. Die meisten bringt die Vorlage InHouse schon mit, sie passen zur Werkstatt (Fotoätzen, Handbohren, Handlöten):\n\n\n\n\n\n\n\n\nVorgabe\nWert\nGrund\n\n\n\n\nGröße\n12,0 × 48 mm\n12,0 mm = Breite der USB-A-Buchse\n\n\nLagen\nzweiseitig (F.Cu oben, B.Cu unten)\nsonst passen die Leiterbahnen nicht\n\n\nDurchkontaktierung\nkeine\ngibt es in der Werkstatt nicht\n\n\nLeiterbahnen\nmindestens 1,0 mm (InHouse)\nsicher zu ätzen\n\n\nMindestabstand\n0,5 mm (InHouse)\nToleranz beim Belichten\n\n\nBohrungen\n0,8 mm, LED 0,9 mm (InHouse-Footprints)\nStandardbohrer der Werkstatt\n\n\nPads\nØ 2 mm, oben und unten (InHouse-Footprints)\nleichter zu treffen und zu löten\n\n\nAbstand zum Rand\n0,5 mm (selbst eingehalten)\nKupfer darf beim Sägen/Fräsen nicht ausreißen\n\n\n\n\n\n\n\n\n\nImportantOhne Durchkontaktierung zweiseitig: so geht’s\n\n\n\nEin Loch verbindet oben und unten nicht automatisch. Wo eine Leiterbahn die Seite wechselt, muss das Bauteilbein auf beiden Seiten gelötet werden. Beim Nachtlicht gibt es genau zwei solche Stellen: R1 (beide Beine oben und unten gelötet) und eine Drahtbrücke für GND.\nDie InHouse-Footprints haben ihre Pads auf beiden Seiten. Oben sind sie also auch als Kupferring da, obwohl dort meist nicht gelötet wird. Für das Layout heißt das: Eine Leiterbahn auf der Oberseite muss genauso Abstand zu allen Pads halten wie auf der Unterseite. Der DRC prüft das."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-1-leiterplatteneditor-öffnen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-1-leiterplatteneditor-öffnen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 1: Leiterplatteneditor öffnen",
+    "text": "Schritt 1: Leiterplatteneditor öffnen\nKlicke im Projektmanager auf Leiterplatteneditor. Am Anfang ist nur der schwarze Arbeitsbereich zu sehen. Rechts ist die Lagenliste: Hier wählst du, auf welcher Lage du zeichnest (F.Cu = Kupfer oben, B.Cu = Kupfer unten, Edge.Cuts = Platinenumriss).\n\n\n\nLeiterplatteneditor mit nur dem Platinenumriss 12 × 48 mm (Lage Edge.Cuts)."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-2-platinenumriss-zeichnen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-2-platinenumriss-zeichnen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 2: Platinenumriss zeichnen",
+    "text": "Schritt 2: Platinenumriss zeichnen\nWähle rechts in der Lagenliste Edge.Cuts und zeichne mit dem Rechteck-Werkzeug (rechte Werkzeugleiste) den Umriss. Am genauesten geht es so: Rechteck grob zeichnen, dann E drücken und die Eckpunkte als Zahlen eintragen. Beim Nachtlicht ist der Umriss von (100 / 97) bis (112 / 145) mm, also genau 12 × 48 mm. Die Steckerspitze liegt unten."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-3-platinenkonfiguration",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-3-platinenkonfiguration",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 3: Platinenkonfiguration",
+    "text": "Schritt 3: Platinenkonfiguration\nUnter Datei → Platinenkonfiguration stellst du die Werkstatt-Regeln ein.\nLagen: Zwei Kupferlagen, F.Cu und B.Cu, beide als Signal.\n\n\n\nPlatinenkonfiguration → Lagenaufbau der Platine → Platineneditor-Lagen. F.Cu und B.Cu sind die beiden Kupferlagen.\n\n\nEinschränkungen: Hier stehen die Mindestwerte, gegen die der DRC (Schritt 9) prüft. Die Vorlage InHouse trägt schon ein: Mindestfreiraum 0,5 mm, minimale Leiterbahnbreite 1,0 mm, minimales Durchloch 0,8 mm.\n\n\n\nDesignregeln → Einschränkungen.\n\n\nNetzklassen: Die Netzklasse Default gibt die Breite vor, mit der jede neue Leiterbahn gezeichnet wird: 1,0 mm, Freiraum 0,5 mm. Auch das kommt aus der Vorlage.\n\n\n\nDesignregeln → Netzklassen. Default: Freiraum 0,5 mm, Leiterbahnbreite 1,0 mm."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-4-platine-aus-dem-schaltplan-aktualisieren",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-4-platine-aus-dem-schaltplan-aktualisieren",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 4: Platine aus dem Schaltplan aktualisieren",
+    "text": "Schritt 4: Platine aus dem Schaltplan aktualisieren\nJetzt holen wir die Bauteile aus dem Schaltplan: Werkzeuge → Platine aus Schaltplan aktualisieren (F8). Der Dialog listet, was hinzugefügt wird: sechs Footprints und ihre Verbindungen. Unten muss Fehler: 0 stehen. Dann Platine aktualisieren.\n\n\n\n„Platine aus Schaltplan aktualisieren“: D1, J1, LDR1, Q1, R1, R2 werden hinzugefügt, 0 Warnungen, 0 Fehler.\n\n\nNach Schließen hängen alle Footprints als Haufen am Mauszeiger. Klicke neben die Platine, um sie abzulegen.\n\n\n\nDie Footprints liegen neben der Platine, die Luftlinien zeigen schon die Verbindungen. Mit Strg+Pos1 zoomst du auf alle Objekte, Pos1 passt nur die Platine ein."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-5-bauteile-platzieren",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-5-bauteile-platzieren",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 5: Bauteile platzieren",
+    "text": "Schritt 5: Bauteile platzieren\nJetzt kommt der wichtigste Teil des Layouts: die Lage der Bauteile. Ziehe jeden Footprint mit M an seinen Platz, drehe mit R. Die dünnen Linien sind Luftlinien (Ratsnest): Sie zeigen, welche Pads noch verbunden werden müssen. Gutes Platzieren heißt: möglichst kurze Luftlinien, möglichst wenige Kreuzungen.\n\n\n\nAlle Bauteile sind platziert, aber noch nicht geroutet. Die dünnen Linien sind die Luftlinien (unten: „Ungeroutet 8“).\n\n\nSo sind die Bauteile beim Nachtlicht angeordnet, und warum:\n\nJ1 (USB-Kontakte) ganz unten an der Steckerspitze, auf der Oberseite. VBUS (+) rechts, GND (−) links, von oben gesehen mit der Spitze unten.\nD1 (LED) ganz oben am Ende: Dort steckt später das Acryl darüber.\nLDR1 mittig, als einziges Bauteil auf der Unterseite: Er schaut nach unten durch ein Fenster im Halter, damit ihn die eigene LED nicht blendet.\nR1, R2, Q1 in der Mitte, Widerstände liegend: R2 links, Q1 in der Mitte, R1 rechts. Auf 12 mm Breite passen drei Reihen 2-mm-Pads mit je 0,5 mm Abstand gerade so nebeneinander, dazu links und rechts je eine 1-mm-Bahn am Rand.\n\n\n\n\n\n\n\nWarningPolarität prüfen!\n\n\n\nDie erste Version des Nachtlichts (Rev 1) war verpolt: +5 V lag auf dem Kontakt, der in der Buchse GND ist. Prüfe deshalb immer: Von oben gesehen, Steckerspitze unten, ist VBUS (Pin 1) rechts. Der Kupfertext „+“ und „–“ über den Kontakten hilft später bei der Kontrolle."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-6-leiterbahnen-auf-der-unterseite-routen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-6-leiterbahnen-auf-der-unterseite-routen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 6: Leiterbahnen auf der Unterseite routen",
+    "text": "Schritt 6: Leiterbahnen auf der Unterseite routen\nWähle rechts B.Cu (oder drücke Bild ↓). Fahre auf ein Pad und drücke X (Leiterbahn routen). Klicke an jedem Knick, Doppelklick am Ziel-Pad beendet die Bahn. Die Luftlinie des Netzes verschwindet, sobald es verbunden ist.\n\n\n\nDie Unterseite (blau, B.Cu) ist geroutet. Es fehlen nur noch die Verbindungen zu den USB-Kontakten oben.\n\n\nNützliche Tasten beim Routen:\n\n\n\n\n\n\n\nTaste\nWirkung\n\n\n\n\nX\nLeiterbahn routen\n\n\nV\nbeim Routen: Lage wechseln (setzt ein Via)\n\n\nBild ↑ / Bild ↓\naktive Lage F.Cu / B.Cu\n\n\n/\nKnickrichtung wechseln\n\n\nW / Shift+W\nnächste / vorherige Leiterbahnbreite\n\n\nRücktaste\nletztes Segment zurücknehmen\n\n\nU\nganze Verbindung markieren"
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-7-oberseite-routen-seitenwechsel-ohne-durchkontaktierung",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-7-oberseite-routen-seitenwechsel-ohne-durchkontaktierung",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 7: Oberseite routen, Seitenwechsel ohne Durchkontaktierung",
+    "text": "Schritt 7: Oberseite routen, Seitenwechsel ohne Durchkontaktierung\nDie USB-Kontakte liegen oben (F.Cu). Also müssen +5V, GND und das Netz BASIS irgendwo auf die Oberseite wechseln. Da es keine Durchkontaktierung gibt, nutzen wir:\n\nR1 hat auf beiden Seiten Pads. Seine Beine werden oben und unten gelötet und tragen +5V und BASIS auf die andere Seite.\nFür GND setzt man ein Via (beim Routen V) zwischen R2 und Q1. In der Werkstatt wird daraus eine Drahtbrücke: ein Stück Draht durchs Loch, oben und unten gelötet. Das Via ist mit 2,2 mm Durchmesser und 0,8 mm Bohrung bewusst groß.\nOben läuft GND am linken Rand, +5V am rechten Rand. Zwischen den Pads von R2, Q1 und R1 ist für eine 1-mm-Bahn kein Platz, deshalb geht GND quer unter dem Körper von R2 hindurch zum Via.\n\nAlle Bahnen sind 1,0 mm breit (Netzklasse Default). Den Text „Elektronik & Technische Informatik“ setzt du mit Strg+Shift+T direkt in die Lage F.Cu: Er wird mitgeätzt.\n\n\n\nFertig geroutet: rot = Oberseite (F.Cu), blau = Unterseite (B.Cu). Unten steht „Ungeroutet 0“."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-8-kupferlagen-einzeln-kontrollieren",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-8-kupferlagen-einzeln-kontrollieren",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 8: Kupferlagen einzeln kontrollieren",
+    "text": "Schritt 8: Kupferlagen einzeln kontrollieren\nSo sehen die beiden Seiten allein aus, jeweils von oben betrachtet:\n\n\n\nLinks F.Cu wie im Editor, Mitte F.Cu gespiegelt (so kommt die Oberseite auf die Folie), rechts B.Cu (von oben gesehen, die Schrift ist deshalb spiegelverkehrt). Exportiert mit kicad-cli pcb export pdf.\n\n\nKontrolle: Oben ist „Elektronik & Technische Informatik“ lesbar und „+“ steht rechts. Auf der Unterseite ist „LÖTSEITE“ lesbar, wenn man die Platine umdreht."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-9-designregeln-prüfen-drc",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-9-designregeln-prüfen-drc",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 9: Designregeln prüfen (DRC)",
+    "text": "Schritt 9: Designregeln prüfen (DRC)\nInspektion → Designregeln überprüfen (DRC) und DRC starten. Wichtig sind Fehler: 0 und Unverbundene Elemente: 0: Dann ist jede Verbindung aus dem Schaltplan als Leiterbahn da und nichts ist zu eng.\n\n\n\nDRC: 0 Fehler, 22 Warnungen, 0 unverbundene Elemente.\n\n\nDie Warnungen betreffen den Bestückungsdruck (Silkscreen) und sich überlappende Courtyards (die Sperrflächen um die Bauteile). Den Bestückungsdruck drucken wir in der Werkstatt nicht. Bei den Courtyards ist das Absicht: Q1 sitzt nicht direkt auf der Platine, sondern wird mit der Lötlehre 3 mm hoch gelötet und steht damit über R1 und R2. In der Vorlage sind Courtyard-Verstöße Fehler. Im Projekt haben wir unter Platinenkonfiguration → Designregeln → Verstoß-Schweregrade die Punkte „Abstandsflächenüberschneidung“ und „Metallisierte Bohrung innerhalb Abstandsfläche“ auf Warnung gestellt. Ändere das nur, wenn du wie hier weißt, warum sich die Flächen überlappen dürfen.\n\n\n\n\n\n\nTipFehler verstehen, nicht wegklicken\n\n\n\nKlickt man eine Meldung an, springt der Editor an die Stelle. Ein echter Fehler ist zum Beispiel eine Bahn auf der Oberseite, die zu nah an einem Pad vorbeiläuft. Weil die InHouse-Pads auf beiden Seiten Kupfer haben, wäre das auf der geätzten Platine ein Kurzschluss."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-10-3d-ansicht",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-10-3d-ansicht",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 10: 3D-Ansicht",
+    "text": "Schritt 10: 3D-Ansicht\nMit Ansicht → 3D-Betrachter (Alt+3) siehst du die bestückte Platine. Hier fallen Fehler auf, die man im 2D-Layout übersieht: Bauteile, die sich berühren, falsch herum stehende Transistoren, ein LDR auf der falschen Seite.\n\n\n\n\n\n\n3D-Betrachter, Ansicht von oben.\n\n\n\n\n\n\n\nSchräg von vorne. Mit der Maus (linke Taste) drehen, Mausrad zoomt.\n\n\n\n\n\n\n\n\nUnterseite (im 3D-Betrachter Ansicht → Ansicht unten, Shift+Z): Hier sitzt nur der LDR. Damit Q1 im 3D-Bild wie auf der echten Platine 3 mm hoch steht, ist bei seinem 3D-Modell in den Footprint-Eigenschaften ein Versatz Z = 3 mm eingetragen."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-11-fertigungsdaten-erzeugen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-11-fertigungsdaten-erzeugen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 11: Fertigungsdaten erzeugen",
+    "text": "Schritt 11: Fertigungsdaten erzeugen\nFür das Inhouse-Druck-Programm reicht die Datei .kicad_pcb direkt. Für Fräse, LPKF oder einen Leiterplattenhersteller erzeugt man Gerber- und Bohrdateien.\nGerber: Datei → Fertigungsdaten → Gerberdatei(en) (oder Datei → Plotten). Format Gerber, Ausgabeverzeichnis gerber/. Angehakt werden F.Cu, B.Cu, F.Mask, B.Mask und Edge.Cuts. Dann Plotten.\n\n\n\n\n\n\nDialog „Plotten“ mit den Lagen für die Fertigung.\n\n\n\n\n\n\n\nNach „Plotten“: unten die Meldungen, am Ende „Fertig.“\n\n\n\n\n\nBohrdatei: im selben Dialog Bohrdateien erzeugen (oder Datei → Fertigungsdaten → Bohrdateien), Format Excellon, Ursprung Absolut, Einheit Millimeter, dann Erstellen. Die Platine hat 11 Bauteillöcher und 1 Via (Drahtbrücke) = 12 Löcher: 10 × 0,8 mm und 2 × 0,9 mm (LED).\n\n\n\nBohrdateien erzeugen: Excellon, Millimeter. Unten bei „Meldungen“ steht nach „Erstellen“ „Fertig.“\n\n\nKontrolle im Gerber-Betrachter: Öffne die erzeugten Dateien im Gerber-Betrachter aus dem Projektmanager. So siehst du genau, was die Maschine oder der Hersteller bekommt.\n\n\n\nGerber-Betrachter mit F.Cu, B.Cu, Umriss und Bohrdateien aus dem Ordner gerber/."
+  },
+  {
+    "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-12-der-nutzen",
+    "href": "posts/04-kicad-erste-schritte/index.html#schritt-12-der-nutzen",
+    "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
+    "section": "Schritt 12: Der Nutzen",
+    "text": "Schritt 12: Der Nutzen\nEine einzelne Platine von 12 × 48 mm ist zum Belichten und Bohren unpraktisch. Deshalb gibt es im Projekt Nutzen: mehrere Platinen auf einem Rohling.\n\n10er-Nutzen (ETI_Nachtlicht_InHouse_Nutzen10.kicad_pcb): 5 × 2 Platinen auf 86 × 113 mm\n\nIn zwei gegenüberliegenden Ecken sitzen Passbohrungen (runde Kupferpads Ø 4,8 mm mit 0,8-mm-Bohrpunkt, links unten und rechts oben). Mit ihnen werden später die Folien und die LPKF-Kamera ausgerichtet.\n\n\n\nDer 10er-Nutzen im Leiterplatteneditor. Links unten und rechts oben die gelben Passbohrungen.\n\n\nDamit sind Schaltplan, Leiterplatte und Fertigungsdaten für das ETI-Nachtlicht vorbereitet."
   },
   {
     "objectID": "posts/xx-Design Rules.html",
