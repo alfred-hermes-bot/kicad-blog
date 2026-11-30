@@ -1,12 +1,341 @@
 ---
-title: "KiCad: Erste Schritte"
+title: "KiCad: Erste Schritte - Schaltplan und Leiterplatte"
 order: 4
-date: 2026-11-25
-categories: [Anleitung, Einstieg, KiCad]
-description: "Du möchtest mit KiCad loslegen? Dieses externe Tutorial begleitet dich bei den ersten Schritten."
+date: 2026-11-30
+categories: [KiCad, Nachtlicht, Schaltplan, Leiterplatte]
+description: "Vom KiCad-Projekt und Schaltplan bis zum Layout, DRC und den Fertigungsdaten für ein ETI-Nachtlicht."
+image: images/titel.png
 ---
+In diesem Beitrag zeichnen wir den Schaltplan des ETI-Nachtlichts in KiCad. Am Ende haben wir einen geprüften Schaltplan, in dem jedes Bauteil schon weiß, welchen **Footprint** (Lötpads auf der Platine) es bekommt. Das ist die Grundlage für das Leiterplattenlayout weiter unten.
 
-Du möchtest mit KiCad loslegen? Da es hier noch keine eigene Anleitung zu
-den ersten Schritten gibt, empfehlen wir dieses Tutorial:
+## So funktioniert die Schaltung
 
-[KiCad-Tutorial: Erste Schritte mit KiCad](https://www.build-electronic-circuits.com/kicad-tutorial/)
+Bevor wir zeichnen, kurz zur Idee: **R1 (47 kΩ)** und der **Fotowiderstand LDR1** bilden einen Spannungsteiler an der Basis des Transistors **Q1 (BC547B)**.
+
+- **Hell:** Der LDR hat etwa 1 kΩ, die Basisspannung bleibt unter 0,1 V, Q1 sperrt, die LED ist aus.
+- **Dunkel:** Der LDR steigt über etwa 7 kΩ, die Basis erreicht 0,65 V, Q1 leitet und die LED leuchtet.
+- **R2 (100 Ω)** begrenzt den LED-Strom: (5 V − 3,1 V − 0,2 V) / 100 Ω ≈ **17 mA**.
+
+| Ref. | Bauteil | Wert / Typ | KiCad-Symbol |
+|---|---|---|---|
+| J1 | USB-A-Stecker (Kupferkontakte auf der Platine) | – | `PCM_InHouse_Libary:USB_A_Platinenstecker` |
+| R1 | Widerstand | 47 kΩ | `PCM_InHouse_Libary:R` |
+| R2 | Widerstand | 100 Ω | `PCM_InHouse_Libary:R` |
+| LDR1 | Fotowiderstand | GL5528 | `PCM_InHouse_Libary:LDR_GL5528` |
+| Q1 | NPN-Transistor | BC547B | `PCM_InHouse_Libary:BC547B` |
+| D1 | LED 5 mm, THT | – | `PCM_InHouse_Libary:LED_THT` |
+| – | Versorgung | +5 V und GND | `power:+5V`, `power:GND` |
+
+## Schritt 1: Neues Projekt anlegen
+
+Starte KiCad und wähle **Datei → Neues Projekt** (<kbd>Strg</kbd>+<kbd>N</kbd>). KiCad 10 zeigt zuerst die **Projektvorlagenauswahl**. Wähle die Schulvorlage **InHouse** und bestätige mit **OK**.
+
+![Die Projektvorlagenauswahl. Die Vorlage „InHouse“ ist markiert, rechts steht ihre Beschreibung (HTL InHouse, Version 2.8).](images/k02a_vorlagenauswahl.png)
+
+::: {.callout-note}
+## Die Vorlage InHouse
+Die Vorlage kommt mit dem KiCad-Paket **„HTL InHouse“** (Plugin- und Content-Verwaltung). Sie bringt mit:
+
+- das **HTL-Schriftfeld** mit Logo, Blattgröße A4, Firma „HTL Anichstrasse“,
+- Designregeln für den Inhouse-Druck: Leiterbahn mindestens **1,0 mm**, Abstand **0,5 mm**, Bohrung **0,8 mm**,
+- die Bibliotheken **PCM_InHouse_Libary** (Symbole, auch mit SPICE-Modellen) und **PCM_InHouse_Libary_Footprints** (Footprints mit 2-mm-Pads und 0,8-mm-Bohrung),
+- ein Jobset, das Vorder- und Rückseite als PDF in den Ordner `export` schreibt.
+
+Fehlt „InHouse“ in der Liste: einmal den Leiterplatteneditor öffnen, das Paket legt die Vorlage dabei an.
+:::
+
+Danach kommt der Dateidialog **„Neuer Projektordner“**. Gib als Namen `ETI_Nachtlicht` ein und lass **„Ein neues Verzeichnis für das Projekt erstellen“** angehakt. So landen alle Dateien sauber in einem eigenen Ordner.
+
+![Dateidialog „Neuer Projektordner“ mit dem Namen ETI_Nachtlicht.](images/k02_neues_projekt.png)
+
+KiCad legt jetzt drei Dateien an: das Projekt (`.kicad_pro`), den Schaltplan (`.kicad_sch`) und die Leiterplatte (`.kicad_pcb`). Im Projektmanager links siehst du sie, rechts startest du die einzelnen Werkzeuge.
+
+![Der KiCad-Projektmanager mit dem Projekt ETI_Nachtlicht und den Projektdateien.](images/k01_projektmanager.png)
+
+::: {.callout-tip}
+## Alle Bauteile aus dem Plug-in
+Alle Bauteile dieses Projekts – einschließlich USB-Platinenstecker und Fotowiderstand – kommen aus den InHouse-Symbol- und Footprint-Bibliotheken. Eine separate Projektbibliothek ist nicht nötig.
+:::
+
+## Schritt 2: Schaltplaneditor öffnen
+
+Klicke im Projektmanager auf **Schaltplaneditor**. Du siehst ein leeres A4-Blatt mit Schriftfeld rechts unten. Rechts ist die Werkzeugleiste zum Zeichnen, links die Anzeigeoptionen.
+
+![Leerer Schaltplan mit dem HTL-Schriftfeld aus der Vorlage. Titel, Revision und Datum füllst du über **Datei → Seiteneinstellungen** aus.](images/k03_schaltplan_leer.png)
+
+## Schritt 3: Symbole hinzufügen
+
+Drücke <kbd>A</kbd> (oder klicke rechts auf das Symbol mit dem Operationsverstärker). Es öffnet sich der Dialog **„Symbol wählen“**. Tippe oben den Namen ein, z. B. `BC547B`, und nimm den Treffer aus **PCM_InHouse_Libary**. Rechts siehst du eine Vorschau mit Pinnummern und dem passenden Footprint. Die InHouse-Symbole haben den Footprint schon eingetragen. Mit **OK** hängt das Symbol am Mauszeiger, ein Linksklick setzt es ab.
+
+![Symbolauswahl mit Suchbegriff BC547B aus der InHouse-Bibliothek, rechts die Vorschau mit Footprint `HTLinn_BJT_TO-92A-2`. Pin 1 = Kollektor, 2 = Basis, 3 = Emitter.](images/k05_symbol_bc547.png)
+
+Setze so alle Bauteile aus der Tabelle oben. Die Versorgungssymbole `+5V` und `GND` findest du am schnellsten mit <kbd>P</kbd> (Power-Symbol hinzufügen).
+
+Die wichtigsten Tasten beim Platzieren:
+
+| Taste | Wirkung |
+|---|---|
+| <kbd>A</kbd> | Symbol hinzufügen |
+| <kbd>P</kbd> | Versorgungssymbol (+5V, GND) hinzufügen |
+| <kbd>R</kbd> | Drehen um 90° |
+| <kbd>X</kbd> / <kbd>Y</kbd> | Spiegeln |
+| <kbd>M</kbd> | Verschieben (Verbindungen reißen ab) |
+| <kbd>G</kbd> | Ziehen (Verbindungen bleiben dran) |
+| <kbd>E</kbd> | Eigenschaften bearbeiten |
+| <kbd>Entf</kbd> | Löschen |
+
+## Schritt 4: Bauteile anordnen
+
+Ordne die Symbole so an, dass der Strom von **oben (+5 V) nach unten (GND)** fließt. Links der USB-Stecker, in der Mitte der Spannungsteiler R1/LDR1, rechts der Laststrang LED → R2 → Q1. So kann man den Plan später leicht lesen.
+
+![Alle Symbole sind platziert, aber noch nicht verbunden.](images/k06_symbole_platziert.png)
+
+## Schritt 5: Verdrahten
+
+Drücke <kbd>W</kbd> (Leitung zeichnen) oder wähle rechts das Werkzeug mit der grünen Linie. Klicke auf das Pin-Ende (kleiner Kreis), auf jeden Knick und zum Schluss auf das Ziel-Pin. Ein Doppelklick oder <kbd>Esc</kbd> beendet die Leitung.
+
+![Die Leitung von J1 Pin 1 (VBUS) wird gerade zu +5V gezogen. Die blaue Linie hängt noch am Mauszeiger.](images/k09_draht_zeichnen.png)
+
+Wo drei Leitungen zusammenkommen, setzt KiCad automatisch einen **Verbindungspunkt** (grüner Punkt). Kreuzen sich zwei Leitungen ohne Punkt, sind sie **nicht** verbunden.
+
+Die Pins D− und D+ des USB-Steckers bleiben frei. Damit der Elektrische-Regeln-Check (Schritt 10) nicht meckert, setzt du dort mit <kbd>Q</kbd> ein **Nicht-verbunden-Kreuz** (blaues ×).
+
+![Fertig verdrahtet. D− und D+ sind mit einem blauen × als absichtlich offen markiert.](images/k07_verdrahtet.png)
+
+## Schritt 6: Netze beschriften
+
+Gib wichtigen Leitungen einen Namen: Drücke <kbd>L</kbd> (Label), tippe den Namen und setze das Label auf die Leitung. Wir nennen die Netze `BASIS`, `KOLLEKTOR` und `LED_K`. Diese Namen tauchen später im Leiterplatteneditor wieder auf und helfen beim Routen und Messen.
+
+![Schaltplan mit Netzlabels BASIS, KOLLEKTOR und LED_K.](images/k10_labels.png)
+
+## Schritt 7: Werte und Eigenschaften eintragen
+
+Fahre mit der Maus auf ein Bauteil und drücke <kbd>E</kbd>. Im Dialog **Symboleigenschaften** trägst du den **Wert** ein (z. B. `47k`) und, wenn du es schon weißt, den **Footprint**. Eigene Felder wie „Bauform“ kannst du mit **+** hinzufügen, sie landen später in der Stückliste.
+
+![Symboleigenschaften von R1: Wert 47k, Footprint `PCM_InHouse_Libary_Footprints:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal`.](images/k11_eigenschaften_r1.png)
+
+::: {.callout-important}
+## R1 ist mehr als ein Widerstand
+Unsere Platine ist zweiseitig, aber die Werkstatt hat **keine Durchkontaktierung**. R1 wird deshalb oben **und** unten gelötet und verbindet so die beiden Kupferseiten. Der Footprint ist derselbe wie bei R2, der Unterschied entsteht erst beim Löten. Mehr dazu im Abschnitt **Leiterplatte designen**.
+:::
+
+## Schritt 8: Annotieren
+
+Neue Symbole heißen zuerst `R?`, `Q?` usw. Unter **Werkzeuge → Schaltplan annotieren** vergibt KiCad automatisch Nummern (R1, R2, …). Lass die Voreinstellungen und klicke **Annotieren**. Der Transistor aus der InHouse-Bibliothek bekommt das Kürzel **T** (T1). In unserem Projekt heißt er aus älteren Unterlagen noch **Q1**, beides ist richtig.
+
+![Dialog „Schaltplan annotieren“.](images/k12_annotieren.png)
+
+## Schritt 9: Footprints zuweisen
+
+Jedes Symbol braucht einen Footprint, also die Pads, die später auf die Platine kommen. Die Bauteile aus der InHouse-Bibliothek haben den üblichen Footprint bereits eingetragen. Sollte ein anderer Footprint benötigt werden, kann dieser mit der Methode noch geändert werden.
+Öffne **Werkzeuge → Footprints zuweisen**. Das Fenster heißt in KiCad 10 **„Bauteilfootprints zuweisen“**. Die Symbole aus der InHouse-Bibliothek haben den passenden Footprint bereits eingetragen. Prüfe, dass alle Bauteile auf **PCM_InHouse_Libary_Footprints** verweisen; falls du einen Footprint änderst, wählst du ihn aus dieser Bibliothek.
+
+![Footprint-Zuordnung. Links ist die Bibliothek „PCM_InHouse_Libary_Footprints“ gewählt, für Q1 ist `HTLinn_BJT_TO-92A-2` markiert.](images/k13_footprints_zuweisen.png)
+
+| Ref. | Footprint | Bibliothek | Warum |
+|---|---|---|---|
+| J1 | `USB_A_Platinenstecker` | InHouse | 4 Kupferkontakte auf der Oberseite, Platine genau 12,0 mm breit |
+| R1, R2 | `R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal` | InHouse | liegend, Rastermaß 10,16 mm, Pads Ø 2 mm |
+| Q1 | `HTLinn_BJT_TO-92A-2` | InHouse | TO-92, Pads 2 × 2 mm im Raster 2,54 mm |
+| D1 | `LED_D5.0mm` | InHouse | eckiges Pad = Kathode, Bohrung 0,9 mm |
+| LDR1 | `LDR_5mm_P3.4mm_Werkstatt` | InHouse | Rastermaß 3,4 mm passt zum GL5528 ohne Biegen |
+
+Die Durchsteck-Footprints haben ihre Pads **oben und unten** (Bohrung 0,8 mm, nur die LED 0,9 mm). Die USB-Kontakte liegen auf der Oberseite. Was das für eine Platine ohne Durchkontaktierung heißt, steht im Abschnitt **Leiterplatte designen**.
+
+Mit **OK** werden die Zuordnungen in den Schaltplan übernommen.
+
+## Schritt 10: Elektrische Regeln prüfen (ERC)
+
+Starte **Inspektion → Elektrische Regeln überprüfen (ERC)** und klicke **ERC starten**. Der ERC findet offene Pins, nicht angeschlossene Versorgungen und Konflikte zwischen Pin-Typen.
+
+![ERC: 0 Fehler. Falls die Liste leer bleibt: unten bei **Zeige** das Häkchen **Alle** setzen.](images/k14_erc.png)
+
+::: {.callout-note}
+## Warum kein PWR_FLAG?
+In vielen Anleitungen steht, dass man an +5V und GND ein **PWR_FLAG** setzen soll, damit der ERC weiß, dass die Netze versorgt werden. Beim Nachtlicht ist das falsch: Im Symbol des USB-Steckers sind **VBUS und GND schon als Stromausgang** definiert, denn die Spannung kommt ja aus dem Ladegerät. Ein zusätzliches PWR_FLAG ist ein zweiter Stromausgang am selben Netz, und der ERC meldet dann „Pins vom Typ Stromausgang und Stromausgang sind verbunden“. Die alte Projektversion (Rev 3) hatte genau diese zwei Fehler.
+:::
+
+## Ergebnis
+
+Der fertige Schaltplan mit Beschreibungstexten. Speichern mit <kbd>Strg</kbd>+<kbd>S</kbd>.
+
+![Der fertige Schaltplan im Editor.](images/k08_schaltplan_fertig.png)
+
+Für die Werkstattmappe exportiert man den Plan als PDF (**Datei → Plotten**, Format PDF):
+
+![Schaltplan als PDF exportiert (`kicad-cli sch export pdf`).](images/export_schaltplan.png)
+
+## Leiterplatte designen
+
+Jetzt wird aus dem Schaltplan eine echte Platine. Das Besondere am Nachtlicht: Die Platine **ist der USB-Stecker**. Sie muss also genau **12,0 mm** breit sein, und die vier Kontakte müssen an der richtigen Stelle sitzen.
+
+## Die Werkstatt-Vorgaben
+
+Bevor wir anfangen, die Regeln, nach denen die Platine gebaut wird. Die meisten bringt die Vorlage **InHouse** schon mit, sie passen zur Werkstatt (Fotoätzen, Handbohren, Handlöten):
+
+| Vorgabe | Wert | Grund |
+|---|---|---|
+| Größe | 12,0 × 48 mm | 12,0 mm = Breite der USB-A-Buchse |
+| Lagen | zweiseitig (F.Cu oben, B.Cu unten) | sonst passen die Leiterbahnen nicht |
+| Durchkontaktierung | **keine** | gibt es in der Werkstatt nicht |
+| Leiterbahnen | mindestens **1,0 mm** (InHouse) | sicher zu ätzen |
+| Mindestabstand | **0,5 mm** (InHouse) | Toleranz beim Belichten |
+| Bohrungen | 0,8 mm, LED 0,9 mm (InHouse-Footprints) | Standardbohrer der Werkstatt |
+| Pads | Ø 2 mm, **oben und unten** (Durchsteck-Footprints) | leichter zu treffen und zu löten |
+| Abstand zum Rand | 0,5 mm (selbst eingehalten) | Kupfer darf beim Sägen/Fräsen nicht ausreißen |
+
+::: {.callout-important}
+## Ohne Durchkontaktierung zweiseitig: so geht's
+Ein Loch verbindet oben und unten **nicht** automatisch. Wo eine Leiterbahn die Seite wechselt, muss das Bauteilbein **auf beiden Seiten gelötet** werden. Beim Nachtlicht gibt es genau zwei solche Stellen: **R1** (beide Beine oben und unten gelötet) und **eine Drahtbrücke für GND**.
+
+Die Durchsteck-Footprints haben ihre Pads auf **beiden** Seiten. Oben sind sie also auch als Kupferring da, obwohl dort meist nicht gelötet wird. Für das Layout heißt das: Eine Leiterbahn auf der Oberseite muss genauso Abstand zu allen Pads halten wie auf der Unterseite. Der DRC prüft das. Die USB-Kontakte sind davon ausgenommen und liegen nur auf der Oberseite.
+:::
+
+## Schritt 1: Leiterplatteneditor öffnen
+
+Klicke im Projektmanager auf **Leiterplatteneditor**. Am Anfang ist nur der schwarze Arbeitsbereich zu sehen. Rechts ist die **Lagenliste**: Hier wählst du, auf welcher Lage du zeichnest (F.Cu = Kupfer oben, B.Cu = Kupfer unten, Edge.Cuts = Platinenumriss).
+
+![Leiterplatteneditor mit nur dem Platinenumriss 12 × 48 mm (Lage Edge.Cuts).](images/k16_pcb_leer.png)
+
+## Schritt 2: Platinenumriss zeichnen
+
+Wähle rechts in der Lagenliste **Edge.Cuts** und zeichne mit dem Rechteck-Werkzeug (rechte Werkzeugleiste) den Umriss. Am genauesten geht es so: Rechteck grob zeichnen, dann <kbd>E</kbd> drücken und die Eckpunkte als Zahlen eintragen. Beim Nachtlicht ist der Umriss von (100 / 97) bis (112 / 145) mm, also genau 12 × 48 mm. Die Steckerspitze liegt unten.
+
+## Schritt 3: Platinenkonfiguration
+
+Unter **Datei → Platinenkonfiguration** stellst du die Werkstatt-Regeln ein.
+
+**Lagen:** Zwei Kupferlagen, F.Cu und B.Cu, beide als *Signal*.
+
+![Platinenkonfiguration → Lagenaufbau der Platine → Platineneditor-Lagen. F.Cu und B.Cu sind die beiden Kupferlagen.](images/k22_setup_lagen.png)
+
+**Einschränkungen:** Hier stehen die Mindestwerte, gegen die der DRC (Schritt 9) prüft. Die Vorlage InHouse trägt schon ein: Mindestfreiraum **0,5 mm**, minimale Leiterbahnbreite **1,0 mm**, minimales Durchloch **0,8 mm**.
+
+![Designregeln → Einschränkungen.](images/k23_setup_einschraenkungen.png)
+
+**Netzklassen:** Die Netzklasse *Default* gibt die Breite vor, mit der jede neue Leiterbahn gezeichnet wird: **1,0 mm**, Freiraum **0,5 mm**. Auch das kommt aus der Vorlage.
+
+![Designregeln → Netzklassen. Default: Freiraum 0,5 mm, Leiterbahnbreite 1,0 mm.](images/k24_setup_netzklassen.png)
+
+## Schritt 4: Platine aus dem Schaltplan aktualisieren
+
+Jetzt holen wir die Bauteile aus dem Schaltplan: **Werkzeuge → Platine aus Schaltplan aktualisieren** (<kbd>F8</kbd>). Der Dialog listet, was hinzugefügt wird: sechs Footprints und ihre Verbindungen. Unten muss **Fehler: 0** stehen. Dann **Platine aktualisieren**.
+
+![„Platine aus Schaltplan aktualisieren“: D1, J1, LDR1, Q1, R1, R2 werden hinzugefügt, 0 Warnungen, 0 Fehler.](images/k17_platine_aktualisieren.png)
+
+Nach **Schließen** hängen alle Footprints als Haufen am Mauszeiger. Klicke neben die Platine, um sie abzulegen.
+
+![Die Footprints liegen neben der Platine, die Luftlinien zeigen schon die Verbindungen. Mit <kbd>Strg</kbd>+<kbd>Pos1</kbd> zoomst du auf alle Objekte, <kbd>Pos1</kbd> passt nur die Platine ein.](images/k18_footprints_eingelesen.png)
+
+## Schritt 5: Bauteile platzieren
+
+Jetzt kommt der wichtigste Teil des Layouts: die Lage der Bauteile. Ziehe jeden Footprint mit <kbd>M</kbd> an seinen Platz, drehe mit <kbd>R</kbd>. Die dünnen Linien sind **Luftlinien** (Ratsnest): Sie zeigen, welche Pads noch verbunden werden müssen. Gutes Platzieren heißt: möglichst kurze Luftlinien, möglichst wenige Kreuzungen.
+
+![Alle Bauteile sind platziert, aber noch nicht geroutet. Die dünnen Linien sind die Luftlinien (unten: „Ungeroutet 8“).](images/k19_luftlinien.png)
+
+So sind die Bauteile beim Nachtlicht angeordnet, und warum:
+
+- **J1 (USB-Kontakte)** ganz unten an der Steckerspitze, auf der **Oberseite**. VBUS (+) rechts, GND (−) links, von oben gesehen mit der Spitze unten.
+- **D1 (LED)** ganz oben am Ende: Dort steckt später das Acryl darüber.
+- **LDR1** mittig, als **einziges Bauteil auf der Unterseite**: Er schaut nach unten durch ein Fenster im Halter, damit ihn die eigene LED nicht blendet.
+- **R1, R2, Q1** in der Mitte, Widerstände liegend: R2 links, Q1 in der Mitte, R1 rechts. Auf 12 mm Breite passen drei Reihen 2-mm-Pads mit je 0,5 mm Abstand gerade so nebeneinander, dazu links und rechts je eine 1-mm-Bahn am Rand.
+
+::: {.callout-warning}
+## Polarität prüfen!
+Die erste Version des Nachtlichts (Rev 1) war **verpolt**: +5 V lag auf dem Kontakt, der in der Buchse GND ist. Prüfe deshalb immer: Von oben gesehen, Steckerspitze unten, ist **VBUS (Pin 1) rechts**. Der Kupfertext „+“ und „–“ über den Kontakten hilft später bei der Kontrolle.
+:::
+
+## Schritt 6: Leiterbahnen auf der Unterseite routen
+
+Wähle rechts **B.Cu** (oder drücke <kbd>Bild ↓</kbd>). Fahre auf ein Pad und drücke <kbd>X</kbd> (Leiterbahn routen). Klicke an jedem Knick, Doppelklick am Ziel-Pad beendet die Bahn. Die Luftlinie des Netzes verschwindet, sobald es verbunden ist.
+
+![Die Unterseite (blau, B.Cu) ist geroutet. Es fehlen nur noch die Verbindungen zu den USB-Kontakten oben.](images/k20_routing_unten.png)
+
+Nützliche Tasten beim Routen:
+
+| Taste | Wirkung |
+|---|---|
+| <kbd>X</kbd> | Leiterbahn routen |
+| <kbd>V</kbd> | beim Routen: Lage wechseln (setzt ein Via) |
+| <kbd>Bild ↑</kbd> / <kbd>Bild ↓</kbd> | aktive Lage F.Cu / B.Cu |
+| <kbd>/</kbd> | Knickrichtung wechseln |
+| <kbd>W</kbd> / <kbd>Shift</kbd>+<kbd>W</kbd> | nächste / vorherige Leiterbahnbreite |
+| <kbd>Rücktaste</kbd> | letztes Segment zurücknehmen |
+| <kbd>U</kbd> | ganze Verbindung markieren |
+
+## Schritt 7: Oberseite routen, Seitenwechsel ohne Durchkontaktierung
+
+Die USB-Kontakte liegen oben (F.Cu). Also müssen +5V, GND und das Netz BASIS irgendwo auf die Oberseite wechseln. Da es keine Durchkontaktierung gibt, nutzen wir:
+
+- **R1** hat auf beiden Seiten Pads. Seine Beine werden oben und unten gelötet und tragen **+5V** und **BASIS** auf die andere Seite.
+- Für **GND** setzt man ein **Via** (beim Routen <kbd>V</kbd>) zwischen R2 und Q1. In der Werkstatt wird daraus eine **Drahtbrücke**: ein Stück Draht durchs Loch, oben und unten gelötet. Das Via ist mit 2,2 mm Durchmesser und 0,8 mm Bohrung bewusst groß.
+- Oben läuft **GND** am linken Rand, **+5V** am rechten Rand. Zwischen den Pads von R2, Q1 und R1 ist für eine 1-mm-Bahn kein Platz, deshalb geht GND quer unter dem Körper von R2 hindurch zum Via.
+
+Alle Bahnen sind 1,0 mm breit (Netzklasse Default). Den Text „Elektronik & Technische Informatik“ setzt du mit <kbd>Strg</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> direkt in die Lage F.Cu: Er wird mitgeätzt.
+
+![Fertig geroutet: rot = Oberseite (F.Cu), blau = Unterseite (B.Cu). Unten steht „Ungeroutet 0“.](images/k21_platine_fertig.png)
+
+## Schritt 8: Kupferlagen einzeln kontrollieren
+
+So sehen die beiden Seiten allein aus, jeweils **von oben** betrachtet:
+
+![Links F.Cu wie im Editor, Mitte F.Cu gespiegelt (so kommt die Oberseite auf die Folie), rechts B.Cu (von oben gesehen, die Schrift ist deshalb spiegelverkehrt). Exportiert mit `kicad-cli pcb export pdf`.](images/kupferlagen.png){width=80% fig-align="center"}
+
+Kontrolle: Oben ist „Elektronik & Technische Informatik“ lesbar und „+“ steht rechts. Auf der Unterseite ist „LÖTSEITE“ lesbar, wenn man die Platine umdreht.
+
+## Schritt 9: Designregeln prüfen (DRC)
+
+**Inspektion → Designregeln überprüfen (DRC)** und **DRC starten**. Wichtig sind **Fehler: 0** und **Unverbundene Elemente: 0**: Dann ist jede Verbindung aus dem Schaltplan als Leiterbahn da und nichts ist zu eng.
+
+![DRC: 0 Fehler, 22 Warnungen, 0 unverbundene Elemente.](images/k25_drc.png)
+
+Die Warnungen betreffen den **Bestückungsdruck** (Silkscreen) und sich überlappende **Courtyards** (die Sperrflächen um die Bauteile). Den Bestückungsdruck drucken wir in der Werkstatt nicht. Bei den Courtyards ist das Absicht: Q1 sitzt nicht direkt auf der Platine, sondern wird mit der Lötlehre **3 mm hoch** gelötet und steht damit über R1 und R2. In der Vorlage sind Courtyard-Verstöße Fehler. Im Projekt haben wir unter **Platinenkonfiguration → Designregeln → Verstoß-Schweregrade** die Punkte „Abstandsflächenüberschneidung“ und „Metallisierte Bohrung innerhalb Abstandsfläche“ auf **Warnung** gestellt. Ändere das nur, wenn du wie hier weißt, warum sich die Flächen überlappen dürfen.
+
+::: {.callout-tip}
+## Fehler verstehen, nicht wegklicken
+Klickt man eine Meldung an, springt der Editor an die Stelle. Ein echter Fehler ist zum Beispiel eine Bahn auf der Oberseite, die zu nah an einem Pad vorbeiläuft. Weil die InHouse-Pads auf beiden Seiten Kupfer haben, wäre das auf der geätzten Platine ein Kurzschluss.
+:::
+
+## Schritt 10: 3D-Ansicht
+
+Mit **Ansicht → 3D-Betrachter** (<kbd>Alt</kbd>+<kbd>3</kbd>) siehst du die bestückte Platine. Hier fallen Fehler auf, die man im 2D-Layout übersieht: Bauteile, die sich berühren, falsch herum stehende Transistoren, ein LDR auf der falschen Seite.
+
+::: {layout-ncol=2}
+![3D-Betrachter, Ansicht von oben.](images/k26_3d_oben.png)
+
+![Schräg von vorne. Mit der Maus (linke Taste) drehen, Mausrad zoomt.](images/k27_3d_schraeg.png)
+:::
+
+![Unterseite (im 3D-Betrachter **Ansicht → Ansicht unten**, <kbd>Shift</kbd>+<kbd>Z</kbd>): Hier sitzt nur der LDR. Damit Q1 im 3D-Bild wie auf der echten Platine 3 mm hoch steht, ist bei seinem 3D-Modell in den Footprint-Eigenschaften ein Versatz Z = 3 mm eingetragen.](images/k28_3d_unten.png)
+
+## Schritt 11: Fertigungsdaten erzeugen
+
+Für das Inhouse-Druck-Programm reicht die Datei `.kicad_pcb` direkt. Für Fräse, LPKF oder einen Leiterplattenhersteller erzeugt man **Gerber-** und **Bohrdateien**.
+
+**Gerber:** **Datei → Fertigungsdaten → Gerberdatei(en)** (oder **Datei → Plotten**). Format *Gerber*, Ausgabeverzeichnis `gerber/`. Angehakt werden F.Cu, B.Cu, F.Mask, B.Mask und Edge.Cuts. Dann **Plotten**.
+
+::: {layout-ncol=2}
+![Dialog „Plotten“ mit den Lagen für die Fertigung.](images/k29_plotten_gerber.png)
+
+![Nach „Plotten“: unten die Meldungen, am Ende „Fertig.“](images/k30_plotten_ergebnis.png)
+:::
+
+**Bohrdatei:** im selben Dialog **Bohrdateien erzeugen** (oder **Datei → Fertigungsdaten → Bohrdateien**), Format *Excellon*, Ursprung *Absolut*, Einheit **Millimeter**, dann **Erstellen**. Die Platine hat 11 Bauteillöcher und 1 Via (Drahtbrücke) = **12 Löcher**: 10 × 0,8 mm und 2 × 0,9 mm (LED).
+
+![Bohrdateien erzeugen: Excellon, Millimeter. Unten bei „Meldungen“ steht nach „Erstellen“ „Fertig.“](images/k31_bohrdateien.png)
+
+**Kontrolle im Gerber-Betrachter:** Öffne die erzeugten Dateien im **Gerber-Betrachter** aus dem Projektmanager. So siehst du genau, was die Maschine oder der Hersteller bekommt.
+
+![Gerber-Betrachter mit F.Cu, B.Cu, Umriss und Bohrdateien aus dem Ordner `gerber/`.](images/k32_gerbview.png)
+
+## Schritt 12: Der Nutzen
+
+Eine einzelne Platine von 12 × 48 mm ist zum Belichten und Bohren unpraktisch. Deshalb gibt es im Projekt **Nutzen**: mehrere Platinen auf einem Rohling.
+
+- **10er-Nutzen** (`ETI_Nachtlicht_InHouse_Nutzen10.kicad_pcb`): 5 × 2 Platinen auf **86 × 113 mm**
+
+In zwei gegenüberliegenden Ecken sitzen **Passbohrungen** (runde Kupferpads Ø 4,8 mm mit 0,8-mm-Bohrpunkt, links unten und rechts oben). Mit ihnen werden später die Folien und die LPKF-Kamera ausgerichtet.
+
+![Der 10er-Nutzen im Leiterplatteneditor. Links unten und rechts oben die gelben Passbohrungen.](images/k33_nutzen10.png)
+
+Damit sind Schaltplan, Leiterplatte und Fertigungsdaten für das ETI-Nachtlicht vorbereitet.
