@@ -301,13 +301,6 @@
     "text": "InHouse-Bauteile testen\n\nÖffne ein neues oder bestehendes Projekt.\nStarte den Schaltplaneditor (Schematic Editor).\nWähle die Aktion zum Platzieren eines Symbols (Place Symbol).\nÖffne den Dialog Symbol wählen (Choose Symbol).\nPrüfe, ob die InHouse-Symbolbibliothek (InHouse Symbol Library) in der Bibliotheksliste verfügbar ist.\n\nFalls du die Footprint-Zuweisung prüfen möchtest, öffne anschließend den Leiterplatteneditor (PCB Editor). Die InHouse-Footprint-Bibliothek (InHouse Footprint Library) sollte ebenfalls in der Bibliotheksverwaltung verfügbar sein."
   },
   {
-    "objectID": "posts/02-kicad-inhouse-plugin/index.html#im-inhouse-plug-in-enthaltene-bauteile",
-    "href": "posts/02-kicad-inhouse-plugin/index.html#im-inhouse-plug-in-enthaltene-bauteile",
-    "title": "KiCad: InHouse-Plug-in installieren",
-    "section": "Im InHouse-Plug-in enthaltene Bauteile",
-    "text": "Im InHouse-Plug-in enthaltene Bauteile\nDas Plug-in enthält unter anderem die Bauteile für das ETI-Nachtlicht aus dem Beitrag KiCad: Erste Schritte – Schaltplan und Leiterplatte. Die verfügbaren Teile sind:\n\nPassive Bauteile und Dioden\nR, LDR_GL5528, C, L, C_Polarized, LED, LED_THT, D, 1N4148, 1N4002, 1N5818, MBR360, LED_Green, LED_Yellow\n\n\nTransistoren\nBC337, PN2222A, 2N3906, BC547B, BC557B, BD139, BD140, 2N7000, BS250, IRF540N, IRF9540N\n\n\nAnalog-ICs\nLM311, LM339, LMC6484, OP07, TL071, LM358, TL072, TL074, TL081, TL082, TL084, UA741, NE5532, OPA1641, LM324, LM317_TO-220\n\n\nLogik-ICs\n74LS00, 74LS02, 74LS04, 74LS14, 74LS32\n\n\nStecker und mechanische Teile\nUSB_A_Platinenstecker, PTN10-E05HB20, MountingHole, PinHeader_1x01 bis PinHeader_1x20, PinHeader_2x02 bis PinHeader_2x10, PinSocket_1x01 bis PinSocket_1x20 und PinSocket_2x02 bis PinSocket_2x10"
-  },
-  {
     "objectID": "posts/02-kicad-inhouse-plugin/index.html#hintergrund-und-tipps",
     "href": "posts/02-kicad-inhouse-plugin/index.html#hintergrund-und-tipps",
     "title": "KiCad: InHouse-Plug-in installieren",
