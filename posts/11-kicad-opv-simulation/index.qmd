@@ -1,0 +1,154 @@
+---
+title: "KiCad: Operationsverstärker in verschiedenen Grundschaltungen simulieren"
+author: ["Human", "Copilot (KI Assistent)"]
+order: 5.5
+date: 2026-11-30
+categories: [Anleitung, Simulation, KiCad, Operationsverstärker]
+description: "Simuliere invertierende und nichtinvertierende Verstärker, einen Komparator und einen Schmitt-Trigger mit KiCad und ngspice."
+draft: true
+---
+
+Ein **Operationsverstärker (OPV)** kann je nach Beschaltung ein Signal
+verstärken oder Spannungen vergleichen. In diesem Entwurf bauen wir vier
+Schaltungen in KiCad auf und untersuchen sie mit **ngspice**.
+
+## Was du lernst
+
+- Einen invertierenden und einen nichtinvertierenden Verstärker simulieren
+- Einen OPV als einfachen Komparator verwenden
+- Die Hysterese eines Schmitt-Triggers beobachten
+- Mehrteilige IC-Symbole für die Simulation vorbereiten
+
+## Voraussetzungen und Vorbereitung
+
+- KiCad 10 und das [InHouse-Plug-in](/posts/02-kicad-inhouse-plugin/)
+- Grundkenntnisse der Simulation, wie im
+  [Beitrag zur Kondensator-Ladung](/posts/05-kicad-kondensator-simulation/)
+- Ein OPV-Symbol mit einem passenden **ngspice-Simulationsmodell**; prüfe,
+  ob das verwendete InHouse-Bauteil bereits eines enthält. Andernfalls
+  verknüpfe ein geeignetes Modell und ordne dessen Anschlüsse den
+  Symbolpins entsprechend der Modellbeschreibung zu.
+
+Erstelle ein Projekt mit der InHouse-Vorlage und öffne den Schaltplan.
+Baue die Beispiele einzeln auf oder verwende für jedes einen eigenen
+Schaltplan. Vergib für die zu messenden Netze die Namen `U_in` und
+`U_out`; beim Schmitt-Trigger kommt `U_schwelle` hinzu.
+
+Für alle Beispiele benötigst du Masse (GND) als Bezugspunkt sowie eine
+symmetrische OPV-Versorgung von **+12 V und −12 V**. Verbinde die
+Versorgungspins des OPV mit den entsprechenden Quellen und deren
+Bezugspunkte mit GND. Wähle ein Modell, das diese Versorgung und den
+jeweiligen Eingangsspannungsbereich unterstützt. Das Verhalten hängt vom
+Modell ab; insbesondere erreicht der Ausgang nicht unbedingt die
+Versorgungsspannungen.
+
+::: callout-important
+### Mehrteilige ICs in der Simulation
+Platziere für diese Simulation **alle Teile (Units) des verwendeten ICs**
+mit derselben Bauteilreferenz, einschließlich einer gegebenenfalls
+separaten Versorgungseinheit. Verbinde die Eingänge unbenutzter
+OPV-Einheiten im Simulationsschaltplan mit GND, damit keine Eingänge
+undefiniert bleiben; ihre Ausgänge bleiben offen. Die Versorgungspins
+werden entsprechend dem Modell an die Versorgung angeschlossen, nicht
+pauschal an GND. Prüfe bei einem externen Modell zusätzlich dessen
+Pinbelegung und Anleitung: Ob alle Units für die Netzliste nötig sind,
+hängt vom Symbol und Modell ab.
+
+Dies ist eine Vereinfachung für die Simulation, keine allgemeine
+Beschaltungsempfehlung für reale ICs. Für unbenutzte OPVs in einer echten
+Schaltung das Datenblatt beachten; häufig wird eine stabile
+Gegenkopplung empfohlen. Ausgänge nicht direkt mit GND kurzschließen.
+:::
+
+## 1. Invertierender Verstärker
+
+Verbinde den nichtinvertierenden Eingang **(+)** mit GND. Das
+Eingangssignal `U_in` liegt über $R_\mathrm{in}=10\,\text{kΩ}$ am
+invertierenden Eingang **(−)**. Schließe $R_\mathrm{f}=100\,\text{kΩ}$
+zwischen `U_out` und dem invertierenden Eingang an.
+
+Die ideale Verstärkung beträgt:
+
+$$\frac{U_\mathrm{out}}{U_\mathrm{in}}=-\frac{R_\mathrm{f}}{R_\mathrm{in}}=-10$$
+
+Verwende als Eingang eine Sinusquelle `SINE(0 0.1 1k)`: 0 V Offset,
+0,1 V Amplitude und 1 kHz Frequenz. Im linearen Bereich erwarten wir
+etwa **1 V Ausgangsamplitude**; das Ausgangssignal ist gegenüber dem
+Eingang invertiert.
+
+## 2. Nichtinvertierender Verstärker
+
+Verbinde `U_in` direkt mit dem nichtinvertierenden Eingang **(+)**.
+Verbinde den invertierenden Eingang **(−)** über
+$R_\mathrm{g}=10\,\text{kΩ}$ mit GND und über
+$R_\mathrm{f}=90\,\text{kΩ}$ mit `U_out`.
+
+Die ideale Verstärkung beträgt:
+
+$$\frac{U_\mathrm{out}}{U_\mathrm{in}}=1+\frac{R_\mathrm{f}}{R_\mathrm{g}}=10$$
+
+Mit derselben Sinusquelle wie oben erwarten wir etwa **1 V
+Ausgangsamplitude**. Diesmal sind Ein- und Ausgang gleichphasig.
+
+## 3. Komparator
+
+Verbinde `U_in` mit dem nichtinvertierenden Eingang **(+)** und den
+invertierenden Eingang **(−)** mit GND als Referenz. Es gibt keine
+Rückkopplung. Verwende eine Sinusquelle `SINE(0 1 1k)` und beobachte den
+Ausgang:
+
+- Ist `U_in` größer als 0 V, schaltet der Ausgang in Richtung der
+  positiven Versorgung.
+- Ist `U_in` kleiner als 0 V, schaltet er in Richtung der negativen
+  Versorgung.
+
+Die tatsächlichen Ausgangspegel und Schaltzeiten hängen vom Modell ab.
+Ein OPV ist nicht automatisch ein geeigneter Komparator: Für reale
+Schaltungen Eingangsspannungsbereich, Erholung aus der Sättigung und
+Schaltgeschwindigkeit beachten und gegebenenfalls einen dafür
+vorgesehenen Komparator verwenden.
+
+## 4. Invertierender Schmitt-Trigger
+
+Hier erzeugt **positive Rückkopplung** zwei unterschiedliche
+Schaltschwellen:
+
+1. Verbinde `U_in` mit dem invertierenden Eingang **(−)**.
+2. Verbinde `U_out` über $R_\mathrm{f}=100\,\text{kΩ}$ mit dem
+   nichtinvertierenden Eingang **(+)**.
+3. Verbinde denselben Eingang über $R_\mathrm{g}=10\,\text{kΩ}$ mit
+   GND und nenne diesen Knoten `U_schwelle`.
+
+Für einen hochohmigen Eingang ist die momentane Schwelle näherungsweise:
+
+$$U_\mathrm{schwelle}=U_\mathrm{out}\frac{R_\mathrm{g}}{R_\mathrm{f}+R_\mathrm{g}}=\frac{U_\mathrm{out}}{11}$$
+
+Verwende eine stückweise lineare Spannungsquelle
+`PWL(0 0 2m 3 6m -3 10m 3)`. Damit steigt die Eingangsspannung zunächst
+von 0 V auf 3 V, fällt auf −3 V und steigt wieder auf 3 V. Beim
+Überschreiten der oberen Schwelle schaltet der Ausgang nach unten; beim
+Unterschreiten der unteren Schwelle schaltet er nach oben. Der
+Schwellenknoten springt jeweils mit dem Ausgang mit. Zwischen den
+Schwellen bleibt der vorherige Ausgangszustand erhalten: Das ist die
+**Hysterese**.
+
+Die Schwellen berechnen sich aus den tatsächlich erreichten positiven
+und negativen Ausgangspegeln, nicht automatisch aus ±12 V. Der
+Anfangszustand kann vom Modell und der Arbeitspunktberechnung abhängen.
+Falls der Ausgang nicht umschaltet, prüfe, ob das Eingangssignal beide
+Schwellen tatsächlich überquert.
+
+## Simulation durchführen und vergleichen
+
+Öffne im Schaltplan-Editor den **Simulator** und lege eine
+**Transientenanalyse** an. Wähle für die beiden Verstärker und den
+Komparator eine Endzeit von **5 ms**, für den Schmitt-Trigger **10 ms**;
+ein Zeitschritt von **10 µs** ist ein Ausgangspunkt. Füge `V(U_in)` und
+`V(U_out)` als Kurven hinzu, beim Schmitt-Trigger zusätzlich
+`V(U_schwelle)`, und starte die Simulation.
+
+Vergleiche die Kurven mit den erwarteten Verstärkungen und
+Schaltvorgängen. Ein kleinerer Zeitschritt kann schnelle Flanken besser
+auflösen. Wenn der Ausgang begrenzt wird, die Eingangsamplitude
+verkleinern; stimmt das Ergebnis weiterhin nicht, Versorgung, Masse,
+Rückkopplung, Modellzuordnung und Anschlussreihenfolge überprüfen.

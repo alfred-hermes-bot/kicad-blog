@@ -12,7 +12,7 @@ Installiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, 
 ## Voraussetzungen
 
 - KiCad 10 ist installiert.
-- Du hast die ZIP-Datei des Bibliotheks-Pakets (Libraries) von [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3643189) heruntergeladen.
+- Du hast die ZIP-Datei des Bibliotheks-Pakets (Libraries) von [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661) heruntergeladen.
 - Die ZIP-Datei wurde nicht entpackt.
 
 ## Paket installieren
@@ -27,7 +27,7 @@ Installiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, 
 8. Die Bauteile stehen nun zur Verfügung.
 
 ::: callout-important
-## Dringend empfohlen: Standard-Bibliotheken deaktivieren
+## Empfohlen für Einsteiger: Standard-Bibliotheken deaktivieren
 
 KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du in der **Bauteilauswahl** dadurch Hunderte ähnliche Bauteile – und verlierst leicht den Überblick. **Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der installierten Bibliothek.** Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
 

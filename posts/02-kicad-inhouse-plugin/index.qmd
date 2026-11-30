@@ -12,7 +12,7 @@ Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse 
 ## Voraussetzungen
 
 - KiCad 10 ist installiert.
-- Du hast die ZIP-Datei des InHouse-Pakets von [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3643189) heruntergeladen.
+- Du hast die ZIP-Datei des InHouse-Pakets von [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661) heruntergeladen.
 - Die ZIP-Datei wurde nicht entpackt.
 
 ## Paket installieren

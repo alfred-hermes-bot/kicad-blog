@@ -167,4 +167,3 @@ Die Simulationseinstellungen lassen sich im **Simulationsfenster (Simulation Fra
 - **Oszillator-Schaltungen** analysieren
 - **Komplexere Schaltungen** mit mehreren RC-Gliedern aufbauen
 
-Im nächsten Beitrag wird aus dieser Simulation eine [echte Platine](/posts/05-kicad-schaltung-zu-platine/).
