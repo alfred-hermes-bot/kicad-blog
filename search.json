@@ -56,85 +56,85 @@
     "text": "Windows, Git Bash. KiCad 10.0: C:\\Program Files\\KiCad\\10.0\\bin\\kicad.exe (bundled Python: ...\\bin\\python.exe).\nRepo checkout: C:\\Users\\leo\\Documents\\KiCad\\MCP Server\\KiCAD-MCP-Server.\nKiCad config root: %APPDATA%\\kicad (Roaming). User files root: C:\\Users\\leo\\Documents\\KiCad."
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html",
-    "href": "posts/04-kicad-kondensator-simulation/index.html",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html",
+    "href": "posts/05-kicad-kondensator-simulation/index.html",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "",
     "text": "In diesem Beitrag simulieren wir eine einfache RC-Schaltung (Widerstand-Kondensator) mit dem eingebauten ngspice-Simulator und untersuchen die Ladung des Kondensators."
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#was-du-lernst",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#was-du-lernst",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#was-du-lernst",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#was-du-lernst",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Was du lernst",
     "text": "Was du lernst\n\nEine RC-Schaltung in KiCad erstellen\n\nDie Simulation einrichten und durchführen\n\nDen Ladungsverlauf des Kondensators analysieren\n\nDie Zeitkonstante verstehen und berechnen"
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#voraussetzungen",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#voraussetzungen",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#voraussetzungen",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#voraussetzungen",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Voraussetzungen",
     "text": "Voraussetzungen\n\nKiCad 10 installiert (siehe Installationsguide)\nInHouse-Plug-in installiert (siehe InHouse-Plug-in installieren)\nInHouse-Bibliotheken eingerichtet (siehe Eigene Bibliotheken als Plug-in installieren)"
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#schritt-1-neues-projekt-anlegen",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#schritt-1-neues-projekt-anlegen",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#schritt-1-neues-projekt-anlegen",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#schritt-1-neues-projekt-anlegen",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Schritt 1: Neues Projekt anlegen",
     "text": "Schritt 1: Neues Projekt anlegen\n\nDatei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…), wähle die InHouse-Vorlage (InHouse Template)\nName: rc-simulation, Speicherort wählen\nÖffne den Schaltplan-Editor (Schematic Editor, Eeschema) über den Projektmanager (KiCad Project Manager)\n\n\n\n\nNeues KiCad-Projekt erstellen"
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#schritt-2-rc-schaltung-aufbauen",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#schritt-2-rc-schaltung-aufbauen",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#schritt-2-rc-schaltung-aufbauen",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#schritt-2-rc-schaltung-aufbauen",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Schritt 2: RC-Schaltung aufbauen",
     "text": "Schritt 2: RC-Schaltung aufbauen\nAlle Symbole kommen aus der InHouse-Symbolbibliothek – in der Bauteilauswahl (Choose Symbol) (A) erscheinen ohnehin nur noch die InHouse-Bauteile.\n\nSpannungsquelle (VDC): platzieren, Wert (Value) = \\(10\\, \\text{V}\\)\nWiderstand (R): in Reihe, Wert (Value) = \\(10\\, \\text{kΩ}\\)\nKondensator (C): parallel zu GND, Wert (Value) = \\(100\\, \\text{µF}\\)\nGND (Masse): ans untere Ende\n\n\nVerbindung herstellen\nMit dem Werkzeug Elektrische Verbindung (Wire) (W) verbinden:\n\nQuelle (+) → Widerstand → Kondensator\nKondensator und Quelle (−) → GND\n\nDeine Schaltung sollte so aussehen:\n\n\n\nRC-Schaltung im KiCad Schaltplan-Editor\n\n\n\n\n\n\n\n\nTipTipp: Netznamen zuweisen\n\n\n\nSetze mit dem Werkzeug Bezeichner (Label) (L) die Netznamen \\(U_C\\) (zwischen Widerstand und Kondensator) und \\(U_{in}\\) (an der Quelle)."
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#schritt-3-simulation-einrichten",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#schritt-3-simulation-einrichten",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#schritt-3-simulation-einrichten",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#schritt-3-simulation-einrichten",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Schritt 3: Simulation einrichten",
     "text": "Schritt 3: Simulation einrichten\nEs gibt zwei Methoden – wähle eine:\n\nMethode A: SPICE-Direktiven im Schaltplan\nEinfügen (Place) → SPICE-Direktive hinzufügen (Add SPICE Directive) (S), dann einfügen:\n.tran 0.01 5 0\n.ic V(U_C)=0\n.plot tran V(U_C) V(U_in)\n\n.tran 0.01 5 0 – Schrittwerte \\(0{,}01\\, \\text{s}\\), Dauer \\(5\\, \\text{s}\\)\n.ic V(U_C)=0 – Kondensator startet entladen\n\n\n\n\nSPICE-Direktiven im Schaltplan\n\n\n\n\nMethode B: Simulations-GUI\n\nAnsicht (View) → Simulation (Simulation) → Simulationsfenster (Simulation Frame)\nSignale hinzufügen (Add Signals): V(U_C), V(U_in), optional I(C1)\nEinstellungen für Simulationen (Simulation Settings): Analyseart (Analysis Type) Transient-Analyse (Transient Analysis), Endzeit (Final Time) \\(5\\, \\text{s}\\), Zeitschritt (Time step) \\(0{,}01\\, \\text{s}\\)\n\n\n\n\nSimulations-Einstellungen"
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#schritt-4-simulation-durchführen",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#schritt-4-simulation-durchführen",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#schritt-4-simulation-durchführen",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#schritt-4-simulation-durchführen",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Schritt 4: Simulation durchführen",
     "text": "Schritt 4: Simulation durchführen\n▶ klicken (oder Simulation (Simulation) → Simulation starten (Run Simulation)) – das Ergebnis erscheint im Simulationsfenster (Simulation Frame)."
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#schritt-5-ergebnisse-analysieren",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#schritt-5-ergebnisse-analysieren",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#schritt-5-ergebnisse-analysieren",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#schritt-5-ergebnisse-analysieren",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Schritt 5: Ergebnisse analysieren",
     "text": "Schritt 5: Ergebnisse analysieren\n\nSpannungsverlauf am Kondensator\nExponentieller Anstieg von \\(0\\, \\text{V}\\) auf \\(10\\, \\text{V}\\):\n\n\n\nKondensator-Ladespannung über die Zeit\n\n\n\n\nWichtige Zeitpunkte\n\n\n\nZeit in \\(\\text{s}\\)\n\\(U_C\\) in \\(\\text{V}\\)\n% der Endspannung\n\n\n\n\n0,00\n0,0000\n0,0 %\n\n\n0,50\n3,9347\n39,3 %\n\n\n1,00\n6,3212\n63,2 %\n\n\n1,50\n7,7687\n77,7 %\n\n\n2,00\n8,6466\n86,5 %\n\n\n3,00\n9,5021\n95,0 %\n\n\n5,00\n9,9326\n99,3 %\n\n\n\n\n\nZeitkonstante (\\(\\tau\\))\n\\[\\tau = R \\cdot C = 10\\, \\text{kΩ} \\cdot 100\\, \\text{µF} = 1\\, \\text{s}\\]\n\n\n\n\n\n\nNoteWichtige Regel\n\n\n\nNach 1 τ (1 Sekunde) ist der Kondensator zu 63,2 % geladen.\nNach 5 τ (5 Sekunden) gilt er als vollständig geladen (99,3 %).\n\n\n\n\nStromverlauf\nDer Ladestrom nimmt exponentiell ab: \\(I_0 = \\frac{U_0}{R} = 1\\, \\text{mA}\\), nach \\(1\\, \\text{s}\\) ca. \\(0{,}37\\, \\text{mA}\\), nach \\(2\\, \\text{s}\\) ca. \\(0{,}14\\, \\text{mA}\\).\n\n\n\nLadestrom über die Zeit"
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#schritt-6-simulation-anpassen-optional",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#schritt-6-simulation-anpassen-optional",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#schritt-6-simulation-anpassen-optional",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#schritt-6-simulation-anpassen-optional",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Schritt 6: Simulation anpassen (optional)",
     "text": "Schritt 6: Simulation anpassen (optional)\n\n\n\nWiderstand (\\(R\\))\nKapazität (\\(C\\))\nZeitkonstante \\(\\tau\\)\n\n\n\n\n\\(10\\, \\text{kΩ}\\)\n\\(100\\, \\text{µF}\\)\n\\(1\\, \\text{s}\\)\n\n\n\\(10\\, \\text{kΩ}\\)\n\\(10\\, \\text{µF}\\)\n\\(0{,}1\\, \\text{s}\\)\n\n\n\\(100\\, \\text{kΩ}\\)\n\\(100\\, \\text{µF}\\)\n\\(10\\, \\text{s}\\)\n\n\n\\(1\\, \\text{kΩ}\\)\n\\(1\\, \\text{mF}\\)\n\\(1\\, \\text{s}\\)\n\n\n\nFür schnellere Schaltungen: Endzeit (Final Time) \\(1\\, \\text{s}\\), Zeitschritt (Time step) \\(0{,}001\\, \\text{s}\\). Für langsamere: Endzeit (Final Time) \\(20\\, \\text{s}\\), Zeitschritt (Time step) \\(0{,}1\\, \\text{s}\\)."
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#theorieteil-mathematische-grundlagen",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#theorieteil-mathematische-grundlagen",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#theorieteil-mathematische-grundlagen",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#theorieteil-mathematische-grundlagen",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Theorieteil: Mathematische Grundlagen",
     "text": "Theorieteil: Mathematische Grundlagen\nLadespannung und Ladestrom:\n\\[U_C(t) = U_0 \\cdot \\left(1 - e^{-\\frac{t}{\\tau}}\\right) \\qquad I(t) = \\frac{U_0}{R} \\cdot e^{-\\frac{t}{\\tau}}\\]\nmit \\(U_0 = 10\\, \\text{V}\\), \\(\\tau = R \\cdot C\\)."
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#tipps",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#tipps",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#tipps",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#tipps",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Tipps",
     "text": "Tipps\n\n\n\n\n\n\nTipSimulation speichern\n\n\n\nDie Simulationseinstellungen lassen sich im Simulationsfenster (Simulation Frame) als .spice-Datei speichern (Datei (File) → Speichern (Save)) und später wieder laden.\n\n\n\n\n\n\n\n\nWarningHäufige Fehler\n\n\n\n\nKeine GND-Verbindung: Jede Schaltung braucht einen Masseanschluss\nFalsche Einheiten: auf kΩ, µF, mF achten\nZu großer Zeitschritt: bei schnellen Vorgängen kleinere Schritte wählen"
   },
   {
-    "objectID": "posts/04-kicad-kondensator-simulation/index.html#nächste-schritte",
-    "href": "posts/04-kicad-kondensator-simulation/index.html#nächste-schritte",
+    "objectID": "posts/05-kicad-kondensator-simulation/index.html#nächste-schritte",
+    "href": "posts/05-kicad-kondensator-simulation/index.html#nächste-schritte",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
     "section": "Nächste Schritte",
     "text": "Nächste Schritte\n\nFilter-Schaltungen simulieren (Tiefpass, Hochpass)\nOszillator-Schaltungen analysieren\nKomplexere Schaltungen mit mehreren RC-Gliedern aufbauen"
@@ -396,7 +396,7 @@
     "href": "posts/04-kicad-erste-schritte/index.html#schritt-9-footprints-zuweisen",
     "title": "KiCad: Erste Schritte - Schaltplan und Leiterplatte",
     "section": "Schritt 9: Footprints zuweisen",
-    "text": "Schritt 9: Footprints zuweisen\nJedes Symbol braucht einen Footprint, also die Pads, die später auf die Platine kommen. Öffne Werkzeuge → Footprints zuweisen. Das Fenster heißt in KiCad 10 „Bauteilfootprints zuweisen“. Links wählst du die Bibliothek. Für R1, R2, Q1 und D1 ist das PCM_InHouse_Libary_Footprints, für J1 und LDR1 die Projektbibliothek Nachtlicht. In der Mitte wählst du das Bauteil, rechts per Doppelklick den passenden Footprint. Bei den InHouse-Symbolen ist er schon eingetragen, du prüfst hier also nur.\n\n\n\nFootprint-Zuordnung. Links ist die Bibliothek „PCM_InHouse_Libary_Footprints“ gewählt, für Q1 ist HTLinn_BJT_TO-92A-2 markiert.\n\n\n\n\n\n\n\n\n\n\n\nRef.\nFootprint\nBibliothek\nWarum\n\n\n\n\nJ1\nUSB_A_Platinenstecker\nNachtlicht\n4 Kupferkontakte auf der Oberseite, Platine genau 12,0 mm breit\n\n\nR1, R2\nR_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\nInHouse\nliegend, Rastermaß 10,16 mm, Pads Ø 2 mm\n\n\nQ1\nHTLinn_BJT_TO-92A-2\nInHouse\nTO-92, Pads 2 × 2 mm im Raster 2,54 mm\n\n\nD1\nLED_D5.0mm\nInHouse\neckiges Pad = Kathode, Bohrung 0,9 mm\n\n\nLDR1\nLDR_5mm_P3.4mm_Werkstatt\nNachtlicht\nRastermaß 3,4 mm passt zum GL5528 ohne Biegen\n\n\n\nAlle InHouse-Footprints haben ihre Pads oben und unten (Bohrung 0,8 mm, nur die LED 0,9 mm). Was das für eine Platine ohne Durchkontaktierung heißt, steht im Abschnitt Leiterplatte designen.\nMit OK werden die Zuordnungen in den Schaltplan übernommen."
+    "text": "Schritt 9: Footprints zuweisen\nJedes Symbol braucht einen Footprint, also die Pads, die später auf die Platine kommen. Die Bauteile aus der InHouse-Bibliothek haben den gängisten Footprint bereits eingetragen. Sollte ein anderer Footprint benötigt werden, kann dieser mit der Methode noch geändert werden.\nÖffne Werkzeuge → Footprints zuweisen. Das Fenster heißt in KiCad 10 „Bauteilfootprints zuweisen“. Links wählst du die Bibliothek. Für R1, R2, Q1 und D1 ist das PCM_InHouse_Libary_Footprints, für J1 und LDR1 die Projektbibliothek Nachtlicht. In der Mitte wählst du das Bauteil, rechts per Doppelklick den passenden Footprint. Bei den InHouse-Symbolen ist er schon eingetragen, du prüfst hier also nur.\n\n\n\nFootprint-Zuordnung. Links ist die Bibliothek „PCM_InHouse_Libary_Footprints“ gewählt, für Q1 ist HTLinn_BJT_TO-92A-2 markiert.\n\n\n\n\n\n\n\n\n\n\n\nRef.\nFootprint\nBibliothek\nWarum\n\n\n\n\nJ1\nUSB_A_Platinenstecker\nNachtlicht\n4 Kupferkontakte auf der Oberseite, Platine genau 12,0 mm breit\n\n\nR1, R2\nR_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\nInHouse\nliegend, Rastermaß 10,16 mm, Pads Ø 2 mm\n\n\nQ1\nHTLinn_BJT_TO-92A-2\nInHouse\nTO-92, Pads 2 × 2 mm im Raster 2,54 mm\n\n\nD1\nLED_D5.0mm\nInHouse\neckiges Pad = Kathode, Bohrung 0,9 mm\n\n\nLDR1\nLDR_5mm_P3.4mm_Werkstatt\nNachtlicht\nRastermaß 3,4 mm passt zum GL5528 ohne Biegen\n\n\n\nAlle InHouse-Footprints haben ihre Pads oben und unten (Bohrung 0,8 mm, nur die LED 0,9 mm). Was das für eine Platine ohne Durchkontaktierung heißt, steht im Abschnitt Leiterplatte designen.\nMit OK werden die Zuordnungen in den Schaltplan übernommen."
   },
   {
     "objectID": "posts/04-kicad-erste-schritte/index.html#schritt-10-elektrische-regeln-prüfen-erc",
