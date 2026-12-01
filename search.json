@@ -56,6 +56,69 @@
     "text": "Windows, Git Bash. KiCad 10.0: C:\\Program Files\\KiCad\\10.0\\bin\\kicad.exe (bundled Python: ...\\bin\\python.exe).\nRepo checkout: C:\\Users\\leo\\Documents\\KiCad\\MCP Server\\KiCAD-MCP-Server.\nKiCad config root: %APPDATA%\\kicad (Roaming). User files root: C:\\Users\\leo\\Documents\\KiCad."
   },
   {
+    "objectID": "posts/11-kicad-opv-simulation/index.html",
+    "href": "posts/11-kicad-opv-simulation/index.html",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "",
+    "text": "Ein Operationsverstärker (OPV) wird mit zwei Widerständen zum Verstärker. In diesem Entwurf bauen wir die invertierende Grundschaltung in KiCad auf und untersuchen sie mit den Simulationstools von KiCad."
+  },
+  {
+    "objectID": "posts/11-kicad-opv-simulation/index.html#was-du-lernst",
+    "href": "posts/11-kicad-opv-simulation/index.html#was-du-lernst",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "Was du lernst",
+    "text": "Was du lernst\n\nEinen invertierenden Verstärker beschalten und simulieren\nDie Verstärkung nachrechnen und im Diagramm prüfen\nMehrteilige IC-Symbole für die Simulation vorbereiten"
+  },
+  {
+    "objectID": "posts/11-kicad-opv-simulation/index.html#voraussetzungen-und-vorbereitung",
+    "href": "posts/11-kicad-opv-simulation/index.html#voraussetzungen-und-vorbereitung",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "Voraussetzungen und Vorbereitung",
+    "text": "Voraussetzungen und Vorbereitung\n\nKiCad 10 und das InHouse-Plug-in\nGrundkenntnisse der Simulation, wie im Beitrag zur Kondensator-Ladung\nEin OPV-Symbol mit einem passenden ngspice-Simulationsmodell; die InHouse-Bibliothek enthält mehrere Modelle."
+  },
+  {
+    "objectID": "posts/11-kicad-opv-simulation/index.html#neues-projekt-anlegen",
+    "href": "posts/11-kicad-opv-simulation/index.html#neues-projekt-anlegen",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "Neues Projekt anlegen",
+    "text": "Neues Projekt anlegen\n\n\n\nNeues Projekt anlegen\n\n\n\n\n\nInHouse-Vorlage auswählen\n\n\nWähle einen Speicherort und einen Projektnamen. In diesem Beispiel heißt das Projekt OPV_Simulation. Wähle am besten einen Speicherort, der automatisch in eine Cloud synchronisiert wird, damit du von überall auf das Projekt zugreifen kannst und es nicht verloren geht."
+  },
+  {
+    "objectID": "posts/11-kicad-opv-simulation/index.html#schaltung-aufbauen",
+    "href": "posts/11-kicad-opv-simulation/index.html#schaltung-aufbauen",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "Schaltung aufbauen",
+    "text": "Schaltung aufbauen\n\n\n\nSchaltplaneditor öffnen\n\n\n\n\n\nSo sollte der Schaltplaneditor aussehen\n\n\n\n\n\nPlatzierung der Bauteile\n\n\nMit dem Tastenkürzel A wählst du Bauteile. Achte darauf, nur Bauteile aus der InHouse-Bibliothek zu verwenden, damit die Simulation funktioniert.\n\n\n\n\n\n\nImportantMehrteilige ICs in der Simulation\n\n\n\nPlatziere für diese Simulation alle Teile (Units) des verwendeten ICs mit derselben Bauteilreferenz, einschließlich einer gegebenenfalls separaten Versorgungseinheit. Verbinde die Eingänge unbenutzter OPV-Einheiten im Simulationsschaltplan mit GND, damit keine Eingänge undefiniert bleiben. Die Versorgungspins werden entsprechend dem Modell an die Versorgung angeschlossen.\nDies ist eine Vereinfachung für die Simulation, keine allgemeine Beschaltungsempfehlung für reale ICs. Für unbenutzte OPVs in einer echten Schaltung das Datenblatt beachten; häufig wird eine stabile Gegenkopplung empfohlen. Ausgänge nicht direkt mit GND kurzschließen.\n\n\n\n\n\nSchaltung aufbauen und verdrahten"
+  },
+  {
+    "objectID": "posts/11-kicad-opv-simulation/index.html#netze-benennen-und-bauteilwerte-einstellen",
+    "href": "posts/11-kicad-opv-simulation/index.html#netze-benennen-und-bauteilwerte-einstellen",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "Netze benennen und Bauteilwerte einstellen",
+    "text": "Netze benennen und Bauteilwerte einstellen\nVergib für die zu messenden Netze die Namen Uin und Uout.\n\n\n\nNetze benennen\n\n\nDu benötigst Masse (GND) als Bezugspunkt sowie eine symmetrische OPV-Versorgung von +15 V und −15 V. Verbinde die Versorgungspins des OPV mit den entsprechenden Quellen und deren Bezugspunkte mit GND.\nDie Bauteilwerte der Widerstände sind in der Schaltung mit 2 kΩ für R1 und 1 kΩ für R2 angegeben. Um einen Bauteilwert zu ändern, wähle das Bauteil aus und drücke E. Im Dialogfenster kannst du den Wert ändern. Alternativ kannst du die Werte auch im Eigenschaften-Fenster (Properties) des Bauteils ändern, das standardmäßig links im Schaltplaneditor angezeigt wird.\n\n\n\nBauteilwerte einstellen"
+  },
+  {
+    "objectID": "posts/11-kicad-opv-simulation/index.html#invertierender-verstärker",
+    "href": "posts/11-kicad-opv-simulation/index.html#invertierender-verstärker",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "Invertierender Verstärker",
+    "text": "Invertierender Verstärker\nDie aufgebaute Schaltung ist ein invertierender Verstärker.\nDie ideale Verstärkung beträgt:\n\\[\\frac{U_\\mathrm{out}}{U_\\mathrm{in}}=-\\frac{R_1}{R_2}\\]\nIn unserem Beispiel ergibt sich eine Verstärkung von −2. Diese Verstärkung soll nun mithilfe einer Simulation überprüft werden."
+  },
+  {
+    "objectID": "posts/11-kicad-opv-simulation/index.html#simulation-vorbereiten",
+    "href": "posts/11-kicad-opv-simulation/index.html#simulation-vorbereiten",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "Simulation vorbereiten",
+    "text": "Simulation vorbereiten\nVerwende als Eingang eine Sinusquelle mit DC = 0 V Offset, Ampl = 1 V Amplitude und 1 kHz Frequenz.\nErwartetes Verhalten:\nIm linearen Bereich erwarten wir etwa 2 V Ausgangsamplitude; das Ausgangssignal ist gegenüber dem Eingang invertiert. Größere Eingangsamplituden führen in die Begrenzung, weil der Ausgang nur bis nahe an die Versorgungsspannung schwingen kann."
+  },
+  {
+    "objectID": "posts/11-kicad-opv-simulation/index.html#simulation-durchführen-und-vergleichen",
+    "href": "posts/11-kicad-opv-simulation/index.html#simulation-durchführen-und-vergleichen",
+    "title": "KiCad: OPV – Invertierenden Verstärker simulieren",
+    "section": "Simulation durchführen und vergleichen",
+    "text": "Simulation durchführen und vergleichen\nÖffne im Schaltplan-Editor den Simulator.\n\n\n\nSimulator öffnen\n\n\n\n\n\nNeue Simulation anlegen\n\n\nLege eine Transientenanalyse an.\n\n\n\nTransientenanalyse einrichten\n\n\nWähle eine Endzeit von 5 ms und einen Zeitschritt von 10 µs als Ausgangspunkt. Klicke auf OK und starte die Simulation.\n\n\n\nSimulation starten\n\n\nWähle im Ergebnisfenster die Netze Uin und Uout aus, um die Kurven zu sehen.\n\n\n\nSimulationsergebnis\n\n\nVergleiche die Kurven mit der erwarteten Verstärkung: Bei 1 V Eingangsamplitude erwartest du etwa 2 V Ausgangsamplitude, gegenüber dem Eingang um 180° phasenverschoben.\n\n\n\n\n\n\nTip\n\n\n\nWenn du das InHouse-Plug-in verwendet hast, werden die Simulationsergebnisse direkt als CSV-Datei exportiert. Das erlaubt dir, die Kurvenverläufe genauer zu analysieren und professionelle Diagramme zu erstellen. Das geht am besten mit Excel, Python oder der KI deines Vertrauens."
+  },
+  {
     "objectID": "posts/05-kicad-kondensator-simulation/index.html",
     "href": "posts/05-kicad-kondensator-simulation/index.html",
     "title": "KiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung",
@@ -263,7 +326,7 @@
     "href": "index.html",
     "title": "KiCad Blog",
     "section": "",
-    "text": "Herzlich willkommen! Dieser Blog beschäftigt sich mit KiCad, der freien Open-Source-Suite für Elektronikdesign.\nIm speziellen wird auf die Verwendung von KiCAD an der HTL Anichstraße Innsbruck eingegangen.\nNeue Themen und Verbesserungsvorschläge können gerne als issue auf GitHub eingereicht werden. Wir freuen uns über Feedback und Anregungen!\nDie beste Möglichkeit ist über GitHub-Issue-Tracker.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad 10 installieren – Schritt für Schritt\n\n\n\nAnleitung\n\nInstallation\n\nKiCad\n\n\n\nVon null zum Schaltplan in 15 Minuten: Die komplette Installation von KiCad 10 auf Windows, macOS und Linux.\n\n\n\n\n\nNov 24, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: InHouse-Plug-in installieren\n\n\n\nAnleitung\n\nPlugins\n\nKiCad\n\nPCM\n\n\n\nInstalliere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager).\n\n\n\n\n\nNov 28, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Eigene Bibliotheken als Plug-in installieren\n\n\n\nAnleitung\n\nBibliotheken\n\nKiCad\n\nPCM\n\n\n\nImportiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Plug-in-Paket von der HTLinn Cloud über die Plugin- und Content-Verwaltung (Plugin and Content Manager).\n\n\n\n\n\nNov 25, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Erste Schritte - Schaltplan und Leiterplatte\n\n\n\nKiCad\n\nNachtlicht\n\nSchaltplan\n\nLeiterplatte\n\n\n\nVom KiCad-Projekt und Schaltplan bis zum Layout, DRC und den Fertigungsdaten für ein ETI-Nachtlicht.\n\n\n\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung\n\n\n\nAnleitung\n\nSimulation\n\nKiCad\n\nRC-Schaltung\n\n\n\nLerne, wie du in KiCad eine einfache RC-Schaltung simulierst und die Ladung eines Kondensators analysierst – inklusive Zeitkonstante und Spannungsverlauf.\n\n\n\n\n\nNov 26, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nDesign Rules in the InHouse template\n\n\n\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Herzlich willkommen! Dieser Blog beschäftigt sich mit KiCad, der freien Open-Source-Suite für Elektronikdesign.\nIm speziellen wird auf die Verwendung von KiCAD an der HTL Anichstraße Innsbruck eingegangen.\nNeue Themen und Verbesserungsvorschläge können gerne als issue auf GitHub eingereicht werden. Wir freuen uns über Feedback und Anregungen!\nDie beste Möglichkeit ist über GitHub-Issue-Tracker.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad 10 installieren – Schritt für Schritt\n\n\n\nAnleitung\n\nInstallation\n\nKiCad\n\n\n\nVon null zum Schaltplan in 15 Minuten: Die komplette Installation von KiCad 10 auf Windows, macOS und Linux.\n\n\n\n\n\nNov 24, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: InHouse-Plug-in installieren\n\n\n\nAnleitung\n\nPlugins\n\nKiCad\n\nPCM\n\n\n\nInstalliere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager).\n\n\n\n\n\nNov 28, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Eigene Bibliotheken als Plug-in installieren\n\n\n\nAnleitung\n\nBibliotheken\n\nKiCad\n\nPCM\n\n\n\nImportiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Plug-in-Paket von der HTLinn Cloud über die Plugin- und Content-Verwaltung (Plugin and Content Manager).\n\n\n\n\n\nNov 25, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Erste Schritte - Schaltplan und Leiterplatte\n\n\n\nKiCad\n\nNachtlicht\n\nSchaltplan\n\nLeiterplatte\n\n\n\nVom KiCad-Projekt und Schaltplan bis zum Layout, DRC und den Fertigungsdaten für ein ETI-Nachtlicht.\n\n\n\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: Kondensator-Ladung simulieren – Schritt-für-Schritt Anleitung\n\n\n\nAnleitung\n\nSimulation\n\nKiCad\n\nRC-Schaltung\n\n\n\nLerne, wie du in KiCad eine einfache RC-Schaltung simulierst und die Ladung eines Kondensators analysierst – inklusive Zeitkonstante und Spannungsverlauf.\n\n\n\n\n\nNov 26, 2026\n\n\nHuman , Mistral Vibe (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nKiCad: OPV – Invertierenden Verstärker simulieren\n\n\n\nAnleitung\n\nSimulation\n\nKiCad\n\nOperationsverstärker\n\n\n\nBaue einen invertierenden Verstärker mit dem Operationsverstärker in KiCad auf und prüfe Verstärkung und Phasenlage mit ngspice.\n\n\n\n\n\nNov 30, 2026\n\n\nHuman , Copilot (KI Assistent)\n\n\n\n\n\n\n\n\n\n\n\n\nDesign Rules in the InHouse template\n\n\n\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/02-kicad-inhouse-plugin/index.html",
