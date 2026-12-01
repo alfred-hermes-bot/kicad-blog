@@ -1,0 +1,136 @@
+---
+title: "KiCad: Designregeln in der InHouse-Vorlage – wo sie wirklich liegen"
+author: ["Human", "Mistral Vibe (KI Assistent)"]
+order: 12
+date: 2026-12-01
+categories: [Hintergrund, Designregeln, KiCad, Vorlagen]
+description: "Warum der Design Rule Editor in der leeren InHouse-Vorlage nichts anzeigt – und wo die Fertigungsvorgaben der Vorlage tatsächlich gespeichert sind."
+draft: true
+---
+
+Die InHouse-Vorlage bringt ihre Fertigungsvorgaben mit: Leiterbahnbreiten,
+Via-Abmessungen, Netzklassen und Abstände. Wer diese Werte sucht, öffnet die
+leere Vorlagenplatine und schaut im Leiterplatteneditor in den
+**Design Rule Editor**. Dort ist nichts zu sehen – keine Regel, keine Zeile,
+keine Werte. Das ist kein Installationsfehler und auch keine fehlende
+Konfiguration: Die Vorgaben liegen an einer anderen Stelle als der Dialog, den
+man dafür aufschlägt. Dieser Beitrag zeigt, wo sie liegen, warum der Editor
+leer bleibt und wie du die Regeln in einem echten Projekt änderst.
+
+## Was du lernst
+
+- Wo die Fertigungsvorgaben der InHouse-Vorlage wirklich gespeichert sind
+- Warum der Design Rule Editor in der leeren Vorlagenplatine leer bleibt
+- Wie du die Regeln in einem echten Projekt prüfst und anpasst
+- Warum die Vorgaben der Vorlage und die Regeln eines Projekts nicht dasselbe sind
+
+## Voraussetzungen
+
+- KiCad 10 ist installiert (siehe [Installationsanleitung](/posts/01-kicad-installation/))
+- Das InHouse-Plug-in inklusive der InHouse-Vorlage ist installiert
+  (siehe [InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/))
+
+::: callout-important
+### Die Regeln sind da – nur nicht im Editor
+Die InHouse-Vorlage speichert ihre Vorgaben in der Projektdatei
+`InHouse.kicad_pro`, nicht in einer ausgefüllten Regeltabelle der leeren
+Leiterplatte. Beim Erzeugen eines neuen Projekts aus der Vorlage werden diese
+Werte übernommen. Die leere Vorlagenplatine selbst hat keine Board-Objekte und
+damit keine Board-Regeln, die ein Editor anzeigen könnte.
+:::
+
+## Wo die Werte liegen
+
+Alle Vorgaben stecken in der Projektdatei der Vorlage, `InHouse.kicad_pro`.
+Dort sind vier Bereiche relevant:
+
+| Bereich in der Projektdatei | Was er festlegt |
+|---|---|
+| `board.design_settings.rules` | Designregeln des Boards |
+| `board.design_settings.track_widths` | vordefinierte Leiterbahnbreiten |
+| `board.design_settings.via_dimensions` | vordefinierte Via-Abmessungen |
+| `net_settings.classes` | Netzklassen mit Abstand, Leiterbahnbreite und Via-Durchmesser |
+
+Das sind die Standardvorgaben, die KiCad als Randbedingungen für ein neues
+Projekt aus dieser Vorlage verwendet. Dieselben Werte findest du im
+Leiterplatteneditor unter den Bereichen **Constraints**, **Design Rules**,
+**Net Classes**, **Track Widths** und **Via Dimensions** – allerdings erst,
+wenn ein Board existiert, das KiCad bearbeiten kann.
+
+## Warum der Editor leer bleibt
+
+Die Vorlagenplatine `InHouse.kicad_pcb` ist absichtlich minimal. Sie enthält:
+
+- einen leeren Board-Rahmen
+- Papierformat und Platinendicke
+- allgemeine Setup-Werte
+
+Sie enthält **keine Bauteile, keine Leiterbahnen und keine ausgefüllte
+Regeltabelle** mit bearbeitbaren Board-Regeln. Der Design Rule Editor zeigt
+genau diese Board-Regeln an – also hat er in der leeren Vorlage nichts
+anzuzeigen. Der Dialog ist ein Board-Werkzeug, das von einem realen Board
+ausgeht; die Vorlage ist noch kein Board, sondern nur die Hülle dafür.
+
+## So änderst du die Regeln richtig
+
+Regeln bearbeitest du nie in der Vorlage, sondern immer im fertigen Projekt:
+
+1. Erzeuge ein neues Projekt aus der InHouse-Vorlage
+   (siehe [Projektvorlagen importieren und nutzen](/posts/07-kicad-projektvorlagen/)).
+2. Öffne in diesem Projekt den Leiterplatteneditor (PCB Editor).
+3. Öffne **Board Setup** (Platine/Board einrichten).
+4. Passe die Werte in den passenden Bereichen an: **Constraints**
+   (Randbedingungen), **Design Rules** (Designregeln), **Net Classes**
+   (Netzklassen), **Track Widths** (Leiterbahnbreiten), **Via Dimensions**
+   (Via-Abmessungen).
+5. Speichere – die neuen Werte landen in der Projektdatei deines Projekts,
+   nicht in der installierten Vorlage.
+
+::: callout-note
+### Vorlage und Projekt sind getrennte Dateien
+Beim Erzeugen wird die Vorlage vollständig kopiert. Änderungen in deinem
+Projekt wirken nie auf die Vorlage zurück – und eine später aktualisierte
+Vorlage verändert keine bestehenden Projekte, sondern nur neue.
+:::
+
+## Design Rule Editor und Projektvorgaben sind nicht dasselbe
+
+Das ist die eigentliche Stolperstelle, und sie ist leicht zu übersehen:
+
+- Die `design_settings` in `InHouse.kicad_pro` sind **Standardwerte**, die KiCad
+  beim Anlegen eines neuen Boards aus der Vorlage anwendet.
+- Der **Design Rule Editor** beziehungsweise **Board Setup** zeigt die
+  Regeltabelle des konkreten, gerade geöffneten Boards.
+
+Beide beschreiben Regeln, aber an zwei verschiedenen Zeitpunkten: Die Vorlage
+legt den Startzustand fest, der Editor zeigt den Ist-Zustand eines Projekts.
+Eine Vorlage kann deshalb gültige DRC-Vorgaben haben, während ihr Editor
+vollkommen leer aussieht.
+
+## Praktische Konsequenz
+
+- Die Designregeln der InHouse-Vorlage sind nicht "verschwunden": Sie liegen als
+  Projektvorgaben in der Vorlage und nicht als sichtbare Board-Regeln in der
+  leeren Startplatine.
+- Für die Fertigung zählt immer das Projekt, aus dem du die Fertigungsdaten
+  exportierst – nicht die Vorlage.
+- Wenn dir eine Regel falsch erscheint, prüfe sie im Projekt über **Board
+  Setup** oder über den DRC-Lauf (Design Rules Checker). Die Vorlagenplatine ist
+  dafür die falsche Stelle.
+
+::: callout-warning
+### Häufiger Denkfehler: die Vorlage "reparieren"
+Wer die Werte direkt in der installierten Vorlage ändert, ändert nur zukünftige
+Projekte – bestehende bleiben unverändert. Zusätzlich kann ein Update des
+InHouse-Plug-ins die Vorlage überschreiben. Trag deine Abweichungen deshalb im
+Projekt ein.
+:::
+
+## Nächste Schritte
+
+- Wie du eine Vorlage importierst und daraus ein Projekt startest, steht im
+  Beitrag [KiCad: Projektvorlagen importieren und nutzen](/posts/07-kicad-projektvorlagen/).
+- Installation und Einrichtung des InHouse-Plug-ins:
+  [KiCad: InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/).
+- Vom Schaltplan über das Layout bis zu DRC und Fertigungsdaten:
+  [KiCad: Erste Schritte – Schaltplan und Leiterplatte](/posts/04-kicad-erste-schritte/).
