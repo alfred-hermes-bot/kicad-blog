@@ -128,7 +128,7 @@ Die App ist auch für die Bibliotheken aus dem Beitrag [KiCad: Eigene Bibliothek
 ## Nächste Schritte
 
 - Nach der Installation stehen dir die InHouse-Bauteile und die InHouse-Vorlage in allen Projekten zur Verfügung.
-- Die grundlegende Bedienung der PCM wird im Beitrag [KiCad: Plugin- und Content-Verwaltung](../06-kicad-pcm/) erklärt.
+- Die grundlegende Bedienung der PCM wird im Beitrag [KiCad: Plugin- und Content-Verwaltung](../10-kicad-pcm/) erklärt.
 - Die dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag [KiCad: Eigene Bibliotheken als Plug-in installieren](../03-kicad-bibliotheken-als-plugin/) beschrieben.
 
 ## InHouse-Plug-in aktualisieren
