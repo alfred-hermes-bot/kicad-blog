@@ -4,7 +4,7 @@ author: ["Human", "Mistral Vibe (KI Assistent)"]
 order: 1
 date: 2026-11-24
 categories: [Anleitung, Installation, KiCad]
-description: "Von null zum Schaltplan in 15 Minuten: Die komplette Installation von KiCad 10 auf Windows, macOS und Linux."
+description: "Die komplette Installation von KiCad 10 auf Windows, macOS und Linux – inklusive Einrichtungsassistent und erstem Start."
 ---
 
 KiCad 10 ist die aktuelle stabile Version (Stand September 2026).
@@ -116,73 +116,12 @@ ist, bevor du weiterarbeitest.
 
 ![KiCad-Projektmanager beim Laden der Footprint-Bibliotheken](images/10-pakete-laden.png)
 
-## Schritt 6: HTL-InHouse-Plugin installieren
+## Schritt 6: InHouse-Plugin und erstes Projekt
 
 An der Schule arbeiten wir mit einem eigenen Plugin samt
-Projektvorlage ("InHouse"). Die Installation:
-
-1. Lade die Datei **`htl-inhouse-3.1.zip`** (bzw. die aktuellste
-   Version) herunter.
-2. Im Projektmanager: **Werkzeuge → Plugin- und Content-Verwaltung**
-
-![Plugin- und Content-Verwaltung im Werkzeuge-Menü](images/11-plugin-verwaltung.png)
-
-3. Dort auf **Von Datei installieren:** klicken und die
-   heruntergeladene ZIP-Datei auswählen.
-
-![Plugin- und Content-Verwaltung – Von Datei installieren](images/12-plugin-von-datei.png)
-
-![htl-inhouse-3.1.zip auswählen](images/13-plugin-zip.png)
-
-4. Die Installation bestätigen und im Reiter **Installiert** prüfen,
-   dass *HTL InHouse* erscheint. Danach das Fenster schließen.
-
-![Reiter Installiert – HTL InHouse ist installiert](images/14-plugin-installiert.png)
-
-5. KiCad komplett schließen (X rechts oben) und neu starten –
-   erst dann ist die Vorlage verfügbar.
-
-## Schritt 7: Projekt anlegen
-
-1. Im Projektmanager: **Datei → Neues Projekt…**
-
-![Datei-Menü – Neues Projekt](images/15-neues-projekt-menue.png)
-
-2. Im Dialog **Projektvorlagenauswahl** bei **Benutzervorlagen** die
-   Vorlage **InHouse** auswählen (Standard-Vorlage für In-House-Boards
-   an der HTL Anichstrasse, z. B. mit Mindest-Leiterbahnbreite 1 mm)
-   und mit **OK** bestätigen.
-
-![Projektvorlagenauswahl – InHouse-Vorlage wählen](images/16-vorlage-inhouse.png)
-
-3. Als Speicherort **Dokumente > KiCad > Projekte** wählen – legt
-   dort ggf. mit **Neuer Ordner** den Ordner `Projekte` an. Dort
-   gehört dein Projekt hin, dann findest du es später auch wieder.
-4. Den **Dateinamen** für das Projekt eingeben (z. B. `1.Projekt`)
-   und mit **Speichern** ablegen. Das Häkchen *"Ein neues Verzeichnis
-   für das Projekt erstellen"* bleibt gesetzt.
-
-![Neuer Projektordner unter Dokumente > KiCad > Projekte anlegen](images/17-projekt-speichern.png)
-
-Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in
-einem Projekt – beide öffnest du direkt aus dem Projektmanager.
-
-![Projektmanager mit frisch angelegtem Projekt](images/18-projekt-angelegt.png)
-
-5. Doppelklicke die Datei `.kicad_sch` im Projektdateien-Baum (oder
-   klicke auf **Schaltplaneditor**) – schon bist du im Schaltplan,
-   inklusive HTL-Zeichnungsblatt.
-
-![Schaltplaneditor mit InHouse-Zeichnungsblatt](images/19-schaltplaneditor.png)
-
-::: callout-note
-## Leiterplatte geht nicht ohne Projekt
-
-Der **Leiterplatteneditor** lässt sich erst starten, wenn ein Projekt
-geöffnet ist – sonst kommt nur der Hinweis *"Erstellen (oder öffnen)
-Sie ein Projekt, um eine Leiterplatte zu bearbeiten."* Lege also erst
-ein Projekt an (Schritt 7), dann klappt es.
-:::
+Projektvorlage ("InHouse"). Wie du das Plugin installierst und dein
+erstes Projekt mit der InHouse-Vorlage anlegst, erfährst du im
+Beitrag [KiCad: InHouse-Plug-in installieren](../02-kicad-inhouse-plugin/).
 
 ::: callout-tip
 ## Tipp: Englisch behalten
@@ -190,7 +129,7 @@ Da die englischen Begriffe in Tutorials und Foren üblich sind, ist es oft einfa
 **Einstellungen → Sprache** wechseln.
 :::
 
-## Schritt 8: Sprachpaket (optional)
+## Schritt 7: Sprachpaket (optional)
 
 Falls KiCad nicht auf Deutsch startet: **Einstellungen → Sprache →
 Deutsch**, anschließend KiCad neu starten. Die Übersetzungen kommen
