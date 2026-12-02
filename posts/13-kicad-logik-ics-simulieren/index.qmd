@@ -1,0 +1,353 @@
+---
+title: "KiCad: Logik-ICs simulieren – NAND, NOR, NICHT, Schmitt-Trigger und ODER"
+author: ["Human", "Mistral Vibe (KI Assistent)"]
+order: 5.6
+date: 2026-12-02
+categories: [Anleitung, Simulation, KiCad, Logik, Digitaltechnik]
+description: "Prüfe alle fünf Logik-ICs der InHouse-Bibliothek (74LS00, 74LS02, 74LS04, 74LS14, 74LS32) in einer einzigen Simulation: Wahrheitstabellen, Schwellwerte und Hysterese."
+draft: false
+---
+
+In der InHouse-Bibliothek stecken fünf **Logik-ICs** mit fertigen
+ngspice-Modellen: `74LS00` (NAND), `74LS02` (NOR), `74LS04` (NICHT),
+`74LS14` (Schmitt-Trigger) und `74LS32` (ODER). Die Symbole liegen in
+**IEC-Darstellung** vor – als Rechteck mit Logikzeichen, wie im europäischen
+Schaltplan üblich – und enthalten Versorgungspins (7 = GND, 14 = VCC)
+bereits im Gatter. In diesem Beitrag bauen wir für jeden dieser Bausteine
+eine kleine Testschaltung auf, simulieren sie in KiCad und prüfen die
+Ergebnisse gegen die Wahrheitstabellen aus dem Datenblatt.
+
+## Was du lernst
+
+- Ein KiCad-Projekt aus der **InHouse-Vorlage** anlegen
+- IEC-Gattersymbole mit integrierten Versorgungspins für die Simulation beschalten
+- Impulsquellen (`VPULSE`) so einstellen, dass alle vier Eingangskombinationen vorkommen
+- Wahrheitstabellen, Schwellwerte und die **Hysterese** eines Schmitt-Triggers im Diagramm prüfen
+- Simulationsergebnisse als CSV exportieren und auswerten
+
+## Voraussetzungen und Vorbereitung
+
+- KiCad 10 und das [InHouse-Plug-in](/posts/02-kicad-inhouse-plugin/)
+- Grundkenntnisse der Simulation, z. B. aus dem
+  [Beitrag zur Kondensator-Ladung](/posts/05-kicad-kondensator-simulation/)
+  oder der [OPV-Simulation](/posts/11-kicad-opv-simulation/)
+- Die Symbole `74LS00`, `74LS02`, `74LS04`, `74LS14` und `74LS32` aus der
+  Bibliothek **PCM_InHouse_Libary**; sie bringen ihre `Sim.*`-Felder gleich mit
+- Ein aktuelles Plug-in (die IEC-Symbole mit Versorgungspins kamen mit dem
+  Symbol-Update); ältere Stände zeigen US-Gatterschaltzeichen und eine
+  separate Versorgungseinheit
+
+## Neues Projekt anlegen
+
+Starte KiCad und wähle **Datei → Neues Projekt aus Vorlage …**. Im Dialog
+erscheint die InHouse-Vorlage mit dem HTL-Schriftfeld und den
+schulinternen Designregeln.
+
+![Projekt aus der InHouse-Vorlage](images/schaltplan.svg){fig-alt="Logik-Tests 74LSxx – A4-Schaltplan mit fünf Testschaltungen in IEC-Darstellung im HTL-Schriftfeld"}
+
+Für diese Anleitung heißt das Projekt **Logik-Simulation**. Das Blatt bleibt
+auf **A4 quer** – der Standard der Vorlage. Drei Blöcke passen in die obere
+Zeile, zwei in die untere; die Kommentarzeilen `.tran` und `.control` stehen
+im freien Feld links neben dem Schriftfeld. Jeder Test bekommt einen eigenen
+Block mit Überschrift, z. B. `Test 1: 74LS00`.
+
+## Testschaltung aufbauen
+
+Die Bibliothek verwendet **IEC-Symbole** (Rechteck mit Logikzeichen, wie im
+europäischen Schaltplan üblich). Jedes Gatter-Symbol enthält bereits die
+Versorgungspins: **Pin 14 (VCC) oben**, **Pin 7 (GND) unten** – eine separate
+Versorgungseinheit gibt es nicht mehr. Alle fünf Blöcke sind gleich aufgebaut
+– Beispiel 74LS00:
+
+**1.** **Gatter einfügen:** Mit **A** das Symbol `74LS00` wählen und **eine** Gattereinheit platzieren (Referenz `U1`).
+
+**2.** **Eingänge:** Zwei `VPULSE`-Quellen an die Gattereingänge legen, den Ausgang über einen **1 kΩ**-Widerstand (`R`) nach GND führen.
+
+**3.** **Versorgung:** Das obere Pin 14 (VCC) kurz nach oben führen und mit dem Netzlabel `VCC` beschriften, das untere Pin 7 (GND) mit einem GND-Symbol verbinden.
+
+**4.** **Netze benennen:** `Axx`, `Bxx` und `Yxx` – wobei `xx` für den IC steht (`A00`/`B00`/`Y00` beim 74LS00). So findest du die Kurven im Simulator sofort wieder.
+
+::: callout-important
+### Mehrteilige ICs in der Simulation
+
+Bei den Logik-ICs enthält das Modell alle vier (bzw. sechs) Gatter des
+Gehäuses. Es genügt, **eine** Gattereinheit zu platzieren, denn die
+unbenutzten Gattereingänge sind im Modell über 1 GΩ an VCC gelegt und
+können den Arbeitspunkt nicht mehr blockieren. Die Versorgung kommt über die
+Pins 7 und 14 der platzierten Einheit; sie ist im Symbol schon enthalten und
+muss nur noch verdrahtet werden.
+
+Der ERC meldet deshalb `missing_unit` und `missing_input_pin` als Warnung –
+das ist bei einem Simulationstest gewollt und kein Fehler.
+:::
+
+## Eingangssignale einstellen
+
+Damit in einem Diagramm die **ganze Wahrheitstabelle** sichtbar wird, takten
+wir die beiden Eingänge unterschiedlich schnell:
+
+| Quelle | Aufgabe | `Sim.Device` / `Sim.Type` | `Sim.Params` |
+|---|---|---|---|
+| `V1A` | Eingang A, 5 µs Takt | `V` / `PULSE` | `y1=0 y2=5 td=0 tr=100n tf=100n tw=2.4u per=5u` |
+| `V1B` | Eingang B, 10 µs Takt, versetzt | `V` / `PULSE` | `y1=0 y2=5 td=2.4u tr=100n tf=100n tw=4.7u per=10u` |
+| `V4A` | langsamer Rampen-Eingang für den 74LS14 | `V` / `PULSE` | `y1=0 y2=5 td=0 tr=10u tf=10u tw=9.8u per=30u` |
+| `V1S` | einzige 5-V-Versorgung des ganzen Blattes | `V` / `DC` | `dc=5` |
+
+Die Werte änderst du am schnellsten, indem du die Quelle auswählst, **E**
+drückst und die Zeile `Sim.Params` bearbeitest. Ausführlicher geht es über
+**Simulationsmodell (Simulation Model …)**.
+
+::: callout-note
+### Alle Simulationseinstellungen auf einen Blick
+
+Die Gatter brauchen außer den Netzlabels **keine** eigenen Einstellungen – ihr
+Modell steckt in vier Feldern am IC:
+
+| Feld | Wert beim 74LS00 | Bedeutung |
+|---|---|---|
+| `Sim.Device` | `SUBCKT` | Bauteil ist ein Subcircuit-Modell |
+| `Sim.Name` | `74LS00_DIP` | Name des `.subckt` in der Modelldatei |
+| `Sim.Library` | `${KICAD10_3RD_PARTY}/symbols/local_inhouse-libary/spice/74LS_models.lib` | Modelldatei aus dem Plug-in |
+| `Sim.Pins` | `1=1 2=2 … 14=14` | Zuordnung Symbolpin → Modellknoten |
+
+Dazu kommen die Analyse selbst (`.tran 20n 31u 0 20n`: Zeitschritt 20 ns,
+Endzeit 31 µs, Startzeit 0, maximale Schrittweite 20 ns) und der Block
+`.control` aus der InHouse-Vorlage, der die Ergebnisse als CSV mitschreibt.
+Beides steht als Text im Schaltplan; die Analyse lässt sich genauso gut im
+Simulator-Fenster unter **Simulation → Einstellungen** eintragen.
+:::
+
+Beim 74LS14 nimmst du nur **eine** Quelle mit langsamen Flanken (10 µs
+Anstiegs- und Fallzeit): So wird die Hysterese sichtbar.
+
+## Simulation durchführen
+
+Öffne den **Simulator** und lege eine **Transientenanalyse** an. Für alle
+fünf Blöcke gemeinsam genügt eine einzige Analyse:
+
+- Endzeit **31 µs** (damit der langsame 74LS14-Durchlauf fertig wird)
+- Zeitschritt **20 ns**
+
+Als SPICE-Direktive steht im Schaltplan `.tran 20n 31u 0 20n`.
+Alle Gatter hängen am selben Netz `VCC` – achte darauf, dass es nur **eine**
+5-V-Quelle gibt! Zwei parallel geschaltete ideale Spannungsquellen (auch mit
+gleichem Wert) führen in ngspice zu einem singulären Gleichungssystem.
+
+Starte die Simulation und wähle im Ergebnisfenster die Netze `A00`, `B00`
+und `Y00` (bzw. `A02`/`B02`/`Y02` usw.) aus.
+
+## Ergebnisse der Gatter
+
+![Simulierte Wahrheitstabellen der vier Gatter](images/gatter_zeitverlauf.png){fig-alt="Vier Zeitdiagramme mit Eingängen A, B und Ausgang Y für NAND, NOR, NICHT und ODER"}
+
+Die Ausgangspegel liegen modellbedingt bei **0,2 V (LOW)** und
+**3,4 V (HIGH)** – typische LS-TTL-Werte. Aus den Kurven lassen sich die
+Wahrheitstabellen direkt ablesen. Zu jeder Schaltung gibt es unten den
+Ausschnitt aus dem Schaltplan und daneben das Ergebnis.
+
+### 74LS00 – NAND
+
+![Testschaltung 1: 74LS00 mit zwei Impulsquellen](images/schaltung_1_74LS00.png){fig-alt="Schaltplan-Ausschnitt Test 1: 74LS00 (NAND) mit den Quellen V1A und V1B, Ausgang Y00 über 1 kΩ nach GND, VCC an Pin 14, GND an Pin 7"}
+
+| A | B | Y (gemessen) |
+|---|---|---|
+| 1 | 0 | 1 |
+| 0 | 1 | 1 |
+| 1 | 1 | 0 |
+| 0 | 0 | 1 |
+
+### 74LS02 – NOR
+
+![Testschaltung 2: 74LS02](images/schaltung_2_74LS02.png){fig-alt="Schaltplan-Ausschnitt Test 2: 74LS02 (NOR) mit V2A und V2B, Ausgang Y02 über 1 kΩ nach GND"}
+
+| A | B | Y (gemessen) |
+|---|---|---|
+| 1 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 1 | 0 |
+| 0 | 0 | 1 |
+
+### 74LS04 – NICHT
+
+![Testschaltung 3: 74LS04](images/schaltung_3_74LS04.png){fig-alt="Schaltplan-Ausschnitt Test 3: 74LS04 (Inverter) mit einer Quelle V3A und Ausgang Y04"}
+
+| A | Y (gemessen) |
+|---|---|
+| 1 | 0 |
+| 0 | 1 |
+
+### 74LS32 – ODER
+
+![Testschaltung 5: 74LS32](images/schaltung_5_74LS32.png){fig-alt="Schaltplan-Ausschnitt Test 5: 74LS32 (ODER) mit V5A und V5B, Ausgang Y32 über 1 kΩ nach GND"}
+
+| A | B | Y (gemessen) |
+|---|---|---|
+| 1 | 0 | 1 |
+| 0 | 1 | 1 |
+| 1 | 1 | 1 |
+| 0 | 0 | 0 |
+
+Alle vier Gatter schalten bei einer Eingangsschwelle von etwa **1,4 V**.
+
+## Der 74LS14 als Schmitt-Trigger
+
+Der 74LS14 ist kein gewöhnlicher Inverter: Er schaltet erst bei einer
+**oberen Schwelle** ein und bei einer **tieferen** wieder aus. Die Differenz
+heißt **Hysterese**; sie macht das Gatter unempfindlich gegen Störspikes auf
+langsamen Signalen.
+
+![Testschaltung 4: 74LS14 mit langsamem Rampen-Eingang](images/schaltung_4_74LS14.png){fig-alt="Schaltplan-Ausschnitt Test 4: 74LS14 (Schmitt-Trigger) mit einer langsamen Quelle V4A, Ausgang Y14 über 1 kΩ nach GND"}
+
+![Schwellwerte und Hysterese-Kennlinie des 74LS14](images/schmitt_hysterese.png){fig-alt="Zeitverlauf mit eingezeichneten Schwellwerten 1,6 V und 0,8 V sowie die Hysterese-Kennlinie A über Y"}
+
+Im linken Diagramm sieht man die beiden Schwellen im Zeitverlauf, rechts die
+typische **Schleifenkennlinie**: Beim Hochfahren schaltet der Ausgang bei
+**VT+ ≈ 1,6 V** herunter, beim Herunterfahren erst bei **VT− ≈ 0,8 V**
+wieder hinauf. Die Simulation liefert 1,56 V und 0,80 V und bestätigt damit
+das Datenblatt.
+
+::: callout-tip
+### Ergebnisse als CSV weiterverwenden
+
+Dank InHouse-Vorlage schreibt KiCad die Simulationsdaten beim Start
+automatisch als `sim_tran1.csv` in den Projektordner (siehe Textblock
+`.control` im Schaltplan). Damit lassen sich die Kurven in Excel, Python
+oder mit der KI deines Vertrauens neu zeichnen und genauer auswerten – die
+Diagramme in diesem Beitrag entstehen genau so.
+:::
+
+::: callout-note
+### Hinweis zu den Modellen
+
+Mit einer **älteren** Installation des InHouse-Plug-ins können zwei
+Modell-Eigenheiten auftreten, die inzwischen behoben sind:
+
+- Die Gattermodelle verwendeten in den B-Quellen die Funktion `if(...)`.
+  KiCads mitgelieferte ngspice-Version kennt sie nicht
+  (*no such function 'if'*) – die Modelle laden dann gar nicht erst.
+- Das ursprüngliche 74LS14-Modell arbeitete mit einer rein algebraischen
+  Mitkopplung und brach mit *Timestep too small* ab.
+
+Beide Punkte sind im aktuellen Plug-in korrigiert (`uramp(...)`-Logik bzw.
+Komparator mit R-C-Glied). Alle Ergebnisse in diesem Beitrag stammen aus
+einem Lauf gegen die installierte Modelldatei.
+:::
+
+## Von der Kurve im Simulator zur Grafik im Blog
+
+Im Simulator-Fenster sieht man die Kurven nur interaktiv. Für die Diagramme
+in diesem Beitrag wird das Simulationsergebnis deshalb als CSV gespeichert
+und daraus gezeichnet:
+
+- Die InHouse-Vorlage schreibt beim Start der Simulation die Messwerte
+  automatisch als `sim_tran1.csv` in den Projektordner (`.control`-Block mit
+  `wrdata …`): eine Spalte Zeit, danach alle Spannungen (`a00`, `b00`,
+  `y00`, …).
+- Das Skript `run_sim.py` liest diese Datei ein und zeichnet daraus mit
+  `matplotlib` die Diagramme `gatter_zeitverlauf` und `schmitt_hysterese`;
+  zusätzlich gibt es die gemessenen Schwellwerte des 74LS14 aus.
+
+So bleibt jede Abbildung nachrechenbar – sie entsteht direkt aus der
+CSV-Datei. Das Skript steht im Anhang.
+
+## Zusammenfassung
+
+| IC | Funktion | Ergebnis der Simulation |
+|---|---|---|
+| 74LS00 | NAND | Wahrheitstabelle bestätigt |
+| 74LS02 | NOR | Wahrheitstabelle bestätigt |
+| 74LS04 | NICHT | invertiert korrekt |
+| 74LS14 | Schmitt-Trigger | VT+ = 1,56 V, VT− = 0,80 V |
+| 74LS32 | ODER | Wahrheitstabelle bestätigt |
+
+Mit einer einzigen Transientenanalyse und fünf kleinen Testblöcken sind alle
+Logik-Bausteine der InHouse-Bibliothek überprüft. Wer die Schwellwerte oder
+Pegel anders braucht, ändert einfach die `Sim.Params` der Quellen – der
+Rest bleibt gleich.
+
+## Anhang: `run_sim.py` – Diagramme aus der CSV
+
+```{.python filename="run_sim.py"}
+"""Zeichnet die Diagramme aus der sim_tran1.csv, die die InHouse-Vorlage
+bei jedem Simulationsstart in den Projektordner schreibt.
+
+Usage:  python run_sim.py
+"""
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+CSV = Path("sim_tran1.csv")   # liegt im Projektordner
+OUT = Path("blog/images")     # hier landen die Diagramme
+
+
+def read_wrdata(path):
+    """Spalte 1: Zeit (Rückgabe in µs), danach alle Spannungen."""
+    rows = [l.split() for l in path.read_text(encoding="utf-8").splitlines()
+            if l.strip()]
+    names = [n.replace("v(", "").replace(")", "").strip("/")
+             for n in rows[0][1:]]
+    t, data = [], {n: [] for n in names}
+    for r in rows[1:]:
+        t.append(float(r[0]) * 1e6)
+        for n, v in zip(names, r[1:]):
+            data[n].append(float(v))
+    return t, data
+
+
+def plot_gates(t, d):
+    panels = [("00", "74LS00 – NAND"), ("02", "74LS02 – NOR"),
+              ("04", "74LS04 – NICHT"), ("32", "74LS32 – ODER")]
+    fig, axes = plt.subplots(2, 2, figsize=(9, 5.6), sharex=True)
+    for ax, (sfx, title) in zip(axes.flat, panels):
+        for vec in (f"a{sfx}", f"b{sfx}", f"y{sfx}"):
+            if vec in d:
+                ax.plot(t, d[vec], label=vec[0].upper())
+        ax.set_title(title)
+        ax.set_ylim(-0.7, 5.7)
+        ax.set_xlabel("t in µs")
+        ax.set_ylabel("U in V")
+        ax.grid(alpha=0.3)
+        ax.legend(loc="upper right")
+    fig.suptitle("Simulierte Wahrheitstabellen: Eingänge A, B und Ausgang Y")
+    fig.tight_layout()
+    fig.savefig(OUT / "gatter_zeitverlauf.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_schmitt(t, d):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.9))
+    ax1.plot(t, d["a14"], label="A (Eingang)")
+    ax1.plot(t, d["y14"], label="Y (Ausgang)")
+    ax1.set(xlabel="t in µs", ylabel="U in V",
+            title="74LS14 – Schwellwerte im Zeitverlauf")
+    ax1.grid(alpha=0.3)
+    ax1.legend()
+    ax2.plot(d["a14"], d["y14"])
+    ax2.set(xlabel="U(A) in V", ylabel="U(Y) in V", title="Hysterese-Kennlinie")
+    ax2.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(OUT / "schmitt_hysterese.png", dpi=150)
+    plt.close(fig)
+
+
+def schwellen_74ls14(d):
+    """VT+ und VT−: A-Wert an den beiden Durchgängen von Y durch 2,5 V."""
+    y, a = d["y14"], d["a14"]
+    down = next(i for i in range(1, len(y)) if y[i - 1] > 2.5 > y[i])
+    up = next(i for i in range(down, len(y)) if y[i - 1] < 2.5 < y[i])
+    return a[down], a[up]
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    t, d = read_wrdata(CSV)
+    plot_gates(t, d)
+    plot_schmitt(t, d)
+    vt_plus, vt_minus = schwellen_74ls14(d)
+    print(f"74LS14: VT+ = {vt_plus:.2f} V, VT− = {vt_minus:.2f} V")
+    print(f"Diagramme geschrieben nach {OUT}/")
+```
+
