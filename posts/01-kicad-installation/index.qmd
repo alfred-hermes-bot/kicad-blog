@@ -30,27 +30,30 @@ Bei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst –
 
 ![Mirror-Auswahl auf der Download-Seite](images/02-mirror.png)
 
-## Schritt 2: Windows (10/11) installieren
+## Schritt 2: Windows installieren
 
-1. Lade den **Windows-Installer** (64-bit) als `.exe` herunter.
-2. **Doppelklick** auf die Datei – Windows fragt ggf. nach einer
+**1.** Lade den **Windows-Installer** (64-bit) als `.exe` herunter.
+
+**2.** **Doppelklick** auf die Datei – Windows fragt ggf. nach einer
    Freigabe ("Dieser App erlauben, Änderungen vorzunehmen") → **Ja**.
-3. Der Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und
+
+**3.** Der Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und
    akzeptiere die **GPLv3-Lizenz** – die du übrigens tatsächlich
    lesen kannst, weil sie keine versteckten Klauseln hat.
-4. Bei der Frage **"Für wen soll KiCad installiert werden?"** wähle
+
+**4.** Bei der Frage **"Für wen soll KiCad installiert werden?"** wähle
    **"Für jeden, der diesen Computer benutzt (alle Benutzer)"** –
    so ist KiCad für alle Konten auf dem Rechner verfügbar.
 
 ![Installationsbereich im Windows-Installer – alle Benutzer wählen](images/05-install-benutzer.png)
 
-5. **Komponentenauswahl:** Standardmäßig wird alles installiert,
+**5.** **Komponentenauswahl:** Standardmäßig wird alles installiert,
    inklusive der offiziellen Bibliotheken und Support-Pakete für
    3D-Modelle. Für Einsteiger: Standard lassen.
 
    ![Komponentenauswahl im Windows-Installer](images/03-KomponentenAuswahl.png)
 
-6. Zielordner bestätigen (Standard: `C:\Program Files\KiCad\10.0`),
+**6.** Zielordner bestätigen (Standard: `C:\Program Files\KiCad\10.0`),
    **Install** klicken, kurzer Warte-Vorgang, **Finish**.
 
 ![Fertigstellen des Windows-Installers – KiCad 10.0.8 starten](images/06-install-fertigstellen.png)
@@ -60,17 +63,17 @@ Bei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst –
 Beim ersten Start fragt KiCad in einem kleinen Assistenten nach
 Grundeinstellungen – drei Fenster, jeweils mit **Weiter >** durchgehen:
 
-1. **Konfiguration:** Hier kannst du *Mit Standardeinstellungen
+**1.** **Konfiguration:** Hier kannst du *Mit Standardeinstellungen
    starten* wählen. Für die ersten Projekte völlig ausreichend.
 
 ![Einrichtungsassistent – Konfiguration: Mit Standardeinstellungen starten](images/07-erster-start-konfiguration.png)
 
-2. **Bibliotheken:** *Mit integrierten KiCad-Bibliotheken beginnen* –
+**2.** **Bibliotheken:** *Mit integrierten KiCad-Bibliotheken beginnen* –
    die offiziellen Bibliotheken sind bei der Installation schon dabei.
 
 ![Einrichtungsassistent – Bibliotheken: integrierte KiCad-Bibliotheken](images/08-erster-start-bibliotheken.png)
 
-3. **Aktualisierungen & Datenschutz:** Die Voreinstellungen (auf
+**3.** **Aktualisierungen & Datenschutz:** Die Voreinstellungen (auf
    Aktualisierungen prüfen, keine anonyme Datenerfassung) kannst du
    so lassen – dann **Fertigstellen**.
 
@@ -84,12 +87,15 @@ ist, bevor du weiterarbeitest.
 
 ## Schritt 4: Projekt anlegen
 
-1. Starte **KiCad** (Windows: Startmenü; macOS: Programme; Linux: `kicad &`).
-2. Die Projektverwaltung begrüßt dich – ohne Login, ohne
+**1.** Starte **KiCad** (Windows: Startmenü; macOS: Programme; Linux: `kicad &`).
+
+**2.** Die Projektverwaltung begrüßt dich – ohne Login, ohne
    Aktivierung, direkt einsatzbereit.
-3. **Datei → Neues Projekt…**, Name vergeben (z. B. `blinkende-led`),
+
+**3.** **Datei → Neues Projekt…**, Name vergeben (z. B. `blinkende-led`),
    Speicherort wählen.
-4. Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in
+
+**4.** Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in
    einem Projekt – beide öffnest du direkt aus der Projektverwaltung.
 
 ![Projektverwaltung mit frisch angelegtem Projekt](images/04-projekt-angelegt.png)
@@ -121,11 +127,14 @@ Wenn du einen Mac hast, überspringst du Schritt 2 und installierst
 stattdessen hier. Danach gehst du genauso durch die Schritte 3–5
 (Erster Start, Projekt anlegen, Sprachpaket).
 
-1. Lade die **`.dmg`-Datei** von kicad.org (Apple Silicon oder Intel,
+**1.** Lade die **`.dmg`-Datei** von kicad.org (Apple Silicon oder Intel,
    je nach Mac).
-2. Doppelklick auf die `.dmg` – das Fenster mit dem KiCad-Icon erscheint.
-3. **Ziehe das KiCad-Icon in den Programme-Ordner.**
-4. Erster Start: macOS blockiert ggf. Apps "von einem nicht
+
+**2.** Doppelklick auf die `.dmg` – das Fenster mit dem KiCad-Icon erscheint.
+
+**3.** **Ziehe das KiCad-Icon in den Programme-Ordner.**
+
+**4.** Erster Start: macOS blockiert ggf. Apps "von einem nicht
    überprüften Entwickler" (KiCad wird ordnungsgemäß signiert –
    falls trotzdem eine Meldung kommt: Systemeinstellungen →
    Sicherheit → **Trotzdem öffnen**).

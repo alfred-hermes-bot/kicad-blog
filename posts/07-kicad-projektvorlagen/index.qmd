@@ -61,9 +61,11 @@ Desktop.
 KiCad zeigt Vorlagen nur an, wenn sie an einem festen Ort liegen. Wo der
 ist, siehst du in KiCad selbst:
 
-1. Starte **KiCad** (die Projektverwaltung, nicht einen Editor)
-2. Gehe zu **Einstellungen → Pfade konfigurieren**
-3. Suche die Zeile **`KICAD_USER_TEMPLATE_DIR`** – dahinter steht dein
+**1.** Starte **KiCad** (die Projektverwaltung, nicht einen Editor)
+
+**2.** Gehe zu **Einstellungen → Pfade konfigurieren**
+
+**3.** Suche die Zeile **`KICAD_USER_TEMPLATE_DIR`** – dahinter steht dein
    persönlicher Vorlagen-Ordner
 
 ![Pfade konfigurieren mit KICAD_USER_TEMPLATE_DIR](images/02-configure-paths.png)
@@ -107,9 +109,10 @@ Ersteller um die Dateien oder ergänze `meta/info.html` selbst.
 
 ### Kopieren
 
-1. Kopiere den **kompletten Vorlagen-Ordner** (z. B. `htl-vorlage`)
+**1.** Kopiere den **kompletten Vorlagen-Ordner** (z. B. `htl-vorlage`)
    in deinen Ordner unter `KICAD_USER_TEMPLATE_DIR`
-2. **Starte KiCad neu** – die Vorlagenliste wird nur beim Start
+
+**2.** **Starte KiCad neu** – die Vorlagenliste wird nur beim Start
    eingelesen
 
 Das war's. Kein Setup-Dialog, kein Import-Assistent: Importieren heißt
@@ -117,16 +120,19 @@ bei KiCad nichts anderes als **an den richtigen Ort kopieren**.
 
 ## Schritt 4: Neues Projekt aus der Vorlage erstellen
 
-1. **Datei → Neues Projekt aus einer Vorlage**
-2. Wechsle zum Reiter **Benutzervorlagen** – deine importierte Vorlage
+**1.** **Datei → Neues Projekt aus einer Vorlage**
+
+**2.** Wechsle zum Reiter **Benutzervorlagen** – deine importierte Vorlage
    erscheint als Karte mit Icon und Beschreibung
 
 ![Neues Projekt aus einer Vorlage mit importierter Vorlage](images/01-new-from-template.png)
 
-3. Wähle die Vorlage aus
-4. Vergib unten einen **Projektnamen**, z. B. `uebung-3`, und wähle
+**3.** Wähle die Vorlage aus
+
+**4.** Vergib unten einen **Projektnamen**, z. B. `uebung-3`, und wähle
    einen **Speicherort**
-5. Klicke auf **OK**
+
+**5.** Klicke auf **OK**
 
 KiCad kopiert jetzt alle Dateien aus der Vorlage, benennt sie nach
 deinem Projektnamen um (`uebung-3.kicad_pro`, `uebung-3.kicad_sch`,

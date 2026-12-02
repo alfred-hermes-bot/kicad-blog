@@ -58,9 +58,11 @@ werden.
 
 ### Drucker einstellen
 
-1. Wähle den gewünschten Drucker aus.
-2. Prüfe das A4-Format und die 100-%-Skalierung.
-3. Klicke auf **Drucken**.
+**1.** Wähle den gewünschten Drucker aus.
+
+**2.** Prüfe das A4-Format und die 100-%-Skalierung.
+
+**3.** Klicke auf **Drucken**.
 
 ![Auswahl und Druckoptionen der Print Werkstätte](images/02-auswaehlen-und-drucken.png)
 
@@ -97,14 +99,22 @@ und darf keine Falten oder Luftblasen enthalten.
 Die Kalibrierung ist nur für Lehrpersonen mit
 Windows-Administratorrechten vorgesehen.
 
-1. Öffne die **Kalibrierung (Admin)**.
-2. Gib das Administratorpasswort ein.
-3. Melde dich an.
-4. Drucke eine Testseite mit 100 %.
-5. Miss den gedruckten Rahmen.
-6. Der Rahmen muss 150 × 100 mm messen.
-7. Übernimm den gemessenen Wert.
-8. Speichere die Kalibrierung.
-9. Drucke einen Kontrolldruck.
+**1.** Öffne die **Kalibrierung (Admin)**.
+
+**2.** Gib das Administratorpasswort ein.
+
+**3.** Melde dich an.
+
+**4.** Drucke eine Testseite mit 100 %.
+
+**5.** Miss den gedruckten Rahmen.
+
+**6.** Der Rahmen muss 150 × 100 mm messen.
+
+**7.** Übernimm den gemessenen Wert.
+
+**8.** Speichere die Kalibrierung.
+
+**9.** Drucke einen Kontrolldruck.
 
 ![Kalibrierungsansicht der Print Werkstätte](images/04-zuschneiden-und-aufkleben.png)

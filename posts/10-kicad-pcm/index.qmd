@@ -23,8 +23,9 @@ Die Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM) ist die zen
 
 ## PCM öffnen
 
-1. Starte die KiCad-Projektverwaltung (KiCad Project Manager).
-2. Wähle **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)**.
+**1.** Starte die KiCad-Projektverwaltung (KiCad Project Manager).
+
+**2.** Wähle **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)**.
 
 Die PCM enthält die Registerkarten:
 
@@ -35,11 +36,15 @@ Die PCM enthält die Registerkarten:
 
 ## Paket aus einer ZIP-Datei installieren
 
-1. Wähle in der PCM **Aus Datei installieren (Install from file…)**.
-2. Wähle die ZIP-Datei des Pakets aus.
-3. Prüfe die angezeigte Information zur KiCad-Kompatibilität.
-4. Aktiviere die Installation in der Registerkarte **Ausstehend (Pending)**.
-5. Klicke auf **Änderungen anwenden (Apply Pending Changes)**.
+**1.** Wähle in der PCM **Aus Datei installieren (Install from file…)**.
+
+**2.** Wähle die ZIP-Datei des Pakets aus.
+
+**3.** Prüfe die angezeigte Information zur KiCad-Kompatibilität.
+
+**4.** Aktiviere die Installation in der Registerkarte **Ausstehend (Pending)**.
+
+**5.** Klicke auf **Änderungen anwenden (Apply Pending Changes)**.
 
 Die PCM liest die Paketmetadaten und installiert den Inhalt an den dafür vorgesehenen KiCad-Orten. Danach wird KiCad gegebenenfalls neu gestartet.
 

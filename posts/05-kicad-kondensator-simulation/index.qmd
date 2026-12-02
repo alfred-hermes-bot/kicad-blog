@@ -30,9 +30,11 @@ Diese Anleitung nutzt **ausschließlich die Bauteile aus dem InHouse-Plug-in** u
 
 ## Schritt 1: Neues Projekt anlegen
 
-1. **Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)**, wähle die **InHouse-Vorlage (InHouse Template)**
-2. Name: `rc-simulation`, Speicherort wählen
-3. Öffne den **Schaltplaneditor (Schematic Editor)** über den **Projektverwaltung (KiCad Project Manager)**
+**1.** **Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)**, wähle die **InHouse-Vorlage (InHouse Template)**
+
+**2.** Name: `rc-simulation`, Speicherort wählen
+
+**3.** Öffne den **Schaltplaneditor (Schematic Editor)** über den **Projektverwaltung (KiCad Project Manager)**
 
 ![Neues KiCad-Projekt erstellen](images/01-neues-projekt.png)
 
@@ -40,10 +42,13 @@ Diese Anleitung nutzt **ausschließlich die Bauteile aus dem InHouse-Plug-in** u
 
 Alle Symbole kommen aus der **InHouse-Symbolbibliothek** – im Dialog **Symbol wählen (Choose Symbol)** (**A**) erscheinen ohnehin nur noch die InHouse-Bauteile.
 
-1. **Spannungsquelle (VDC):** platzieren, **Wert (Value) = $10\, \text{V}$**
-2. **Widerstand (R):** in Reihe, **Wert (Value) = $10\, \text{kΩ}$**
-3. **Kondensator (C):** parallel zu GND, **Wert (Value) = $100\, \text{µF}$**
-4. **GND (Masse):** ans untere Ende
+**1.** **Spannungsquelle (VDC):** platzieren, **Wert (Value) = $10\, \text{V}$**
+
+**2.** **Widerstand (R):** in Reihe, **Wert (Value) = $10\, \text{kΩ}$**
+
+**3.** **Kondensator (C):** parallel zu GND, **Wert (Value) = $100\, \text{µF}$**
+
+**4.** **GND (Masse):** ans untere Ende
 
 ### Verbindung herstellen
 
@@ -82,9 +87,11 @@ Es gibt zwei Methoden – wähle eine:
 
 ### Methode B: Simulations-GUI
 
-1. **Ansicht (View) → Simulation → Simulationsfenster (Simulation Frame)**
-2. **Signale hinzufügen (Add Signals):** `V(U_C)`, `V(U_in)`, optional `I(C1)`
-3. **Einstellungen für Simulationen (Simulation Settings):** Analyseart (Analysis Type) **Transient-Analyse (Transient Analysis)**, Endzeit (Final Time) $5\, \text{s}$, Zeitschritt (Time step) $0{,}01\, \text{s}$
+**1.** **Ansicht (View) → Simulation → Simulationsfenster (Simulation Frame)**
+
+**2.** **Signale hinzufügen (Add Signals):** `V(U_C)`, `V(U_in)`, optional `I(C1)`
+
+**3.** **Einstellungen für Simulationen (Simulation Settings):** Analyseart (Analysis Type) **Transient-Analyse (Transient Analysis)**, Endzeit (Final Time) $5\, \text{s}$, Zeitschritt (Time step) $0{,}01\, \text{s}$
 
 ![Simulations-Einstellungen](images/04-simulationseinstellungen.png)
 
