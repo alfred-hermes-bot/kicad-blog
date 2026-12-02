@@ -173,8 +173,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#fedora" id="toc-fedora" class="nav-link" data-scroll-target="#fedora">Fedora</a></li>
   <li><a href="#arch-linux" id="toc-arch-linux" class="nav-link" data-scroll-target="#arch-linux">Arch Linux</a></li>
   </ul></li>
-  <li><a href="#schritt-5-erster-start-projekt-anlegen" id="toc-schritt-5-erster-start-projekt-anlegen" class="nav-link" data-scroll-target="#schritt-5-erster-start-projekt-anlegen">Schritt 5: Erster Start – Projekt anlegen</a></li>
-  <li><a href="#schritt-6-sprachpaket-optional" id="toc-schritt-6-sprachpaket-optional" class="nav-link" data-scroll-target="#schritt-6-sprachpaket-optional">Schritt 6: Sprachpaket (optional)</a></li>
+  <li><a href="#schritt-5-erster-start-einrichtungsassistent" id="toc-schritt-5-erster-start-einrichtungsassistent" class="nav-link" data-scroll-target="#schritt-5-erster-start-einrichtungsassistent">Schritt 5: Erster Start – Einrichtungsassistent</a></li>
+  <li><a href="#schritt-6-projekt-anlegen" id="toc-schritt-6-projekt-anlegen" class="nav-link" data-scroll-target="#schritt-6-projekt-anlegen">Schritt 6: Projekt anlegen</a></li>
+  <li><a href="#schritt-7-sprachpaket-optional" id="toc-schritt-7-sprachpaket-optional" class="nav-link" data-scroll-target="#schritt-7-sprachpaket-optional">Schritt 7: Sprachpaket (optional)</a></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
   <li><a href="#nächste-schritte" id="toc-nächste-schritte" class="nav-link" data-scroll-target="#nächste-schritte">Nächste Schritte</a></li>
   </ul>
@@ -262,9 +263,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Lade den <strong>Windows-Installer</strong> (64-bit) als <code>.exe</code> herunter.</li>
 <li><strong>Doppelklick</strong> auf die Datei – Windows fragt ggf. nach einer Freigabe (“Dieser App erlauben, Änderungen vorzunehmen”) → <strong>Ja</strong>.</li>
 <li>Der Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und akzeptiere die <strong>GPLv3-Lizenz</strong> – die du übrigens tatsächlich lesen kannst, weil sie keine versteckten Klauseln hat.</li>
+<li>Bei der Frage <strong>“Für wen soll KiCad installiert werden?”</strong> wähle <strong>“Für jeden, der diesen Computer benutzt (alle Benutzer)”</strong> – so ist KiCad für alle Konten auf dem Rechner verfügbar.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/05-install-benutzer.png" class="img-fluid figure-img"></p>
+<figcaption>Installationsbereich im Windows-Installer – alle Benutzer wählen</figcaption>
+</figure>
+</div>
+<ol start="5" type="1">
 <li><strong>Komponentenauswahl:</strong> Standardmäßig wird alles installiert, inklusive der offiziellen Bibliotheken und Support-Pakete für 3D-Modelle. Für Einsteiger: Standard lassen. <img src="images/03-KomponentenAuswahl.png" class="img-fluid" alt="Komponentenauswahl im Windows-Installer"></li>
 <li>Zielordner bestätigen (Standard: <code>C:\Program Files\KiCad\10.0</code>), <strong>Install</strong> klicken, kurzer Warte-Vorgang, <strong>Finish</strong>.</li>
 </ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/06-install-fertigstellen.png" class="img-fluid figure-img"></p>
+<figcaption>Fertigstellen des Windows-Installers – KiCad 10.0.8 starten</figcaption>
+</figure>
+</div>
 </section>
 <section id="schritt-3-macos" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-3-macos">Schritt 3: macOS</h2>
@@ -293,8 +309,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> pacman <span class="at">-S</span> kicad</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="schritt-5-erster-start-projekt-anlegen" class="level2">
-<h2 class="anchored" data-anchor-id="schritt-5-erster-start-projekt-anlegen">Schritt 5: Erster Start – Projekt anlegen</h2>
+<section id="schritt-5-erster-start-einrichtungsassistent" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-5-erster-start-einrichtungsassistent">Schritt 5: Erster Start – Einrichtungsassistent</h2>
+<p>Beim ersten Start fragt KiCad in einem kleinen Assistenten nach Grundeinstellungen – drei Fenster, jeweils mit <strong>Weiter &gt;</strong> durchgehen:</p>
+<ol type="1">
+<li><strong>Konfiguration:</strong> Hier kannst du <em>Mit Standardeinstellungen starten</em> wählen. Für die ersten Projekte völlig ausreichend.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/07-erster-start-konfiguration.png" class="img-fluid figure-img"></p>
+<figcaption>Einrichtungsassistent – Konfiguration: Mit Standardeinstellungen starten</figcaption>
+</figure>
+</div>
+<ol start="2" type="1">
+<li><strong>Bibliotheken:</strong> <em>Mit integrierten KiCad-Bibliotheken beginnen</em> – die offiziellen Bibliotheken sind bei der Installation schon dabei.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/08-erster-start-bibliotheken.png" class="img-fluid figure-img"></p>
+<figcaption>Einrichtungsassistent – Bibliotheken: integrierte KiCad-Bibliotheken</figcaption>
+</figure>
+</div>
+<ol start="3" type="1">
+<li><strong>Aktualisierungen &amp; Datenschutz:</strong> Die Voreinstellungen (auf Aktualisierungen prüfen, keine anonyme Datenerfassung) kannst du so lassen – dann <strong>Fertigstellen</strong>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/09-erster-start-updates.png" class="img-fluid figure-img"></p>
+<figcaption>Einrichtungsassistent – Aktualisierungen &amp; Datenschutz</figcaption>
+</figure>
+</div>
+<p>Danach lädt KiCad die Pakete – die Fortschrittsanzeige läuft unten rechts (z. B. <em>Lade Footprint-Bibliotheken</em>). Warten, bis das fertig ist, bevor du weiterarbeitest.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/10-pakete-laden.png" class="img-fluid figure-img"></p>
+<figcaption>KiCad-Projektmanager beim Laden der Footprint-Bibliotheken</figcaption>
+</figure>
+</div>
+</section>
+<section id="schritt-6-projekt-anlegen" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-6-projekt-anlegen">Schritt 6: Projekt anlegen</h2>
 <ol type="1">
 <li>Starte <strong>KiCad</strong> (Windows: Startmenü; macOS: Programme; Linux: <code>kicad &amp;</code>).</li>
 <li>Der Projektmanager begrüßt dich – ohne Login, ohne Aktivierung, direkt einsatzbereit.</li>
@@ -303,9 +357,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/04-projektmanager.png" class="img-fluid figure-img"></p>
-<figcaption>KiCad-Projektmanager mit frisch angelegtem Projekt</figcaption>
+<p><img src="images/04-projekt-angelegt.png" class="img-fluid figure-img"></p>
+<figcaption>Projektmanager mit frisch angelegtem Projekt</figcaption>
 </figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>An der Schule: InHouse-Vorlage
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Statt eines leeren Projekts arbeiten wir an der Schule mit dem <strong>InHouse-Plugin</strong> samt Projektvorlage. Wie du das Plugin installierst und dein erstes Projekt mit der InHouse-Vorlage anlegst, erfährst du im Beitrag <a href="../02-kicad-inhouse-plugin/">KiCad: InHouse-Plug-in installieren</a>.</p>
+</div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -321,8 +388,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="schritt-6-sprachpaket-optional" class="level2">
-<h2 class="anchored" data-anchor-id="schritt-6-sprachpaket-optional">Schritt 6: Sprachpaket (optional)</h2>
+<section id="schritt-7-sprachpaket-optional" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-7-sprachpaket-optional">Schritt 7: Sprachpaket (optional)</h2>
 <p>Falls KiCad nicht auf Deutsch startet: <strong>Einstellungen → Sprache → Deutsch</strong>, anschließend KiCad neu starten. Die Übersetzungen kommen direkt mit dem Installer.</p>
 </section>
 <section id="troubleshooting" class="level2">

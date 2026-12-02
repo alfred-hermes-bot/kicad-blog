@@ -82,7 +82,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../styles.css">
 <meta property="og:title" content="KiCad: InHouse-Plug-in installieren – KiCad Blog">
 <meta property="og:description" content="Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager).">
+<meta property="og:image" content="https://alfred-hermes-bot.github.io/kicad-blog/posts/02-kicad-inhouse-plugin/images/11-plugin-verwaltung.png">
 <meta property="og:site_name" content="KiCad Blog">
+<meta property="og:image:height" content="802">
+<meta property="og:image:width" content="1122">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -194,13 +197,45 @@ ul.task-list li input[type="checkbox"] {
 <section id="paket-installieren" class="level2">
 <h2 class="anchored" data-anchor-id="paket-installieren">Paket installieren</h2>
 <ol type="1">
-<li><p>Lade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.</p></li>
-<li><p>Starte die KiCad-Projektverwaltung (KiCad Project Manager).</p></li>
-<li><p>Öffne über <strong>Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)</strong> die PCM.</p></li>
-<li><p>Wähle oben rechts <strong>Aus Datei installieren (Install from file…)</strong>.</p></li>
-<li><p>Wähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.</p></li>
-<li><p>Die PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf <strong>Installieren (Install)</strong>, falls ein Bestätigungsdialog angezeigt wird.</p></li>
-<li><p>Schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) nach der Installation.</p></li>
+<li>Lade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.</li>
+<li>Starte die KiCad-Projektverwaltung (KiCad Project Manager).</li>
+<li>Öffne über <strong>Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)</strong> die PCM.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/11-plugin-verwaltung.png" class="img-fluid figure-img"></p>
+<figcaption>Plugin- und Content-Verwaltung im Werkzeuge-Menü</figcaption>
+</figure>
+</div>
+<ol start="4" type="1">
+<li>Wähle oben rechts <strong>Aus Datei installieren (Install from file…)</strong>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/12-plugin-von-datei.png" class="img-fluid figure-img"></p>
+<figcaption>Plugin- und Content-Verwaltung – Aus Datei installieren</figcaption>
+</figure>
+</div>
+<ol start="5" type="1">
+<li>Wähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht. Achte darauf, das Plugin in der <strong>jeweils aktuellen Version</strong> zu installieren – den Download der neuesten Version findest du immer unter <a href="https://cloud.htlinn.ac.at/f/3704661">HTLinn Cloud</a>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/13-plugin-zip.png" class="img-fluid figure-img"></p>
+<figcaption>htl-inhouse zip in der aktuellen Version auswählen</figcaption>
+</figure>
+</div>
+<ol start="6" type="1">
+<li>Die PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf <strong>Installieren (Install)</strong>, falls ein Bestätigungsdialog angezeigt wird.</li>
+<li>Prüfe im Reiter <strong>Installiert (Installed)</strong>, dass <em>HTL InHouse</em> erscheint, und schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) danach.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/14-plugin-installiert.png" class="img-fluid figure-img"></p>
+<figcaption>Reiter Installiert – HTL InHouse ist installiert</figcaption>
+</figure>
+</div>
+<ol start="8" type="1">
 <li><p>Öffne den Leiterplatteneditor (PCB Editor) einmalig, damit die Bibliotheken und Vorlagen vollständig initialisiert werden.</p>
 <p><strong>Wenn du noch kein Projekt hast:</strong> Lege zunächst in der KiCad-Projektverwaltung (KiCad Project Manager) ein neues Projekt an, ganz egal welche Vorlage du verwendest. Es wird nur benötigt, um einmalig den Leiterplatteneditor zu öffnen.</p>
 <p>Öffne anschließend den Leiterplatteneditor (PCB Editor) über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.</p>
@@ -247,10 +282,62 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li>Öffne die KiCad-Projektverwaltung (KiCad Project Manager).</li>
 <li>Wähle <strong>Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)</strong>.</li>
-<li>Suche in der Vorlagenauswahl (Template Chooser) nach der InHouse-Vorlage (InHouse Template).</li>
-<li>Wähle die Vorlage aus und erstelle das neue Projekt.</li>
 </ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/15-neues-projekt-menue.png" class="img-fluid figure-img"></p>
+<figcaption>Datei-Menü – Neues Projekt</figcaption>
+</figure>
+</div>
+<ol start="3" type="1">
+<li>Im Dialog <strong>Projektvorlagenauswahl (Template Chooser)</strong> wähle bei <strong>Benutzervorlagen (User Templates)</strong> die Vorlage <strong>InHouse</strong> aus – die Standard-Vorlage für In-House-Boards an der HTL Anichstrasse, z. B. mit Mindest-Leiterbahnbreite 1 mm – und bestätige mit <strong>OK</strong>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/16-vorlage-inhouse.png" class="img-fluid figure-img"></p>
+<figcaption>Projektvorlagenauswahl – InHouse-Vorlage wählen</figcaption>
+</figure>
+</div>
+<ol start="4" type="1">
+<li>Wähle als Speicherort <strong>Dokumente &gt; KiCad &gt; Projekte</strong> – lege dort ggf. mit <strong>Neuer Ordner (New Folder)</strong> den Ordner <code>Projekte</code> an. Dort gehört dein Projekt hin, dann findest du es später auch wieder.</li>
+<li>Gib den <strong>Dateinamen</strong> für das Projekt ein (z. B. <code>1.Projekt</code>) und lege es mit <strong>Speichern (Save)</strong> ab. Das Häkchen <em>“Ein neues Verzeichnis für das Projekt erstellen”</em> bleibt gesetzt.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/17-projekt-speichern.png" class="img-fluid figure-img"></p>
+<figcaption>Neuer Projektordner unter Dokumente &gt; KiCad &gt; Projekte anlegen</figcaption>
+</figure>
+</div>
+<p>Du hast jetzt Schaltplan (<code>.kicad_sch</code>) und Board (<code>.kicad_pcb</code>) in einem Projekt – beide öffnest du direkt aus dem Projektmanager.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/18-projekt-angelegt.png" class="img-fluid figure-img"></p>
+<figcaption>Projektmanager mit frisch angelegtem Projekt</figcaption>
+</figure>
+</div>
+<ol start="6" type="1">
+<li>Doppelklicke die Datei <code>.kicad_sch</code> im Projektdateien-Baum (oder klicke auf <strong>Schaltplaneditor (Schematic Editor)</strong>) – schon bist du im Schaltplan, inklusive HTL-Zeichnungsblatt.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/19-schaltplaneditor.png" class="img-fluid figure-img"></p>
+<figcaption>Schaltplaneditor mit InHouse-Zeichnungsblatt</figcaption>
+</figure>
+</div>
 <p>Die Vorlage enthält die für die InHouse-Fertigung vorbereiteten Projekteinstellungen. Bei einer erfolgreichen Installation erscheint der Vorlageneintrag in der Vorlagenauswahl (Template Chooser).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Leiterplatte geht nicht ohne Projekt
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Der <strong>Leiterplatteneditor (PCB Editor)</strong> lässt sich erst starten, wenn ein Projekt geöffnet ist – sonst kommt nur der Hinweis <em>“Erstellen (oder öffnen) Sie ein Projekt, um eine Leiterplatte zu bearbeiten.”</em> Lege also erst ein Projekt an, z. B. mit der InHouse-Vorlage wie oben beschrieben.</p>
+</div>
+</div>
 </section>
 <section id="inhouse-bauteile-testen" class="level2">
 <h2 class="anchored" data-anchor-id="inhouse-bauteile-testen">InHouse-Bauteile testen</h2>
@@ -284,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="nächste-schritte">Nächste Schritte</h2>
 <ul>
 <li>Nach der Installation stehen dir die InHouse-Bauteile und die InHouse-Vorlage in allen Projekten zur Verfügung.</li>
-<li>Die grundlegende Bedienung der PCM wird im Beitrag <a href="../06-kicad-pcm/">KiCad: Plugin- und Content-Verwaltung</a> erklärt.</li>
+<li>Die grundlegende Bedienung der PCM wird im Beitrag <a href="../10-kicad-pcm/">KiCad: Plugin- und Content-Verwaltung</a> erklärt.</li>
 <li>Die dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag <a href="../03-kicad-bibliotheken-als-plugin/">KiCad: Eigene Bibliotheken als Plug-in installieren</a> beschrieben.</li>
 </ul>
 </section>
