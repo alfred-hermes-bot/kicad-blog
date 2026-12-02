@@ -8,11 +8,11 @@ description: "Lerne, wie du in KiCad eine einfache RC-Schaltung simulierst und d
 ---
 
 In diesem Beitrag simulieren wir eine einfache **RC-Schaltung (Widerstand-Kondensator)**
-mit dem eingebauten **ngspice**-Simulator und untersuchen die Ladung des Kondensators.
+mit dem eingebauten ngspice-Simulator und untersuchen die Ladung des Kondensators.
 
 ::: callout-important
 ### Wir arbeiten mit dem InHouse-Plug-in
-Diese Anleitung nutzt **ausschließlich die Bauteile aus dem InHouse-Plug-in** und das Projekt wird mit der **InHouse-Vorlage** angelegt. Falls noch nicht geschehen: [InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/) – dort steht auch, wie du die Standard-Bibliotheken deaktivierst, sodass nur die InHouse-Bauteile erscheinen.
+Diese Anleitung nutzt ausschließlich die Bauteile aus dem InHouse-Plug-in und das Projekt wird mit der InHouse-Vorlage angelegt. Falls noch nicht geschehen: [InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/) – dort steht auch, wie du die Standard-Bibliotheken deaktivierst, sodass nur die InHouse-Bauteile erscheinen.
 :::
 
 ## Was du lernst
@@ -25,22 +25,22 @@ Diese Anleitung nutzt **ausschließlich die Bauteile aus dem InHouse-Plug-in** u
 ## Voraussetzungen
 
 - KiCad 10 installiert (siehe [Installationsguide](/posts/01-kicad-installation/))
-- **InHouse-Plug-in** installiert (siehe [InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/))
+- InHouse-Plug-in installiert (siehe [InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/))
 - InHouse-Bibliotheken eingerichtet (siehe [Eigene Bibliotheken als Plug-in installieren](/posts/03-kicad-bibliotheken-als-plugin/))
 
 ## Schritt 1: Neues Projekt anlegen
 
 **1.** **Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)**, wähle die **InHouse-Vorlage (InHouse Template)**
 
-**2.** Name: `rc-simulation`, Speicherort wählen
+**2.** **Name:** `rc-simulation`, Speicherort wählen
 
-**3.** Öffne den **Schaltplaneditor (Schematic Editor)** über den **Projektverwaltung (KiCad Project Manager)**
+**3.** **Öffne** den **Schaltplaneditor (Schematic Editor)** über den **Projektverwaltung (KiCad Project Manager)**
 
 ![Neues KiCad-Projekt erstellen](images/01-neues-projekt.png)
 
 ## Schritt 2: RC-Schaltung aufbauen
 
-Alle Symbole kommen aus der **InHouse-Symbolbibliothek** – im Dialog **Symbol wählen (Choose Symbol)** (**A**) erscheinen ohnehin nur noch die InHouse-Bauteile.
+Alle Symbole kommen aus der InHouse-Symbolbibliothek – im Dialog **Symbol wählen (Choose Symbol)** (A) erscheinen ohnehin nur noch die InHouse-Bauteile.
 
 **1.** **Spannungsquelle (VDC):** platzieren, **Wert (Value) = $10\, \text{V}$**
 
@@ -63,7 +63,7 @@ Deine Schaltung sollte so aussehen:
 
 ::: callout-tip
 ### Tipp: Netznamen zuweisen
-Setze mit dem Werkzeug **Netzbezeichner (Net Label) (L)** die Netznamen **$U_C$** (zwischen Widerstand und Kondensator) und **$U_{in}$** (an der Quelle).
+Setze mit dem Werkzeug **Netzbezeichner (Net Label) (L)** die Netznamen $U_C$ (zwischen Widerstand und Kondensator) und $U_{in}$ (an der Quelle).
 :::
 
 ## Schritt 3: Simulation einrichten
@@ -72,7 +72,7 @@ Es gibt zwei Methoden – wähle eine:
 
 ### Methode A: SPICE-Direktiven im Schaltplan
 
-**Einfügen (Place) → SPICE-Direktive hinzufügen (Add SPICE Directive)** (**S**), dann einfügen:
+**Einfügen (Place) → SPICE-Direktive hinzufügen (Add SPICE Directive)** (S), dann einfügen:
 
 ```spice
 .tran 0.01 5 0
@@ -113,11 +113,11 @@ Exponentieller Anstieg von $0\, \text{V}$ auf $10\, \text{V}$:
 |----------|-------------------------|-------------------|
 | 0,00     | 0,0000                  | 0,0 %             |
 | 0,50     | 3,9347                  | 39,3 %            |
-| **1,00** | **6,3212**              | **63,2 %**        |
+| 1,00 | 6,3212              | 63,2 %        |
 | 1,50     | 7,7687                  | 77,7 %            |
-| **2,00** | **8,6466**              | **86,5 %**        |
+| 2,00 | 8,6466              | 86,5 %        |
 | 3,00     | 9,5021                  | 95,0 %            |
-| **5,00** | **9,9326**              | **99,3 %**        |
+| 5,00 | 9,9326              | 99,3 %        |
 
 ### Zeitkonstante ($\tau$)
 
@@ -125,8 +125,8 @@ $$\tau = R \cdot C = 10\, \text{kΩ} \cdot 100\, \text{µF} = 1\, \text{s}$$
 
 ::: callout-note
 ### Wichtige Regel
-Nach **1 τ (1 Sekunde)** ist der Kondensator zu **63,2 %** geladen.  
-Nach **5 τ (5 Sekunden)** gilt er als vollständig geladen (**99,3 %**).  
+Nach 1 τ (1 Sekunde) ist der Kondensator zu 63,2 % geladen.  
+Nach 5 τ (5 Sekunden) gilt er als vollständig geladen (99,3 %).  
 :::
 
 ### Stromverlauf
@@ -170,7 +170,7 @@ Die Simulationseinstellungen lassen sich im **Simulationsfenster (Simulation Fra
 
 ## Nächste Schritte
 
-- **Filter-Schaltungen** simulieren (Tiefpass, Hochpass)
-- **Oszillator-Schaltungen** analysieren
-- **Komplexere Schaltungen** mit mehreren RC-Gliedern aufbauen
+- Filter-Schaltungen simulieren (Tiefpass, Hochpass)
+- Oszillator-Schaltungen analysieren
+- Komplexere Schaltungen mit mehreren RC-Gliedern aufbauen
 

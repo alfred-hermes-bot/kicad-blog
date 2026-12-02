@@ -17,29 +17,29 @@ Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse 
 
 ## Paket installieren
 
-**1.** Lade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.
+**1.** **Lade** die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.
 
-**2.** Starte die KiCad-Projektverwaltung (KiCad Project Manager).
+**2.** **Starte** die KiCad-Projektverwaltung (KiCad Project Manager).
 
-**3.** Öffne über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)** die PCM.
+**3.** **Öffne** über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)** die PCM.
 
 ![Plugin- und Content-Verwaltung im Werkzeuge-Menü](images/11-plugin-verwaltung.png)
 
-**4.** Wähle oben rechts **Aus Datei installieren (Install from file…)**.
+**4.** **Wähle** oben rechts **Aus Datei installieren (Install from file…)**.
 
 ![Plugin- und Content-Verwaltung – Aus Datei installieren](images/12-plugin-von-datei.png)
 
-**5.** Wähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht. Achte darauf, das Plugin in der **jeweils aktuellen Version** zu installieren – den Download der neuesten Version findest du immer unter [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661).
+**5.** **Wähle** im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht. Achte darauf, das Plugin in der jeweils aktuellen Version zu installieren – den Download der neuesten Version findest du immer unter [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661).
 
 ![htl-inhouse zip in der aktuellen Version auswählen](images/13-plugin-zip.png)
 
-**6.** Die PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf **Installieren (Install)**, falls ein Bestätigungsdialog angezeigt wird.
+**6.** **Die** PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf **Installieren (Install)**, falls ein Bestätigungsdialog angezeigt wird.
 
-**7.** Prüfe im Reiter **Installiert (Installed)**, dass *HTL InHouse* erscheint, und schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) danach.
+**7.** **Prüfe** im Reiter **Installiert (Installed)**, dass *HTL InHouse* erscheint, und schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) danach.
 
 ![Reiter Installiert – HTL InHouse ist installiert](images/14-plugin-installiert.png)  
 
-**8.** Öffne den Leiterplatteneditor (PCB Editor) einmalig, damit die Bibliotheken und Vorlagen vollständig initialisiert werden.
+**8.** **Öffne** den Leiterplatteneditor (PCB Editor) einmalig, damit die Bibliotheken und Vorlagen vollständig initialisiert werden.
 
    **Wenn du noch kein Projekt hast:** Lege zunächst in der KiCad-Projektverwaltung (KiCad Project Manager) ein neues Projekt an, ganz egal welche Vorlage du verwendest. Es wird nur benötigt, um einmalig den Leiterplatteneditor zu öffnen.
 
@@ -49,33 +49,33 @@ Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse 
 
    Schließe den Leiterplatteneditor danach wieder.
 
-**9.** Schließe alle geöffneten KiCad-Fenster und starte KiCad neu, um die Installation abzuschließen.
+**9.** **Schließe** alle geöffneten KiCad-Fenster und starte KiCad neu, um die Installation abzuschließen.
 
 
 ::: callout-important
 ## Empfohlen für Einsteiger: Standard-Bibliotheken deaktivieren
 
-KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog **Symbol wählen (Choose Symbol)** dadurch hunderte ähnliche Bauteile – und verlierst leicht den Überblick. **Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der InHouse-Bibliothek.** Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
+KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog **Symbol wählen (Choose Symbol)** dadurch hunderte ähnliche Bauteile – und verlierst leicht den Überblick. Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der InHouse-Bibliothek. Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
 
 - Symbol-Bibliotheken deaktivieren
 
-**1.** Öffne den Schaltplaneditor (Schematic Editor).
+**1.** **Öffne** den Schaltplaneditor (Schematic Editor).
 
-**2.** Wähle **Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries)**.
+**2.** **Wähle** **Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries)**.
 
-**3.** Entferne in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer der InHouse-Symbolbibliothek (InHouse Symbol Library)**.
+**3.** **Entferne** in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer der InHouse-Symbolbibliothek (InHouse Symbol Library)**.
 
-**4.** Bestätige mit **OK**.
+**4.** **Bestätige** mit **OK**.
 
 - Footprint-Bibliotheken deaktivieren
 
-**1.** Öffne den Leiterplatteneditor (PCB Editor).
+**1.** **Öffne** den Leiterplatteneditor (PCB Editor).
 
-**2.** Wähle **Einstellungen (Preferences) → Footprintbibliotheken verwalten (Manage Footprint Libraries)**.
+**2.** **Wähle** **Einstellungen (Preferences) → Footprintbibliotheken verwalten (Manage Footprint Libraries)**.
 
-**3.** Entferne in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer der InHouse-Footprint-Bibliothek (InHouse Footprint Library)**.
+**3.** **Entferne** in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer der InHouse-Footprint-Bibliothek (InHouse Footprint Library)**.
 
-**4.** Bestätige mit **OK**.
+**4.** **Bestätige** mit **OK**.
 
 Im Dialog **Symbol wählen (Choose Symbol)** bzw. **Footprint wählen (Choose Footprint)** erscheinen danach nur noch die InHouse-Bauteile – übersichtlich und einheitlich.
 
@@ -84,19 +84,19 @@ Im Dialog **Symbol wählen (Choose Symbol)** bzw. **Footprint wählen (Choose Fo
 
 ## InHouse-Vorlage testen
 
-**1.** Öffne die KiCad-Projektverwaltung (KiCad Project Manager).
+**1.** **Öffne** die KiCad-Projektverwaltung (KiCad Project Manager).
 
-**2.** Wähle **Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)**.
+**2.** **Wähle** **Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)**.
 
 ![Datei-Menü – Neues Projekt](images/15-neues-projekt-menue.png)
 
-**3.** Im Dialog **Projektvorlagenauswahl (Template Chooser)** wähle bei **Benutzervorlagen (User Templates)** die Vorlage **InHouse** aus – die Standard-Vorlage für In-House-Boards an der HTL Anichstrasse, z. B. mit Mindest-Leiterbahnbreite 1 mm – und bestätige mit **OK**.
+**3.** **Im** Dialog **Projektvorlagenauswahl (Template Chooser)** wähle bei **Benutzervorlagen (User Templates)** die Vorlage InHouse aus – die Standard-Vorlage für In-House-Boards an der HTL Anichstrasse, z. B. mit Mindest-Leiterbahnbreite 1 mm – und bestätige mit **OK**.
 
 ![Projektvorlagenauswahl – InHouse-Vorlage wählen](images/16-vorlage-inhouse.png)
 
-**4.** Wähle als Speicherort **Dokumente > KiCad > Projekte** – lege dort ggf. mit **Neuer Ordner (New Folder)** den Ordner `Projekte` an. Dort gehört dein Projekt hin, dann findest du es später auch wieder.
+**4.** **Wähle** als Speicherort Dokumente > KiCad > Projekte – lege dort ggf. mit **Neuer Ordner (New Folder)** den Ordner `Projekte` an. Dort gehört dein Projekt hin, dann findest du es später auch wieder.
 
-**5.** Gib den **Dateinamen** für das Projekt ein (z. B. `1.Projekt`) und lege es mit **Speichern (Save)** ab. Das Häkchen *"Ein neues Verzeichnis für das Projekt erstellen"* bleibt gesetzt.
+**5.** **Gib** den Dateinamen für das Projekt ein (z. B. `1.Projekt`) und lege es mit **Speichern (Save)** ab. Das Häkchen *"Ein neues Verzeichnis für das Projekt erstellen"* bleibt gesetzt.
 
 ![Neuer Projektordner unter Dokumente > KiCad > Projekte anlegen](images/17-projekt-speichern.png)
 
@@ -104,7 +104,7 @@ Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in einem Projek
 
 ![Projektverwaltung mit frisch angelegtem Projekt](images/18-projekt-angelegt.png)
 
-**6.** Doppelklicke die Datei `.kicad_sch` im Projektdateien-Baum (oder klicke auf **Schaltplaneditor (Schematic Editor)**) – schon bist du im Schaltplan, inklusive HTL-Zeichnungsblatt.
+**6.** **Doppelklicke** die Datei `.kicad_sch` im Projektdateien-Baum (oder klicke auf **Schaltplaneditor (Schematic Editor)**) – schon bist du im Schaltplan, inklusive HTL-Zeichnungsblatt.
 
 ![Schaltplaneditor mit InHouse-Zeichnungsblatt](images/19-schaltplaneditor.png)
 
@@ -118,15 +118,15 @@ Der **Leiterplatteneditor (PCB Editor)** lässt sich erst starten, wenn ein Proj
 
 ## InHouse-Bauteile testen
 
-**1.** Öffne ein neues oder bestehendes Projekt.
+**1.** **Öffne** ein neues oder bestehendes Projekt.
 
-**2.** Starte den Schaltplaneditor (Schematic Editor).
+**2.** **Starte** den Schaltplaneditor (Schematic Editor).
 
-**3.** Wähle die Aktion zum Platzieren eines Symbols (Place Symbol).
+**3.** **Wähle** die Aktion zum Platzieren eines Symbols (Place Symbol).
 
-**4.** Öffne den Dialog **Symbol wählen (Choose Symbol)**.
+**4.** **Öffne** den Dialog **Symbol wählen (Choose Symbol)**.
 
-**5.** Prüfe, ob die InHouse-Symbolbibliothek (InHouse Symbol Library) in der Bibliotheksliste verfügbar ist.
+**5.** **Prüfe,** ob die InHouse-Symbolbibliothek (InHouse Symbol Library) in der Bibliotheksliste verfügbar ist.
 
 Falls du die Footprint-Zuweisung prüfen möchtest, öffne anschließend den Leiterplatteneditor (PCB Editor). Die InHouse-Footprint-Bibliothek (InHouse Footprint Library) sollte ebenfalls in der Bibliotheksverwaltung verfügbar sein.
 

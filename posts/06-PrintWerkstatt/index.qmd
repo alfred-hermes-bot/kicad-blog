@@ -8,7 +8,7 @@ description: "Platinen-Vorlagen mit der Print Werkstätte laden, auswählen, spi
 draft: true
 ---
 
-Mit der **Print Werkstätte** kannst du Platinen-Vorlagen
+Mit der Print Werkstätte kannst du Platinen-Vorlagen
 maßstabsgetreu auf DIN-A4 drucken.
 
 Die Anwendung unterstützt:
@@ -50,7 +50,7 @@ Bis zu einer Platinengröße von 10 × 10 cm werden zwei Lagen
 
 ### Spiegeln
 
-Bei der Lage **Top** wird die Spiegelung in der Regel automatisch
+Bei der Lage Top wird die Spiegelung in der Regel automatisch
 gesetzt.
 
 Für PDF- und SVG-Dateien muss die Spiegelung zusätzlich bestätigt
@@ -58,11 +58,11 @@ werden.
 
 ### Drucker einstellen
 
-**1.** Wähle den gewünschten Drucker aus.
+**1.** **Wähle** den gewünschten Drucker aus.
 
-**2.** Prüfe das A4-Format und die 100-%-Skalierung.
+**2.** **Prüfe** das A4-Format und die 100-%-Skalierung.
 
-**3.** Klicke auf **Drucken**.
+**3.** **Klicke** auf **Drucken**.
 
 ![Auswahl und Druckoptionen der Print Werkstätte](images/02-auswaehlen-und-drucken.png)
 
@@ -71,15 +71,15 @@ werden.
 Bei PDF- und SVG-Dateien prüfst du die Vorschau besonders sorgfältig.
 
 ::: callout-important
-Auf dem Ausdruck muss die Schrift von Top-Lagen **spiegelverkehrt**
+Auf dem Ausdruck muss die Schrift von Top-Lagen spiegelverkehrt
 erscheinen.
 :::
 
 In der Bestätigungsansicht kannst du festlegen:
 
-- **Ja, spiegelverkehrt - passt**
-- **Nein, lesbar - jetzt spiegeln**
-- **geprüft - wird gespiegelt**
+- Ja, spiegelverkehrt - passt
+- Nein, lesbar - jetzt spiegeln
+- geprüft - wird gespiegelt
 
 Den Ausdruck startet oder brichst du mit den Schaltflächen
 **Drucken** und **Abbrechen**.
@@ -99,22 +99,22 @@ und darf keine Falten oder Luftblasen enthalten.
 Die Kalibrierung ist nur für Lehrpersonen mit
 Windows-Administratorrechten vorgesehen.
 
-**1.** Öffne die **Kalibrierung (Admin)**.
+**1.** **Öffne** die **Kalibrierung (Admin)**.
 
-**2.** Gib das Administratorpasswort ein.
+**2.** **Gib** das Administratorpasswort ein.
 
-**3.** Melde dich an.
+**3.** **Melde** dich an.
 
-**4.** Drucke eine Testseite mit 100 %.
+**4.** **Drucke** eine Testseite mit 100 %.
 
-**5.** Miss den gedruckten Rahmen.
+**5.** **Miss** den gedruckten Rahmen.
 
-**6.** Der Rahmen muss 150 × 100 mm messen.
+**6.** **Der** Rahmen muss 150 × 100 mm messen.
 
-**7.** Übernimm den gemessenen Wert.
+**7.** **Übernimm** den gemessenen Wert.
 
-**8.** Speichere die Kalibrierung.
+**8.** **Speichere** die Kalibrierung.
 
-**9.** Drucke einen Kontrolldruck.
+**9.** **Drucke** einen Kontrolldruck.
 
 ![Kalibrierungsansicht der Print Werkstätte](images/04-zuschneiden-und-aufkleben.png)

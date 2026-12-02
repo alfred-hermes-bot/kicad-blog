@@ -66,8 +66,8 @@ Die Vorlagenplatine `InHouse.kicad_pcb` ist absichtlich minimal. Sie enthält:
 - Papierformat und Platinendicke
 - allgemeine Setup-Werte
 
-Sie enthält **keine Bauteile, keine Leiterbahnen und keine ausgefüllte
-Regeltabelle** mit bearbeitbaren Board-Regeln. Der Designregel-Editor zeigt
+Sie enthält keine Bauteile, keine Leiterbahnen und keine ausgefüllte
+Regeltabelle mit bearbeitbaren Board-Regeln. Der Designregel-Editor zeigt
 genau diese Board-Regeln an – also hat er in der leeren Vorlage nichts
 anzuzeigen. Der Dialog ist ein Board-Werkzeug, das von einem realen Board
 ausgeht; die Vorlage ist noch kein Board, sondern nur die Hülle dafür.
@@ -76,19 +76,19 @@ ausgeht; die Vorlage ist noch kein Board, sondern nur die Hülle dafür.
 
 Regeln bearbeitest du nie in der Vorlage, sondern immer im fertigen Projekt:
 
-**1.** Erzeuge ein neues Projekt aus der InHouse-Vorlage
+**1.** **Erzeuge** ein neues Projekt aus der InHouse-Vorlage
    (siehe [Projektvorlagen importieren und nutzen](/posts/07-kicad-projektvorlagen/)).
 
-**2.** Öffne in diesem Projekt den Leiterplatteneditor (PCB Editor).
+**2.** **Öffne** in diesem Projekt den Leiterplatteneditor (PCB Editor).
 
-**3.** Öffne die **Platinenkonfiguration** (Board Setup).
+**3.** **Öffne** die **Platinenkonfiguration** (Board Setup).
 
-**4.** Passe die Werte in den passenden Bereichen an: **Einschränkungen**
+**4.** **Passe** die Werte in den passenden Bereichen an: **Einschränkungen**
    (Constraints), **Designregeln** (Design Rules), **Netzklassen**
    (Net Classes), **Leiterbahnbreiten** (Track Widths), **Via-Abmessungen**
    (Via Dimensions).
 
-**5.** Speichere – die neuen Werte landen in der Projektdatei deines Projekts,
+**5.** **Speichere** – die neuen Werte landen in der Projektdatei deines Projekts,
    nicht in der installierten Vorlage.
 
 ::: callout-note

@@ -25,7 +25,7 @@ in KiCad auf und untersuchen sie mit den Simulationstools von KiCad.
 - KiCad 10 und das [InHouse-Plug-in](/posts/02-kicad-inhouse-plugin/)
 - Grundkenntnisse der Simulation, wie im
   [Beitrag zur Kondensator-Ladung](/posts/05-kicad-kondensator-simulation/)
-- Ein OPV-Symbol mit einem passenden **ngspice-Simulationsmodell**; die InHouse-Bibliothek enthält mehrere Modelle.
+- Ein OPV-Symbol mit einem passenden ngspice-Simulationsmodell; die InHouse-Bibliothek enthält mehrere Modelle.
 
 ## Neues Projekt anlegen
 
@@ -33,7 +33,7 @@ in KiCad auf und untersuchen sie mit den Simulationstools von KiCad.
 
 ![InHouse-Vorlage auswählen](images/02_InHouse_Template.png)
 
-Wähle einen Speicherort und einen Projektnamen. In diesem Beispiel heißt das Projekt **OPV_Simulation**. Wähle am besten einen Speicherort, der automatisch in eine Cloud synchronisiert wird, damit du von überall auf das Projekt zugreifen kannst und es nicht verloren geht.
+Wähle einen Speicherort und einen Projektnamen. In diesem Beispiel heißt das Projekt OPV_Simulation. Wähle am besten einen Speicherort, der automatisch in eine Cloud synchronisiert wird, damit du von überall auf das Projekt zugreifen kannst und es nicht verloren geht.
 
 ## Schaltung aufbauen
 
@@ -43,7 +43,7 @@ Wähle einen Speicherort und einen Projektnamen. In diesem Beispiel heißt das P
 
 ![Platzierung der Bauteile](images/04_Platzierung_Bauteile.png)
 
-Mit dem Tastenkürzel **A** wählst du Bauteile. Achte darauf, nur Bauteile aus der InHouse-Bibliothek zu verwenden, damit die Simulation funktioniert.
+Mit dem Tastenkürzel A wählst du Bauteile. Achte darauf, nur Bauteile aus der InHouse-Bibliothek zu verwenden, damit die Simulation funktioniert.
 
 ::: callout-important
 ### Mehrteilige ICs in der Simulation
@@ -69,12 +69,12 @@ Vergib für die zu messenden Netze die Namen `Uin` und `Uout`.
 ![Netze benennen](images/05_Netze_benennen.png)
 
 Du benötigst Masse (GND) als Bezugspunkt sowie eine symmetrische
-OPV-Versorgung von **+15 V und −15 V**. Verbinde die Versorgungspins des
+OPV-Versorgung von +15 V und −15 V. Verbinde die Versorgungspins des
 OPV mit den entsprechenden Quellen und deren Bezugspunkte mit GND.
 
-Die Bauteilwerte der Widerstände sind in der Schaltung mit **2 kΩ** für
-R1 und **1 kΩ** für R2 angegeben. Um einen Bauteilwert zu ändern, wähle
-das Bauteil aus und drücke **E**. Im Dialogfenster kannst du den Wert
+Die Bauteilwerte der Widerstände sind in der Schaltung mit 2 kΩ für
+R1 und 1 kΩ für R2 angegeben. Um einen Bauteilwert zu ändern, wähle
+das Bauteil aus und drücke E. Im Dialogfenster kannst du den Wert
 ändern. Alternativ kannst du die Werte auch im Eigenschaften-Fenster
 (Properties) des Bauteils ändern, das standardmäßig links im
 Schaltplaneditor angezeigt wird.
@@ -83,20 +83,20 @@ Schaltplaneditor angezeigt wird.
 
 ## Invertierender Verstärker
 
-Die aufgebaute Schaltung ist ein **invertierender Verstärker**.
+Die aufgebaute Schaltung ist ein invertierender Verstärker.
 
 Die ideale Verstärkung beträgt:
 
 $$\frac{U_\mathrm{out}}{U_\mathrm{in}}=-\frac{R_1}{R_2}$$
 
-In unserem Beispiel ergibt sich eine Verstärkung von **−2**. Diese
+In unserem Beispiel ergibt sich eine Verstärkung von −2. Diese
 Verstärkung soll nun mithilfe einer Simulation überprüft werden.
 
 ## Simulation vorbereiten
 
-Verwende als Eingang eine Sinusquelle mit **dc = 0V** Offset,
-**ampl = 1 V** Amplitude und **f = 1kHz** Frequenz.
-Die Versorgungsspannung kann ebenfalls eingestellt werden, indem die Spannungsquelle ausgewählt wird, die Taste **E** gedrückt wird und dort die Werte in der Zeile `Sim.Params` angepasst werden.  
+Verwende als Eingang eine Sinusquelle mit dc = 0V Offset,
+ampl = 1 V Amplitude und f = 1kHz Frequenz.
+Die Versorgungsspannung kann ebenfalls eingestellt werden, indem die Spannungsquelle ausgewählt wird, die Taste E gedrückt wird und dort die Werte in der Zeile `Sim.Params` angepasst werden.  
 
 ![Eingangssignal einstellen](images/05_Eingangssignal_einstellen.png)
 
@@ -110,7 +110,7 @@ Mehr Einstellmöglichkeiten und separate Zeilen pro Wert bietet das Untermenü *
 
 **Erwartetes Verhalten:**
 
-Im linearen Bereich erwarten wir etwa **2 V Ausgangsamplitude**; das
+Im linearen Bereich erwarten wir etwa 2 V Ausgangsamplitude; das
 Ausgangssignal ist gegenüber dem Eingang invertiert. Größere
 Eingangsamplituden führen in die Begrenzung, weil der Ausgang nur bis
 nahe an die Versorgungsspannung schwingen kann.
@@ -125,7 +125,7 @@ Lege eine **Transientenanalyse** an.
 
 ![Transientenanalyse einrichten](images/08_Transientenanalyse.png)
 
-Wähle eine Endzeit von **5 ms** und einen Zeitschritt von **10 µs** als
+Wähle eine Endzeit von 5 ms und einen Zeitschritt von 10 µs als
 Ausgangspunkt. Klicke auf **OK** und starte die Simulation.
 
 ![Simulation starten](images/09_Simulation_starten.png)
@@ -136,7 +136,7 @@ zu sehen.
 ![Simulationsergebnis](images/10_Simulationsergebnis.png)
 
 Vergleiche die Kurven mit der erwarteten Verstärkung: Bei 1 V
-Eingangsamplitude erwartest du etwa **2 V Ausgangsamplitude**, gegenüber
+Eingangsamplitude erwartest du etwa 2 V Ausgangsamplitude, gegenüber
 dem Eingang um 180° phasenverschoben.  
 
 Damit stimmen die Kurvenverläufe mit den Erwartungen überein.

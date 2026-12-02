@@ -17,46 +17,46 @@ Installiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, 
 
 ## Paket installieren
 
-**1.** Lade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.
+**1.** **Lade** die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.
 
-**2.** Starte die KiCad-Projektverwaltung (KiCad Project Manager).
+**2.** **Starte** die KiCad-Projektverwaltung (KiCad Project Manager).
 
-**3.** Öffne über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)** die PCM.
+**3.** **Öffne** über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)** die PCM.
 
-**4.** Wähle oben rechts **Aus Datei installieren (Install from file…)**.
+**4.** **Wähle** oben rechts **Aus Datei installieren (Install from file…)**.
 
-**5.** Wähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.
+**5.** **Wähle** im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.
 
-**6.** Die PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf **Installieren (Install)**, falls ein Bestätigungsdialog angezeigt wird.
+**6.** **Die** PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf **Installieren (Install)**, falls ein Bestätigungsdialog angezeigt wird.
 
-**7.** Schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) nach der Installation.
+**7.** **Schließe** das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) nach der Installation.
 
-**8.** Die Bauteile stehen nun zur Verfügung.
+**8.** **Die** Bauteile stehen nun zur Verfügung.
 
 ::: callout-important
 ## Empfohlen für Einsteiger: Standard-Bibliotheken deaktivieren
 
-KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog **Symbol wählen** dadurch Hunderte ähnliche Bauteile – und verlierst leicht den Überblick. **Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der installierten Bibliothek.** Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
+KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog **Symbol wählen** dadurch Hunderte ähnliche Bauteile – und verlierst leicht den Überblick. Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der installierten Bibliothek. Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
 
 ### Symbol-Bibliotheken deaktivieren
 
-**1.** Öffne den Schaltplaneditor (Schematic Editor).
+**1.** **Öffne** den Schaltplaneditor (Schematic Editor).
 
-**2.** Wähle **Einstellungen → Symbolbibliotheken verwalten**.
+**2.** **Wähle** **Einstellungen → Symbolbibliotheken verwalten**.
 
-**3.** Entferne in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer den selbst installierten Bibliotheken** aus dem Bibliotheks-Paket.
+**3.** **Entferne** in der Spalte **Aktiv (Active)** das Häkchen bei allen Bibliotheken außer den selbst installierten Bibliotheken aus dem Bibliotheks-Paket.
 
-**4.** Bestätige mit **OK**.
+**4.** **Bestätige** mit **OK**.
 
 ### Footprint-Bibliotheken deaktivieren
 
-**1.** Öffne den Leiterplatteneditor (PCB Editor).
+**1.** **Öffne** den Leiterplatteneditor (PCB Editor).
 
-**2.** Wähle **Einstellungen → Footprintbibliotheken verwalten**.
+**2.** **Wähle** **Einstellungen → Footprintbibliotheken verwalten**.
 
-**3.** Entferne in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer den selbst installierten Bibliotheken** aus dem Bibliotheks-Paket.
+**3.** **Entferne** in der Spalte **Aktiv (Active)** das Häkchen bei allen Bibliotheken außer den selbst installierten Bibliotheken aus dem Bibliotheks-Paket.
 
-**4.** Bestätige mit **OK**.
+**4.** **Bestätige** mit **OK**.
 
 Im Dialog **Symbol wählen** bzw. **Footprint wählen** erscheinen danach nur noch die Bauteile deiner installierten Bibliotheken – übersichtlich und einheitlich.
 
@@ -65,15 +65,15 @@ Im Dialog **Symbol wählen** bzw. **Footprint wählen** erscheinen danach nur no
 
 ## Symbolbibliothek testen
 
-**1.** Öffne ein neues oder bestehendes Projekt.
+**1.** **Öffne** ein neues oder bestehendes Projekt.
 
-**2.** Starte den Schaltplaneditor (Schematic Editor).
+**2.** **Starte** den Schaltplaneditor (Schematic Editor).
 
-**3.** Wähle die Aktion zum Platzieren eines Symbols (Place Symbol).
+**3.** **Wähle** die Aktion zum Platzieren eines Symbols (Place Symbol).
 
-**4.** Öffne den Dialog **Symbol wählen**.
+**4.** **Öffne** den Dialog **Symbol wählen**.
 
-**5.** Prüfe, ob die neue Symbolbibliothek in der Bibliotheksliste verfügbar ist.
+**5.** **Prüfe,** ob die neue Symbolbibliothek in der Bibliotheksliste verfügbar ist.
 
 
 ## Hintergrund und Tipps
@@ -83,8 +83,8 @@ Im Dialog **Symbol wählen** bzw. **Footprint wählen** erscheinen danach nur no
 
 Ein Bibliotheks-Paket kann mehr als nur Symbole (Symbols) und Footprints enthalten:
 
-- **SPICE-Modelle** – erlauben die Simulation der Bauteile direkt im Schaltplaneditor (Schematic Editor)
-- **3D-Modelle** (`.step`/`.wrl`) – sind den Footprints bereits zugeordnet und erscheinen automatisch im 3D-Betrachter (3D Viewer) des Leiterplatteneditors (PCB Editor)
+- SPICE-Modelle – erlauben die Simulation der Bauteile direkt im Schaltplaneditor (Schematic Editor)
+- 3D-Modelle (`.step`/`.wrl`) – sind den Footprints bereits zugeordnet und erscheinen automatisch im 3D-Betrachter (3D Viewer) des Leiterplatteneditors (PCB Editor)
 
 All diese Dateien werden gemeinsam vom Paket installiert – du musst sie nicht einzeln einbinden oder konfigurieren.
 :::

@@ -16,16 +16,16 @@ Firma guten Gewissens empfehlen kann.
 
 ## Das Lizenzmodell: Freiheit ohne Fußnoten
 
-KiCad steht unter der **GNU GPL v3** – und das bedeutet in der Praxis:
+KiCad steht unter der GNU GPL v3 – und das bedeutet in der Praxis:
 
-- **Kosten: 0 €.** Kein Abo, kein Dongle, keine
+- Kosten: 0 €. Kein Abo, kein Dongle, keine
   "pro Jahr und Sitz"-Logik. Wer plötzlich drei Kollegen mehr
   hat, muss mit niemandem sprechen.
-- **Keine Aktivierungs-Hürde.** Installation auf beliebig vielen Rechnern,
+- Keine Aktivierungs-Hürde. Installation auf beliebig vielen Rechnern,
   privat und kommerziell, ganz ohne Lizenzserver.
-- **Quelloffen.** Wer will, kann nachsehen, was die Software tut – oder
+- Quelloffen. Wer will, kann nachsehen, was die Software tut – oder
   eigene Erweiterungen schreiben.
-- **Kein Vendor-Lock-in.** KiCads Dateiformate sind offen und
+- Kein Vendor-Lock-in. KiCads Dateiformate sind offen und
   textbasiert. Projekte bleiben auch in 20 Jahren lesbar – ohne
   funktionierende Lizenz.
 
@@ -38,14 +38,14 @@ Welten nutzen, ohne Anwalt.
 
 ## Funktionen, die mit den Großen mithalten
 
-- **Interaktiver Router** mit Push-and-Shove, Längenanpassung und
+- Interaktiver Router mit Push-and-Shove, Längenanpassung und
   DRC in Echtzeit.
-- **3D-Betrachter** direkt eingebaut – der Export nach STEP/VRML ist
+- 3D-Betrachter direkt eingebaut – der Export nach STEP/VRML ist
   inklusive.
-- **Schematic-ERC und PCB-DRC** mit anpassbaren Regeln.
-- **Scripting** über Python – Automation ohne teure Zusatz-APIs.
-- **Simulation** über integrierte SPICE-Unterstützung (ngspice).
-- **Ausgereifter Bibliotheksbestand**, geprüft und von der Community
+- Schematic-ERC und PCB-DRC mit anpassbaren Regeln.
+- Scripting über Python – Automation ohne teure Zusatz-APIs.
+- Simulation über integrierte SPICE-Unterstützung (ngspice).
+- Ausgereifter Bibliotheksbestand, geprüft und von der Community
   gepflegt.
 
 ## Wer nutzt KiCad? Institutionen und Unternehmen im Ernstfall
@@ -53,28 +53,28 @@ Welten nutzen, ohne Anwalt.
 "Open Source heißt doch Hobby." Sagt niemand mehr, der sich die
 Anwenderliste ansieht:
 
-- **CERN** – das europäische Kernforschungszentrum trägt seit über
-  einem Jahrzehnt aktiv zur **Entwicklung** von KiCad bei
+- CERN – das europäische Kernforschungszentrum trägt seit über
+  einem Jahrzehnt aktiv zur Entwicklung von KiCad bei
   ([ohwr.org](https://ohwr.org/projects/cern-kicad/)). Der
   Push-and-Shove-Router und die SPICE-Simulation stammen maßgeblich
   von CERN-Entwicklern
   ([offerman.industries](https://offerman.industries/blog/cern-contribution-to-kicad-aids-open-source-hardware-and-knowledge-transfer)).
   2026 veröffentlichte CERN sogar seine eigene KiCad-Bibliothek mit
-  über **17.000 Bauteilen** als Open Source – dieselben Symbole und
+  über 17.000 Bauteilen als Open Source – dieselben Symbole und
   Footprints, die für Beschleuniger-Elektronik im Einsatz sind
   ([home.cern](https://home.cern/cerns-kicad-component-library-now-open-source/)).
-- **NASA / JPL** – das Jet Propulsion Laboratory hat die Platinen
+- NASA / JPL – das Jet Propulsion Laboratory hat die Platinen
   seines Open Source Rovers, einer funktionsfähigen Miniaturversion
   der Mars-Rover, in KiCad entwickelt und die Design-Dateien
   öffentlich bereitgestellt
   ([github.com/nasa-jpl](https://github.com/nasa-jpl/open-source-rover)).
-- **SpaceIL** – das israelische Unternehmen flog 2019 mit der
+- SpaceIL – das israelische Unternehmen flog 2019 mit der
   Mondlandesonde *Beresheet* tatsächlich zum Mond – ein kommerzielles
   Raumfahrtunternehmen, das auf offene Werkzeuge setzte
   ([eoPortal](https://www.eoportal.org/satellite-missions/beresheet)).
-- **Kommerzielles Ökosystem** – mit der **KiCad Services Corporation**
+- Kommerzielles Ökosystem – mit der KiCad Services Corporation
   existiert ein eigenes kommerzielles Support-Unternehmen für
-  professionelle Nutzer; Hersteller wie **NextPCB** und **PCBWay**
+  professionelle Nutzer; Hersteller wie NextPCB und PCBWay
   produzieren KiCad-Boards industriell bis zur Serienfertigung
   ([kicad.org/sponsors](https://www.kicad.org/sponsors/sponsors/)).
 
