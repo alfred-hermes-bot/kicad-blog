@@ -27,14 +27,15 @@ Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse 
 
 ![Plugin- und Content-Verwaltung – Aus Datei installieren](images/12-plugin-von-datei.png)
 
-5. Wähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.
+5. Wähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht. Achte darauf, das Plugin in der **jeweils aktuellen Version** zu installieren – den Download der neuesten Version findest du immer unter [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661).
 
 ![htl-inhouse-3.1.zip auswählen](images/13-plugin-zip.png)
 
 6. Die PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf **Installieren (Install)**, falls ein Bestätigungsdialog angezeigt wird.
 7. Prüfe im Reiter **Installiert (Installed)**, dass *HTL InHouse* erscheint, und schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) danach.
 
-![Reiter Installiert – HTL InHouse ist installiert](images/14-plugin-installiert.png)
+![Reiter Installiert – HTL InHouse ist installiert](images/14-plugin-installiert.png)  
+
 8. Öffne den Leiterplatteneditor (PCB Editor) einmalig, damit die Bibliotheken und Vorlagen vollständig initialisiert werden.
 
    **Wenn du noch kein Projekt hast:** Lege zunächst in der KiCad-Projektverwaltung (KiCad Project Manager) ein neues Projekt an, ganz egal welche Vorlage du verwendest. Es wird nur benötigt, um einmalig den Leiterplatteneditor zu öffnen.
