@@ -8,27 +8,17 @@ figcaption {
   color: #555;
 }
 
-/* Schritt-für-Schritt-Anleitungen: jeden Schritt als eigenen Kasten
-   mit fett blauer Schrittnummer, damit der Beginn eines Schritts
-   deutlich sichtbar ist. Die Bilder zwischen den Schritten teilen die
-   Listen im HTML in mehrere <ol start="…"> – daher ::marker statt
-   CSS-Counter, damit die Nummerierung erhalten bleibt. */
-.content ol {
-  padding-left: 2.75rem;
-}
-
+/* Schritt-für-Schritt-Anleitungen: Schritte klar trennen und die
+   Nummer fett blau hervorheben. Die Bilder zwischen den Schritten
+   teilen die Listen im HTML in mehrere <ol start="…"> – daher
+   ::marker statt CSS-Counter, damit die Nummerierung erhalten bleibt. */
 .content ol > li {
-  background: var(--bs-tertiary-bg, #f8f9fa);
-  border-left: 4px solid #3b82f6;
-  border-radius: 0.5rem;
-  padding: 0.6rem 1rem;
-  margin-block: 0.75rem;
+  margin-block: 1rem;
 }
 
 .content ol > li::marker {
   color: #3b82f6;
   font-weight: 700;
-  font-size: 1.15em;
 }
 
 /* repo-actions: aktuelle Quarto-Version rendert die Icons für
