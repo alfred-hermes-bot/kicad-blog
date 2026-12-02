@@ -266,46 +266,46 @@
     "text": "Schritt 1: Download\nGehe auf die offizielle Download-Seite https://www.kicad.org/download/ und wähle dein Betriebssystem. Nimm die stabile Version (10.0.x), nicht die Nightly-Builds – die sind nur für Tester gedacht.\n\n\n\n\n\n\nWarningImmer vom offiziellen Server laden\n\n\n\nDownloade KiCad ausschließlich von kicad.org. Inoffizielle Spiegelserver können veraltete oder veränderte Pakete enthalten.\n\n\n\n\n\nDownload-Seite auf kicad.org – wähle dein Betriebssystem\n\n\nBei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst – die Dateien sind identisch. Wähle einfach einen Server in deiner Nähe.\n\n\n\nMirror-Auswahl auf der Download-Seite"
   },
   {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-2-windows-1011",
-    "href": "posts/01-kicad-installation/index.html#schritt-2-windows-1011",
+    "objectID": "posts/01-kicad-installation/index.html#schritt-2-windows-1011-installieren",
+    "href": "posts/01-kicad-installation/index.html#schritt-2-windows-1011-installieren",
     "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 2: Windows (10/11)",
-    "text": "Schritt 2: Windows (10/11)\n\nLade den Windows-Installer (64-bit) als .exe herunter.\nDoppelklick auf die Datei – Windows fragt ggf. nach einer Freigabe (“Dieser App erlauben, Änderungen vorzunehmen”) → Ja.\nDer Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und akzeptiere die GPLv3-Lizenz – die du übrigens tatsächlich lesen kannst, weil sie keine versteckten Klauseln hat.\nBei der Frage “Für wen soll KiCad installiert werden?” wähle “Für jeden, der diesen Computer benutzt (alle Benutzer)” – so ist KiCad für alle Konten auf dem Rechner verfügbar.\n\n\n\n\nInstallationsbereich im Windows-Installer – alle Benutzer wählen\n\n\n\nKomponentenauswahl: Standardmäßig wird alles installiert, inklusive der offiziellen Bibliotheken und Support-Pakete für 3D-Modelle. Für Einsteiger: Standard lassen. \nZielordner bestätigen (Standard: C:\\Program Files\\KiCad\\10.0), Install klicken, kurzer Warte-Vorgang, Finish.\n\n\n\n\nFertigstellen des Windows-Installers – KiCad 10.0.8 starten"
+    "section": "Schritt 2: Windows (10/11) installieren",
+    "text": "Schritt 2: Windows (10/11) installieren\n\nLade den Windows-Installer (64-bit) als .exe herunter.\nDoppelklick auf die Datei – Windows fragt ggf. nach einer Freigabe (“Dieser App erlauben, Änderungen vorzunehmen”) → Ja.\nDer Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und akzeptiere die GPLv3-Lizenz – die du übrigens tatsächlich lesen kannst, weil sie keine versteckten Klauseln hat.\nBei der Frage “Für wen soll KiCad installiert werden?” wähle “Für jeden, der diesen Computer benutzt (alle Benutzer)” – so ist KiCad für alle Konten auf dem Rechner verfügbar.\n\n\n\n\nInstallationsbereich im Windows-Installer – alle Benutzer wählen\n\n\n\nKomponentenauswahl: Standardmäßig wird alles installiert, inklusive der offiziellen Bibliotheken und Support-Pakete für 3D-Modelle. Für Einsteiger: Standard lassen.\n\n\n\nKomponentenauswahl im Windows-Installer\n\n\nZielordner bestätigen (Standard: C:\\Program Files\\KiCad\\10.0), Install klicken, kurzer Warte-Vorgang, Finish.\n\n\n\n\nFertigstellen des Windows-Installers – KiCad 10.0.8 starten"
   },
   {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-3-macos",
-    "href": "posts/01-kicad-installation/index.html#schritt-3-macos",
+    "objectID": "posts/01-kicad-installation/index.html#schritt-3-erster-start-einrichtungsassistent",
+    "href": "posts/01-kicad-installation/index.html#schritt-3-erster-start-einrichtungsassistent",
     "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 3: macOS",
-    "text": "Schritt 3: macOS\n\nLade die .dmg-Datei von kicad.org (Apple Silicon oder Intel, je nach Mac).\nDoppelklick auf die .dmg – das Fenster mit dem KiCad-Icon erscheint.\nZiehe das KiCad-Icon in den Programme-Ordner.\nErster Start: macOS blockiert ggf. Apps “von einem nicht überprüften Entwickler” (KiCad wird ordnungsgemäß signiert – falls trotzdem eine Meldung kommt: Systemeinstellungen → Sicherheit → Trotzdem öffnen)."
+    "section": "Schritt 3: Erster Start – Einrichtungsassistent",
+    "text": "Schritt 3: Erster Start – Einrichtungsassistent\nBeim ersten Start fragt KiCad in einem kleinen Assistenten nach Grundeinstellungen – drei Fenster, jeweils mit Weiter &gt; durchgehen:\n\nKonfiguration: Hier kannst du Mit Standardeinstellungen starten wählen. Für die ersten Projekte völlig ausreichend.\n\n\n\n\nEinrichtungsassistent – Konfiguration: Mit Standardeinstellungen starten\n\n\n\nBibliotheken: Mit integrierten KiCad-Bibliotheken beginnen – die offiziellen Bibliotheken sind bei der Installation schon dabei.\n\n\n\n\nEinrichtungsassistent – Bibliotheken: integrierte KiCad-Bibliotheken\n\n\n\nAktualisierungen & Datenschutz: Die Voreinstellungen (auf Aktualisierungen prüfen, keine anonyme Datenerfassung) kannst du so lassen – dann Fertigstellen.\n\n\n\n\nEinrichtungsassistent – Aktualisierungen & Datenschutz\n\n\nDanach lädt KiCad die Pakete – die Fortschrittsanzeige läuft unten rechts (z. B. Lade Footprint-Bibliotheken). Warten, bis das fertig ist, bevor du weiterarbeitest.\n\n\n\nKiCad-Projektverwaltung beim Laden der Footprint-Bibliotheken"
   },
   {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-4-linux",
-    "href": "posts/01-kicad-installation/index.html#schritt-4-linux",
+    "objectID": "posts/01-kicad-installation/index.html#schritt-4-projekt-anlegen",
+    "href": "posts/01-kicad-installation/index.html#schritt-4-projekt-anlegen",
     "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 4: Linux",
-    "text": "Schritt 4: Linux\n\nUbuntu / Debian (und Derivate)\nDas offizielle KiCad-Team pflegt ein stabiles PPA:\nsudo add-apt-repository ppa:kicad/kicad-10.0-releases\nsudo apt update\nsudo apt install kicad\n\n\nFedora\nsudo dnf install kicad\n\n\nArch Linux\nsudo pacman -S kicad"
+    "section": "Schritt 4: Projekt anlegen",
+    "text": "Schritt 4: Projekt anlegen\n\nStarte KiCad (Windows: Startmenü; macOS: Programme; Linux: kicad &).\nDie Projektverwaltung begrüßt dich – ohne Login, ohne Aktivierung, direkt einsatzbereit.\nDatei → Neues Projekt…, Name vergeben (z. B. blinkende-led), Speicherort wählen.\nDu hast jetzt Schaltplan (.kicad_sch) und Board (.kicad_pcb) in einem Projekt – beide öffnest du direkt aus der Projektverwaltung.\n\n\n\n\nProjektverwaltung mit frisch angelegtem Projekt\n\n\n\n\n\n\n\n\nTipAn der Schule: InHouse-Vorlage\n\n\n\nStatt eines leeren Projekts arbeiten wir an der Schule mit dem InHouse-Plug-in samt Projektvorlage. Wie du das Plug-in installierst und dein erstes Projekt mit der InHouse-Vorlage anlegst, erfährst du im Beitrag KiCad: InHouse-Plug-in installieren.\n\n\n\n\n\n\n\n\nTipTipp: Englisch behalten\n\n\n\nDa die englischen Begriffe in Tutorials und Foren üblich sind, ist es oft einfacher, die englische Oberfläche zu nutzen. Du kannst jederzeit unter Einstellungen → Sprache wechseln."
   },
   {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-5-erster-start-einrichtungsassistent",
-    "href": "posts/01-kicad-installation/index.html#schritt-5-erster-start-einrichtungsassistent",
+    "objectID": "posts/01-kicad-installation/index.html#schritt-5-sprachpaket-optional",
+    "href": "posts/01-kicad-installation/index.html#schritt-5-sprachpaket-optional",
     "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 5: Erster Start – Einrichtungsassistent",
-    "text": "Schritt 5: Erster Start – Einrichtungsassistent\nBeim ersten Start fragt KiCad in einem kleinen Assistenten nach Grundeinstellungen – drei Fenster, jeweils mit Weiter &gt; durchgehen:\n\nKonfiguration: Hier kannst du Mit Standardeinstellungen starten wählen. Für die ersten Projekte völlig ausreichend.\n\n\n\n\nEinrichtungsassistent – Konfiguration: Mit Standardeinstellungen starten\n\n\n\nBibliotheken: Mit integrierten KiCad-Bibliotheken beginnen – die offiziellen Bibliotheken sind bei der Installation schon dabei.\n\n\n\n\nEinrichtungsassistent – Bibliotheken: integrierte KiCad-Bibliotheken\n\n\n\nAktualisierungen & Datenschutz: Die Voreinstellungen (auf Aktualisierungen prüfen, keine anonyme Datenerfassung) kannst du so lassen – dann Fertigstellen.\n\n\n\n\nEinrichtungsassistent – Aktualisierungen & Datenschutz\n\n\nDanach lädt KiCad die Pakete – die Fortschrittsanzeige läuft unten rechts (z. B. Lade Footprint-Bibliotheken). Warten, bis das fertig ist, bevor du weiterarbeitest.\n\n\n\nKiCad-Projektverwaltung beim Laden der Footprint-Bibliotheken"
+    "section": "Schritt 5: Sprachpaket (optional)",
+    "text": "Schritt 5: Sprachpaket (optional)\nFalls KiCad nicht auf Deutsch startet: Einstellungen → Sprache → Deutsch, anschließend KiCad neu starten. Die Übersetzungen kommen direkt mit dem Installer."
   },
   {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-6-projekt-anlegen",
-    "href": "posts/01-kicad-installation/index.html#schritt-6-projekt-anlegen",
+    "objectID": "posts/01-kicad-installation/index.html#schritt-6-macos-installieren-alternative-zu-windows",
+    "href": "posts/01-kicad-installation/index.html#schritt-6-macos-installieren-alternative-zu-windows",
     "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 6: Projekt anlegen",
-    "text": "Schritt 6: Projekt anlegen\n\nStarte KiCad (Windows: Startmenü; macOS: Programme; Linux: kicad &).\nDie Projektverwaltung begrüßt dich – ohne Login, ohne Aktivierung, direkt einsatzbereit.\nDatei → Neues Projekt…, Name vergeben (z. B. blinkende-led), Speicherort wählen.\nDu hast jetzt Schaltplan (.kicad_sch) und Board (.kicad_pcb) in einem Projekt – beide öffnest du direkt aus der Projektverwaltung.\n\n\n\n\nProjektverwaltung mit frisch angelegtem Projekt\n\n\n\n\n\n\n\n\nTipAn der Schule: InHouse-Vorlage\n\n\n\nStatt eines leeren Projekts arbeiten wir an der Schule mit dem InHouse-Plug-in samt Projektvorlage. Wie du das Plug-in installierst und dein erstes Projekt mit der InHouse-Vorlage anlegst, erfährst du im Beitrag KiCad: InHouse-Plug-in installieren.\n\n\n\n\n\n\n\n\nTipTipp: Englisch behalten\n\n\n\nDa die englischen Begriffe in Tutorials und Foren üblich sind, ist es oft einfacher, die englische Oberfläche zu nutzen. Du kannst jederzeit unter Einstellungen → Sprache wechseln."
+    "section": "Schritt 6: macOS installieren (Alternative zu Windows)",
+    "text": "Schritt 6: macOS installieren (Alternative zu Windows)\nWenn du einen Mac hast, überspringst du Schritt 2 und installierst stattdessen hier. Danach gehst du genauso durch die Schritte 3–5 (Erster Start, Projekt anlegen, Sprachpaket).\n\nLade die .dmg-Datei von kicad.org (Apple Silicon oder Intel, je nach Mac).\nDoppelklick auf die .dmg – das Fenster mit dem KiCad-Icon erscheint.\nZiehe das KiCad-Icon in den Programme-Ordner.\nErster Start: macOS blockiert ggf. Apps “von einem nicht überprüften Entwickler” (KiCad wird ordnungsgemäß signiert – falls trotzdem eine Meldung kommt: Systemeinstellungen → Sicherheit → Trotzdem öffnen)."
   },
   {
-    "objectID": "posts/01-kicad-installation/index.html#schritt-7-sprachpaket-optional",
-    "href": "posts/01-kicad-installation/index.html#schritt-7-sprachpaket-optional",
+    "objectID": "posts/01-kicad-installation/index.html#schritt-7-linux-installieren-alternative-zu-windows",
+    "href": "posts/01-kicad-installation/index.html#schritt-7-linux-installieren-alternative-zu-windows",
     "title": "KiCad 10 installieren – Schritt für Schritt",
-    "section": "Schritt 7: Sprachpaket (optional)",
-    "text": "Schritt 7: Sprachpaket (optional)\nFalls KiCad nicht auf Deutsch startet: Einstellungen → Sprache → Deutsch, anschließend KiCad neu starten. Die Übersetzungen kommen direkt mit dem Installer."
+    "section": "Schritt 7: Linux installieren (Alternative zu Windows)",
+    "text": "Schritt 7: Linux installieren (Alternative zu Windows)\nWie bei macOS gilt: Schritt 2 überspringen, hier installieren und anschließend die Schritte 3–5 durchgehen.\n\nUbuntu / Debian (und Derivate)\nDas offizielle KiCad-Team pflegt ein stabiles PPA:\nsudo add-apt-repository ppa:kicad/kicad-10.0-releases\nsudo apt update\nsudo apt install kicad\n\n\nFedora\nsudo dnf install kicad\n\n\nArch Linux\nsudo pacman -S kicad"
   },
   {
     "objectID": "posts/01-kicad-installation/index.html#troubleshooting",
