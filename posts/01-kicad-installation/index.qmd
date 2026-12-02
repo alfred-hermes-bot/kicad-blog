@@ -47,7 +47,9 @@ Bei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst –
 5. **Komponentenauswahl:** Standardmäßig wird alles installiert,
    inklusive der offiziellen Bibliotheken und Support-Pakete für
    3D-Modelle. Für Einsteiger: Standard lassen.
+
    ![Komponentenauswahl im Windows-Installer](images/03-KomponentenAuswahl.png)
+
 6. Zielordner bestätigen (Standard: `C:\Program Files\KiCad\10.0`),
    **Install** klicken, kurzer Warte-Vorgang, **Finish**.
 
