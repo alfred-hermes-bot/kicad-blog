@@ -55,43 +55,7 @@ Bei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst –
 
 ![Fertigstellen des Windows-Installers – KiCad 10.0.8 starten](images/06-install-fertigstellen.png)
 
-## Schritt 3: macOS
-
-1. Lade die **`.dmg`-Datei** von kicad.org (Apple Silicon oder Intel,
-   je nach Mac).
-2. Doppelklick auf die `.dmg` – das Fenster mit dem KiCad-Icon erscheint.
-3. **Ziehe das KiCad-Icon in den Programme-Ordner.**
-4. Erster Start: macOS blockiert ggf. Apps "von einem nicht
-   überprüften Entwickler" (KiCad wird ordnungsgemäß signiert –
-   falls trotzdem eine Meldung kommt: Systemeinstellungen →
-   Sicherheit → **Trotzdem öffnen**).
-
-
-## Schritt 4: Linux
-
-### Ubuntu / Debian (und Derivate)
-
-Das offizielle KiCad-Team pflegt ein stabiles PPA:
-
-```bash
-sudo add-apt-repository ppa:kicad/kicad-10.0-releases
-sudo apt update
-sudo apt install kicad
-```
-
-### Fedora
-
-```bash
-sudo dnf install kicad
-```
-
-### Arch Linux
-
-```bash
-sudo pacman -S kicad
-```
-
-## Schritt 5: Erster Start – Einrichtungsassistent
+## Schritt 3: Erster Start – Einrichtungsassistent
 
 Beim ersten Start fragt KiCad in einem kleinen Assistenten nach
 Grundeinstellungen – drei Fenster, jeweils mit **Weiter >** durchgehen:
@@ -118,7 +82,7 @@ ist, bevor du weiterarbeitest.
 
 ![KiCad-Projektverwaltung beim Laden der Footprint-Bibliotheken](images/10-pakete-laden.png)
 
-## Schritt 6: Projekt anlegen
+## Schritt 4: Projekt anlegen
 
 1. Starte **KiCad** (Windows: Startmenü; macOS: Programme; Linux: `kicad &`).
 2. Die Projektverwaltung begrüßt dich – ohne Login, ohne
@@ -145,11 +109,46 @@ Da die englischen Begriffe in Tutorials und Foren üblich sind, ist es oft einfa
 **Einstellungen → Sprache** wechseln.
 :::
 
-## Schritt 7: Sprachpaket (optional)
+## Schritt 5: Sprachpaket (optional)
 
 Falls KiCad nicht auf Deutsch startet: **Einstellungen → Sprache →
 Deutsch**, anschließend KiCad neu starten. Die Übersetzungen kommen
 direkt mit dem Installer.
+
+## Schritt 6: macOS
+
+1. Lade die **`.dmg`-Datei** von kicad.org (Apple Silicon oder Intel,
+   je nach Mac).
+2. Doppelklick auf die `.dmg` – das Fenster mit dem KiCad-Icon erscheint.
+3. **Ziehe das KiCad-Icon in den Programme-Ordner.**
+4. Erster Start: macOS blockiert ggf. Apps "von einem nicht
+   überprüften Entwickler" (KiCad wird ordnungsgemäß signiert –
+   falls trotzdem eine Meldung kommt: Systemeinstellungen →
+   Sicherheit → **Trotzdem öffnen**).
+
+## Schritt 7: Linux
+
+### Ubuntu / Debian (und Derivate)
+
+Das offizielle KiCad-Team pflegt ein stabiles PPA:
+
+```bash
+sudo add-apt-repository ppa:kicad/kicad-10.0-releases
+sudo apt update
+sudo apt install kicad
+```
+
+### Fedora
+
+```bash
+sudo dnf install kicad
+```
+
+### Arch Linux
+
+```bash
+sudo pacman -S kicad
+```
 
 ## Troubleshooting
 
