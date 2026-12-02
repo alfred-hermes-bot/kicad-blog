@@ -270,7 +270,7 @@ window.Quarto = {
 <ol type="1">
 <li><strong>Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)</strong>, wähle die <strong>InHouse-Vorlage (InHouse Template)</strong></li>
 <li>Name: <code>rc-simulation</code>, Speicherort wählen</li>
-<li>Öffne den <strong>Schaltplan-Editor (Schematic Editor, Eeschema)</strong> über den <strong>Projektmanager (KiCad Project Manager)</strong></li>
+<li>Öffne den <strong>Schaltplaneditor (Schematic Editor)</strong> über den <strong>Projektverwaltung (KiCad Project Manager)</strong></li>
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -281,7 +281,7 @@ window.Quarto = {
 </section>
 <section id="schritt-2-rc-schaltung-aufbauen" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-2-rc-schaltung-aufbauen">Schritt 2: RC-Schaltung aufbauen</h2>
-<p>Alle Symbole kommen aus der <strong>InHouse-Symbolbibliothek</strong> – in der <strong>Bauteilauswahl (Choose Symbol)</strong> (<strong>A</strong>) erscheinen ohnehin nur noch die InHouse-Bauteile.</p>
+<p>Alle Symbole kommen aus der <strong>InHouse-Symbolbibliothek</strong> – im Dialog <strong>Symbol wählen (Choose Symbol)</strong> (<strong>A</strong>) erscheinen ohnehin nur noch die InHouse-Bauteile.</p>
 <ol type="1">
 <li><strong>Spannungsquelle (VDC):</strong> platzieren, <strong>Wert (Value) = <span class="math inline">\(10\, \text{V}\)</span></strong></li>
 <li><strong>Widerstand (R):</strong> in Reihe, <strong>Wert (Value) = <span class="math inline">\(10\, \text{kΩ}\)</span></strong></li>
@@ -299,7 +299,7 @@ window.Quarto = {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/02-rc-schaltung.png" class="img-fluid figure-img"></p>
-<figcaption>RC-Schaltung im KiCad Schaltplan-Editor</figcaption>
+<figcaption>RC-Schaltung im KiCad-Schaltplaneditor</figcaption>
 </figure>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -312,7 +312,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Setze mit dem Werkzeug <strong>Bezeichner (Label) (L)</strong> die Netznamen <strong><span class="math inline">\(U_C\)</span></strong> (zwischen Widerstand und Kondensator) und <strong><span class="math inline">\(U_{in}\)</span></strong> (an der Quelle).</p>
+<p>Setze mit dem Werkzeug <strong>Netzbezeichner (Net Label) (L)</strong> die Netznamen <strong><span class="math inline">\(U_C\)</span></strong> (zwischen Widerstand und Kondensator) und <strong><span class="math inline">\(U_{in}\)</span></strong> (an der Quelle).</p>
 </div>
 </div>
 </section>
@@ -340,7 +340,7 @@ window.Quarto = {
 <section id="methode-b-simulations-gui" class="level3">
 <h3 class="anchored" data-anchor-id="methode-b-simulations-gui">Methode B: Simulations-GUI</h3>
 <ol type="1">
-<li><strong>Ansicht (View) → Simulation (Simulation) → Simulationsfenster (Simulation Frame)</strong></li>
+<li><strong>Ansicht (View) → Simulation → Simulationsfenster (Simulation Frame)</strong></li>
 <li><strong>Signale hinzufügen (Add Signals):</strong> <code>V(U_C)</code>, <code>V(U_in)</code>, optional <code>I(C1)</code></li>
 <li><strong>Einstellungen für Simulationen (Simulation Settings):</strong> Analyseart (Analysis Type) <strong>Transient-Analyse (Transient Analysis)</strong>, Endzeit (Final Time) <span class="math inline">\(5\, \text{s}\)</span>, Zeitschritt (Time step) <span class="math inline">\(0{,}01\, \text{s}\)</span></li>
 </ol>
@@ -354,7 +354,7 @@ window.Quarto = {
 </section>
 <section id="schritt-4-simulation-durchführen" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-4-simulation-durchführen">Schritt 4: Simulation durchführen</h2>
-<p>▶ klicken (oder <strong>Simulation (Simulation) → Simulation starten (Run Simulation)</strong>) – das Ergebnis erscheint im <strong>Simulationsfenster (Simulation Frame)</strong>.</p>
+<p>▶ klicken (oder <strong>Simulation → Starte Simulation (Run Simulation)</strong>) – das Ergebnis erscheint im <strong>Simulationsfenster (Simulation Frame)</strong>.</p>
 </section>
 <section id="schritt-5-ergebnisse-analysieren" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-5-ergebnisse-analysieren">Schritt 5: Ergebnisse analysieren</h2>

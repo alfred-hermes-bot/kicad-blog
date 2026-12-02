@@ -212,12 +212,12 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du in der <strong>Bauteilauswahl</strong> dadurch Hunderte ähnliche Bauteile – und verlierst leicht den Überblick. <strong>Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der installierten Bibliothek.</strong> Diese Einstellung ist besonders für Einsteiger dringend empfohlen.</p>
+<p>KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog <strong>Symbol wählen</strong> dadurch Hunderte ähnliche Bauteile – und verlierst leicht den Überblick. <strong>Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der installierten Bibliothek.</strong> Diese Einstellung ist besonders für Einsteiger dringend empfohlen.</p>
 <section id="symbol-bibliotheken-deaktivieren" class="level3">
 <h3 class="anchored" data-anchor-id="symbol-bibliotheken-deaktivieren">Symbol-Bibliotheken deaktivieren</h3>
 <ol type="1">
 <li>Öffne den Schaltplaneditor (Schematic Editor).</li>
-<li>Wähle <strong>Einstellungen → Verwalten Bauteilbibliotheken</strong>.</li>
+<li>Wähle <strong>Einstellungen → Symbolbibliotheken verwalten</strong>.</li>
 <li>Entferne in der Spalte <strong>Aktiv (Active)</strong> das Häkchen bei <strong>allen Bibliotheken außer den selbst installierten Bibliotheken</strong> aus dem Bibliotheks-Paket.</li>
 <li>Bestätige mit <strong>OK</strong>.</li>
 </ol>
@@ -226,11 +226,11 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="footprint-bibliotheken-deaktivieren">Footprint-Bibliotheken deaktivieren</h3>
 <ol type="1">
 <li>Öffne den Leiterplatteneditor (PCB Editor).</li>
-<li>Wähle <strong>Einstellungen → Verwalten Footprintbibliotheken</strong>.</li>
+<li>Wähle <strong>Einstellungen → Footprintbibliotheken verwalten</strong>.</li>
 <li>Entferne in der Spalte <strong>Aktiv (Active)</strong> das Häkchen bei <strong>allen Bibliotheken außer den selbst installierten Bibliotheken</strong> aus dem Bibliotheks-Paket.</li>
 <li>Bestätige mit <strong>OK</strong>.</li>
 </ol>
-<p>In der <strong>Bauteilauswahl</strong> bzw. <strong>Auswahl Footprint</strong> erscheinen danach nur noch die Bauteile deiner installierten Bibliotheken – übersichtlich und einheitlich.</p>
+<p>Im Dialog <strong>Symbol wählen</strong> bzw. <strong>Footprint wählen</strong> erscheinen danach nur noch die Bauteile deiner installierten Bibliotheken – übersichtlich und einheitlich.</p>
 <p><strong>Keine Sorge:</strong> Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte <strong>Aktiv (Active)</strong> erneut, bringst du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren.</p>
 </section>
 </div>
@@ -242,7 +242,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Öffne ein neues oder bestehendes Projekt.</li>
 <li>Starte den Schaltplaneditor (Schematic Editor).</li>
 <li>Wähle die Aktion zum Platzieren eines Symbols (Place Symbol).</li>
-<li>Öffne die <strong>Bauteilauswahl</strong>.</li>
+<li>Öffne den Dialog <strong>Symbol wählen</strong>.</li>
 <li>Prüfe, ob die neue Symbolbibliothek in der Bibliotheksliste verfügbar ist.</li>
 </ol>
 </section>
@@ -261,7 +261,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Ein Bibliotheks-Paket kann mehr als nur Symbole (Symbols) und Footprints enthalten:</p>
 <ul>
 <li><strong>SPICE-Modelle</strong> – erlauben die Simulation der Bauteile direkt im Schaltplaneditor (Schematic Editor)</li>
-<li><strong>3D-Modelle</strong> (<code>.step</code>/<code>.wrl</code>) – sind den Footprints bereits zugeordnet und erscheinen automatisch in der 3D-Ansicht (3D Viewer) des Leiterplatteneditors (PCB Editor)</li>
+<li><strong>3D-Modelle</strong> (<code>.step</code>/<code>.wrl</code>) – sind den Footprints bereits zugeordnet und erscheinen automatisch im 3D-Betrachter (3D Viewer) des Leiterplatteneditors (PCB Editor)</li>
 </ul>
 <p>All diese Dateien werden gemeinsam vom Paket installiert – du musst sie nicht einzeln einbinden oder konfigurieren.</p>
 </div>
@@ -283,13 +283,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="pakete-aktualisieren" class="level2">
 <h2 class="anchored" data-anchor-id="pakete-aktualisieren">Pakete aktualisieren</h2>
-<p>Lade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über <strong>Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…)</strong>. Wähle die ZIP-Datei unausgepackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu.</p>
+<p>Lade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über <strong>Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…)</strong>. Wähle die ZIP-Datei unentpackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu.</p>
 </section>
 <section id="nächste-schritte" class="level2">
 <h2 class="anchored" data-anchor-id="nächste-schritte">Nächste Schritte</h2>
 <ul>
 <li>Nach der Installation stehen dir die Inhalte des Bibliotheks-Pakets in allen Projekten zur Verfügung – Symbole, Footprints, SPICE- und 3D-Modelle, egal ob InHouse-Bibliothek oder ein anderes Baukasten-Paket.</li>
-<li>Die grundlegende Bedienung der PCM wird im Beitrag <a href="../06-kicad-pcm/">KiCad: Plugin- und Content-Verwaltung</a> erklärt.</li>
+<li>Die grundlegende Bedienung der PCM wird im Beitrag <a href="../10-kicad-pcm/">KiCad: Plugin- und Content-Verwaltung</a> erklärt.</li>
 <li>Im Beitrag <a href="../02-kicad-inhouse-plugin/">KiCad: InHouse-Plug-in installieren</a> erfährst du, wie du zusätzlich die InHouse-Vorlage (InHouse Template) für neue Projekte nutzt.</li>
 </ul>
 
