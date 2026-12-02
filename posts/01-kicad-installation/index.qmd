@@ -30,7 +30,7 @@ Bei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst –
 
 ![Mirror-Auswahl auf der Download-Seite](images/02-mirror.png)
 
-## Schritt 2: Windows (10/11)
+## Schritt 2: Windows (10/11) installieren
 
 1. Lade den **Windows-Installer** (64-bit) als `.exe` herunter.
 2. **Doppelklick** auf die Datei – Windows fragt ggf. nach einer
@@ -115,7 +115,11 @@ Falls KiCad nicht auf Deutsch startet: **Einstellungen → Sprache →
 Deutsch**, anschließend KiCad neu starten. Die Übersetzungen kommen
 direkt mit dem Installer.
 
-## Schritt 6: macOS
+## Schritt 6: macOS installieren (Alternative zu Windows)
+
+Wenn du einen Mac hast, überspringst du Schritt 2 und installierst
+stattdessen hier. Danach gehst du genauso durch die Schritte 3–5
+(Erster Start, Projekt anlegen, Sprachpaket).
 
 1. Lade die **`.dmg`-Datei** von kicad.org (Apple Silicon oder Intel,
    je nach Mac).
@@ -126,7 +130,10 @@ direkt mit dem Installer.
    falls trotzdem eine Meldung kommt: Systemeinstellungen →
    Sicherheit → **Trotzdem öffnen**).
 
-## Schritt 7: Linux
+## Schritt 7: Linux installieren (Alternative zu Windows)
+
+Wie bei macOS gilt: Schritt 2 überspringen, hier installieren und
+anschließend die Schritte 3–5 durchgehen.
 
 ### Ubuntu / Debian (und Derivate)
 
