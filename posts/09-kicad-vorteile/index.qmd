@@ -40,12 +40,12 @@ Welten nutzen, ohne Anwalt.
 
 - **Interaktiver Router** mit Push-and-Shove, Längenanpassung und
   DRC in Echtzeit.
-- **3D-Viewer** direkt eingebaut – der Export nach STEP/VRML ist
+- **3D-Betrachter** direkt eingebaut – der Export nach STEP/VRML ist
   inklusive.
 - **Schematic-ERC und PCB-DRC** mit anpassbaren Regeln.
 - **Scripting** über Python – Automation ohne teure Zusatz-APIs.
 - **Simulation** über integrierte SPICE-Unterstützung (ngspice).
-- **Ausgereifter Bibliotheksum**, geprüft und von der Community
+- **Ausgereifter Bibliotheksbestand**, geprüft und von der Community
   gepflegt.
 
 ## Wer nutzt KiCad? Institutionen und Unternehmen im Ernstfall

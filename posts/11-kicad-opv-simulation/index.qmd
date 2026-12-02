@@ -96,11 +96,11 @@ Verstärkung soll nun mithilfe einer Simulation überprüft werden.
 
 Verwende als Eingang eine Sinusquelle mit **dc = 0V** Offset,
 **ampl = 1 V** Amplitude und **f = 1kHz** Frequenz.
-Die Versorgungsspannung kann ebenfalls über eingestellt werden indem die Spannungsquelle ausgewählt wird, die Taste **E** gedrückt wird und dort die Werte in der Zeile `Sim.Params` angepasst werden.  
+Die Versorgungsspannung kann ebenfalls eingestellt werden, indem die Spannungsquelle ausgewählt wird, die Taste **E** gedrückt wird und dort die Werte in der Zeile `Sim.Params` angepasst werden.  
 
 ![Eingangssignal einstellen](images/05_Eingangssignal_einstellen.png)
 
-Mehr Einstellmöglichkeiten und seperate Zeilen pro Wert bietet das Untermenü **Simulationsparameter (Simulation Model ...)**.
+Mehr Einstellmöglichkeiten und separate Zeilen pro Wert bietet das Untermenü **Simulationsmodell (Simulation Model …)**.
 
 ![Simulationseinstellungen](images/05_Simulationseinstellungen.png)
 
@@ -115,7 +115,7 @@ Ausgangssignal ist gegenüber dem Eingang invertiert. Größere
 Eingangsamplituden führen in die Begrenzung, weil der Ausgang nur bis
 nahe an die Versorgungsspannung schwingen kann.
 
-Öffne im Schaltplan-Editor den **Simulator**.
+Öffne im Schaltplaneditor den **Simulator**.
 
 ![Simulator öffnen](images/06_Simulator_oeffnen.png)
 
@@ -139,7 +139,7 @@ Vergleiche die Kurven mit der erwarteten Verstärkung: Bei 1 V
 Eingangsamplitude erwartest du etwa **2 V Ausgangsamplitude**, gegenüber
 dem Eingang um 180° phasenverschoben.  
 
-Damit stimmen die Kurvenverläufe mit den Erwartugen überein.
+Damit stimmen die Kurvenverläufe mit den Erwartungen überein.
 
 ::: callout-tip
 Wenn du das InHouse-Plug-in verwendet hast, werden die

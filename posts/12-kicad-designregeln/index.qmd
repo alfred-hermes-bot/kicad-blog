@@ -4,14 +4,14 @@ author: ["Human", "Mistral Vibe (KI Assistent)"]
 order: 12
 date: 2026-12-01
 categories: [Hintergrund, Designregeln, KiCad, Vorlagen]
-description: "Warum der Design Rule Editor in der leeren InHouse-Vorlage nichts anzeigt – und wo die Fertigungsvorgaben der Vorlage tatsächlich gespeichert sind."
+description: "Warum der Designregel-Editor (Design Rule Editor) in der leeren InHouse-Vorlage nichts anzeigt – und wo die Fertigungsvorgaben der Vorlage tatsächlich gespeichert sind."
 draft: true
 ---
 
 Die InHouse-Vorlage bringt ihre Fertigungsvorgaben mit: Leiterbahnbreiten,
 Via-Abmessungen, Netzklassen und Abstände. Wer diese Werte sucht, öffnet die
 leere Vorlagenplatine und schaut im Leiterplatteneditor in den
-**Design Rule Editor**. Dort ist nichts zu sehen – keine Regel, keine Zeile,
+**Designregel-Editor**. Dort ist nichts zu sehen – keine Regel, keine Zeile,
 keine Werte. Das ist kein Installationsfehler und auch keine fehlende
 Konfiguration: Die Vorgaben liegen an einer anderen Stelle als der Dialog, den
 man dafür aufschlägt. Dieser Beitrag zeigt, wo sie liegen, warum der Editor
@@ -20,7 +20,7 @@ leer bleibt und wie du die Regeln in einem echten Projekt änderst.
 ## Was du lernst
 
 - Wo die Fertigungsvorgaben der InHouse-Vorlage wirklich gespeichert sind
-- Warum der Design Rule Editor in der leeren Vorlagenplatine leer bleibt
+- Warum der Designregel-Editor in der leeren Vorlagenplatine leer bleibt
 - Wie du die Regeln in einem echten Projekt prüfst und anpasst
 - Warum die Vorgaben der Vorlage und die Regeln eines Projekts nicht dasselbe sind
 
@@ -51,10 +51,11 @@ Dort sind vier Bereiche relevant:
 | `board.design_settings.via_dimensions` | vordefinierte Via-Abmessungen |
 | `net_settings.classes` | Netzklassen mit Abstand, Leiterbahnbreite und Via-Durchmesser |
 
-Das sind die Standardvorgaben, die KiCad als Randbedingungen für ein neues
+Das sind die Standardvorgaben, die KiCad als Einschränkungen für ein neues
 Projekt aus dieser Vorlage verwendet. Dieselben Werte findest du im
-Leiterplatteneditor unter den Bereichen **Constraints**, **Design Rules**,
-**Net Classes**, **Track Widths** und **Via Dimensions** – allerdings erst,
+Leiterplatteneditor unter den Bereichen **Einschränkungen** (Constraints), **Designregeln**
+(Design Rules), **Netzklassen** (Net Classes), **Leiterbahnbreiten** (Track
+Widths) und **Via-Abmessungen** (Via Dimensions) – allerdings erst,
 wenn ein Board existiert, das KiCad bearbeiten kann.
 
 ## Warum der Editor leer bleibt
@@ -66,7 +67,7 @@ Die Vorlagenplatine `InHouse.kicad_pcb` ist absichtlich minimal. Sie enthält:
 - allgemeine Setup-Werte
 
 Sie enthält **keine Bauteile, keine Leiterbahnen und keine ausgefüllte
-Regeltabelle** mit bearbeitbaren Board-Regeln. Der Design Rule Editor zeigt
+Regeltabelle** mit bearbeitbaren Board-Regeln. Der Designregel-Editor zeigt
 genau diese Board-Regeln an – also hat er in der leeren Vorlage nichts
 anzuzeigen. Der Dialog ist ein Board-Werkzeug, das von einem realen Board
 ausgeht; die Vorlage ist noch kein Board, sondern nur die Hülle dafür.
@@ -78,11 +79,11 @@ Regeln bearbeitest du nie in der Vorlage, sondern immer im fertigen Projekt:
 1. Erzeuge ein neues Projekt aus der InHouse-Vorlage
    (siehe [Projektvorlagen importieren und nutzen](/posts/07-kicad-projektvorlagen/)).
 2. Öffne in diesem Projekt den Leiterplatteneditor (PCB Editor).
-3. Öffne **Board Setup** (Platine/Board einrichten).
-4. Passe die Werte in den passenden Bereichen an: **Constraints**
-   (Randbedingungen), **Design Rules** (Designregeln), **Net Classes**
-   (Netzklassen), **Track Widths** (Leiterbahnbreiten), **Via Dimensions**
-   (Via-Abmessungen).
+3. Öffne die **Platinenkonfiguration** (Board Setup).
+4. Passe die Werte in den passenden Bereichen an: **Einschränkungen**
+   (Constraints), **Designregeln** (Design Rules), **Netzklassen**
+   (Net Classes), **Leiterbahnbreiten** (Track Widths), **Via-Abmessungen**
+   (Via Dimensions).
 5. Speichere – die neuen Werte landen in der Projektdatei deines Projekts,
    nicht in der installierten Vorlage.
 
@@ -93,13 +94,13 @@ Projekt wirken nie auf die Vorlage zurück – und eine später aktualisierte
 Vorlage verändert keine bestehenden Projekte, sondern nur neue.
 :::
 
-## Design Rule Editor und Projektvorgaben sind nicht dasselbe
+## Designregel-Editor und Projektvorgaben sind nicht dasselbe
 
 Das ist die eigentliche Stolperstelle, und sie ist leicht zu übersehen:
 
 - Die `design_settings` in `InHouse.kicad_pro` sind **Standardwerte**, die KiCad
   beim Anlegen eines neuen Boards aus der Vorlage anwendet.
-- Der **Design Rule Editor** beziehungsweise **Board Setup** zeigt die
+- Der **Designregel-Editor** beziehungsweise die **Platinenkonfiguration** zeigt die
   Regeltabelle des konkreten, gerade geöffneten Boards.
 
 Beide beschreiben Regeln, aber an zwei verschiedenen Zeitpunkten: Die Vorlage
@@ -114,8 +115,7 @@ vollkommen leer aussieht.
   leeren Startplatine.
 - Für die Fertigung zählt immer das Projekt, aus dem du die Fertigungsdaten
   exportierst – nicht die Vorlage.
-- Wenn dir eine Regel falsch erscheint, prüfe sie im Projekt über **Board
-  Setup** oder über den DRC-Lauf (Design Rules Checker). Die Vorlagenplatine ist
+- Wenn dir eine Regel falsch erscheint, prüfe sie im Projekt in der **Platinenkonfiguration** oder mit dem DRC (Designregeln überprüfen). Die Vorlagenplatine ist
   dafür die falsche Stelle.
 
 ::: callout-warning

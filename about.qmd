@@ -5,7 +5,7 @@ title: "Über diesen Blog"
 Herzlich willkommen! Dieser Blog beschäftigt sich mit **KiCad**, der
 freien Open-Source-Suite für Elektronikdesign.  
 
-Im speziellen wird auf die Verwendung von KiCAD an der HTL Anichstraße Innsbruck eingegangen.   
+Im Speziellen wird auf die Verwendung von KiCad an der HTL Anichstraße Innsbruck eingegangen.   
 
 Neue Themen und Verbesserungsvorschläge können gerne als issue auf GitHub eingereicht werden. Wir freuen uns über Feedback und Anregungen!  
 https://github.com/alfred-hermes-bot/kicad-blog/issues

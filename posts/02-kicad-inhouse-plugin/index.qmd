@@ -29,7 +29,7 @@ Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse 
 
 5. Wähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht. Achte darauf, das Plugin in der **jeweils aktuellen Version** zu installieren – den Download der neuesten Version findest du immer unter [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661).
 
-![htl-inhouse-3.1.zip auswählen](images/13-plugin-zip.png)
+![htl-inhouse zip in der aktuellen Version auswählen](images/13-plugin-zip.png)
 
 6. Die PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf **Installieren (Install)**, falls ein Bestätigungsdialog angezeigt wird.
 7. Prüfe im Reiter **Installiert (Installed)**, dass *HTL InHouse* erscheint, und schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) danach.
@@ -52,7 +52,7 @@ Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse 
 ::: callout-important
 ## Empfohlen für Einsteiger: Standard-Bibliotheken deaktivieren
 
-KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog **Symbol wählen (Choose Symbol)** dadurch hunderte ähnliche Bauteile – und verlierst leicht den Überblick. **Deaktiviere die KiCad-Standard-Bibliotheken und arbeitete ausschließlich mit der InHouse-Bibliothek.** Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
+KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog **Symbol wählen (Choose Symbol)** dadurch hunderte ähnliche Bauteile – und verlierst leicht den Überblick. **Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der InHouse-Bibliothek.** Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
 
 - Symbol-Bibliotheken deaktivieren
 
@@ -64,13 +64,13 @@ KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstall
 - Footprint-Bibliotheken deaktivieren
 
 1. Öffne den Leiterplatteneditor (PCB Editor).
-2. Wähle **Einstellungen (Preferences) → Footprint-Bibliotheken verwalten (Manage Footprint Libraries)**.
+2. Wähle **Einstellungen (Preferences) → Footprintbibliotheken verwalten (Manage Footprint Libraries)**.
 3. Entferne in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer der InHouse-Footprint-Bibliothek (InHouse Footprint Library)**.
 4. Bestätige mit **OK**.
 
 Im Dialog **Symbol wählen (Choose Symbol)** bzw. **Footprint wählen (Choose Footprint)** erscheinen danach nur noch die InHouse-Bauteile – übersichtlich und einheitlich.
 
-**Keine Sorge:** Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte **Aktiv (Active)** erneut, bringt du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren.
+**Keine Sorge:** Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte **Aktiv (Active)** erneut, bringst du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren.
 :::
 
 ## InHouse-Vorlage testen
@@ -89,9 +89,9 @@ Im Dialog **Symbol wählen (Choose Symbol)** bzw. **Footprint wählen (Choose Fo
 
 ![Neuer Projektordner unter Dokumente > KiCad > Projekte anlegen](images/17-projekt-speichern.png)
 
-Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in einem Projekt – beide öffnest du direkt aus dem Projektmanager.
+Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in einem Projekt – beide öffnest du direkt aus der Projektverwaltung.
 
-![Projektmanager mit frisch angelegtem Projekt](images/18-projekt-angelegt.png)
+![Projektverwaltung mit frisch angelegtem Projekt](images/18-projekt-angelegt.png)
 
 6. Doppelklicke die Datei `.kicad_sch` im Projektdateien-Baum (oder klicke auf **Schaltplaneditor (Schematic Editor)**) – schon bist du im Schaltplan, inklusive HTL-Zeichnungsblatt.
 
@@ -134,4 +134,4 @@ Die App ist auch für die Bibliotheken aus dem Beitrag [KiCad: Eigene Bibliothek
 
 ## InHouse-Plug-in aktualisieren
 
-Lade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…)**. Wähle die ZIP-Datei unausgepackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu.
+Lade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…)**. Wähle die ZIP-Datei unentpackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu.

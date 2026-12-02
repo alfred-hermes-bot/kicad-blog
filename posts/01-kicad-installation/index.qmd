@@ -114,25 +114,25 @@ Danach lädt KiCad die Pakete – die Fortschrittsanzeige läuft unten
 rechts (z. B. *Lade Footprint-Bibliotheken*). Warten, bis das fertig
 ist, bevor du weiterarbeitest.
 
-![KiCad-Projektmanager beim Laden der Footprint-Bibliotheken](images/10-pakete-laden.png)
+![KiCad-Projektverwaltung beim Laden der Footprint-Bibliotheken](images/10-pakete-laden.png)
 
 ## Schritt 6: Projekt anlegen
 
 1. Starte **KiCad** (Windows: Startmenü; macOS: Programme; Linux: `kicad &`).
-2. Der Projektmanager begrüßt dich – ohne Login, ohne
+2. Die Projektverwaltung begrüßt dich – ohne Login, ohne
    Aktivierung, direkt einsatzbereit.
 3. **Datei → Neues Projekt…**, Name vergeben (z. B. `blinkende-led`),
    Speicherort wählen.
 4. Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in
-   einem Projekt – beide öffnest du direkt aus dem Projektmanager.
+   einem Projekt – beide öffnest du direkt aus der Projektverwaltung.
 
-![Projektmanager mit frisch angelegtem Projekt](images/04-projekt-angelegt.png)
+![Projektverwaltung mit frisch angelegtem Projekt](images/04-projekt-angelegt.png)
 
 ::: callout-tip
 ## An der Schule: InHouse-Vorlage
 
 Statt eines leeren Projekts arbeiten wir an der Schule mit dem
-**InHouse-Plugin** samt Projektvorlage. Wie du das Plugin installierst
+**InHouse-Plug-in** samt Projektvorlage. Wie du das Plug-in installierst
 und dein erstes Projekt mit der InHouse-Vorlage anlegst, erfährst du im
 Beitrag [KiCad: InHouse-Plug-in installieren](../02-kicad-inhouse-plugin/).
 :::

@@ -48,9 +48,9 @@ Danach kommt der Dateidialog **„Neuer Projektordner“**. Gib als Namen `ETI_N
 
 ![Dateidialog „Neuer Projektordner“ mit dem Namen ETI_Nachtlicht.](images/k02_neues_projekt.png)
 
-KiCad legt jetzt drei Dateien an: das Projekt (`.kicad_pro`), den Schaltplan (`.kicad_sch`) und die Leiterplatte (`.kicad_pcb`). Im Projektmanager links siehst du sie, rechts startest du die einzelnen Werkzeuge.
+KiCad legt jetzt drei Dateien an: das Projekt (`.kicad_pro`), den Schaltplan (`.kicad_sch`) und die Leiterplatte (`.kicad_pcb`). In der Projektverwaltung links siehst du sie, rechts startest du die einzelnen Werkzeuge.
 
-![Der KiCad-Projektmanager mit dem Projekt ETI_Nachtlicht und den Projektdateien.](images/k01_projektmanager.png)
+![Die KiCad-Projektverwaltung mit dem Projekt ETI_Nachtlicht und den Projektdateien.](images/k01_projektmanager.png)
 
 ::: {.callout-tip}
 ## Alle Bauteile aus dem Plug-in
@@ -59,9 +59,9 @@ Alle Bauteile dieses Projekts – einschließlich USB-Platinenstecker und Fotowi
 
 ## Schritt 2: Schaltplaneditor öffnen
 
-Klicke im Projektmanager auf **Schaltplaneditor**. Du siehst ein leeres A4-Blatt mit Schriftfeld rechts unten. Rechts ist die Werkzeugleiste zum Zeichnen, links die Anzeigeoptionen.
+Klicke in der Projektverwaltung auf **Schaltplaneditor**. Du siehst ein leeres A4-Blatt mit Schriftfeld rechts unten. Rechts ist die Werkzeugleiste zum Zeichnen, links die Anzeigeoptionen.
 
-![Leerer Schaltplan mit dem HTL-Schriftfeld aus der Vorlage. Titel, Revision und Datum füllst du über **Datei → Seiteneinstellungen** aus.](images/k03_schaltplan_leer.png)
+![Leerer Schaltplan mit dem HTL-Schriftfeld aus der Vorlage. Titel, Revision und Datum füllst du über **Datei → Seite einrichten** aus.](images/k03_schaltplan_leer.png)
 
 ## Schritt 3: Symbole hinzufügen
 
@@ -92,7 +92,7 @@ Ordne die Symbole so an, dass der Strom von **oben (+5 V) nach unten (GND)** fli
 
 ## Schritt 5: Verdrahten
 
-Drücke <kbd>W</kbd> (Leitung zeichnen) oder wähle rechts das Werkzeug mit der grünen Linie. Klicke auf das Pin-Ende (kleiner Kreis), auf jeden Knick und zum Schluss auf das Ziel-Pin. Ein Doppelklick oder <kbd>Esc</kbd> beendet die Leitung.
+Drücke <kbd>W</kbd> (Elektrische Verbindung zeichnen) oder wähle rechts das Werkzeug mit der grünen Linie. Klicke auf das Pin-Ende (kleiner Kreis), auf jeden Knick und zum Schluss auf das Ziel-Pin. Ein Doppelklick oder <kbd>Esc</kbd> beendet die Leitung.
 
 ![Die Leitung von J1 Pin 1 (VBUS) wird gerade zu +5V gezogen. Die blaue Linie hängt noch am Mauszeiger.](images/k09_draht_zeichnen.png)
 
@@ -104,9 +104,9 @@ Die Pins D− und D+ des USB-Steckers bleiben frei. Damit der Elektrische-Regeln
 
 ## Schritt 6: Netze beschriften
 
-Gib wichtigen Leitungen einen Namen: Drücke <kbd>L</kbd> (Label), tippe den Namen und setze das Label auf die Leitung. Wir nennen die Netze `BASIS`, `KOLLEKTOR` und `LED_K`. Diese Namen tauchen später im Leiterplatteneditor wieder auf und helfen beim Routen und Messen.
+Gib wichtigen Leitungen einen Namen: Drücke <kbd>L</kbd> (Netzbezeichner), tippe den Namen und setze den Netzbezeichner auf die Leitung. Wir nennen die Netze `BASIS`, `KOLLEKTOR` und `LED_K`. Diese Namen tauchen später im Leiterplatteneditor wieder auf und helfen beim Routen und Messen.
 
-![Schaltplan mit Netzlabels BASIS, KOLLEKTOR und LED_K.](images/k10_labels.png)
+![Schaltplan mit den Netzbezeichnern BASIS, KOLLEKTOR und LED_K.](images/k10_labels.png)
 
 ## Schritt 7: Werte und Eigenschaften eintragen
 
@@ -193,7 +193,7 @@ Die Durchsteck-Footprints haben ihre Pads auf **beiden** Seiten. Oben sind sie a
 
 ## Schritt 1: Leiterplatteneditor öffnen
 
-Klicke im Projektmanager auf **Leiterplatteneditor**. Am Anfang ist nur der schwarze Arbeitsbereich zu sehen. Rechts ist die **Lagenliste**: Hier wählst du, auf welcher Lage du zeichnest (F.Cu = Kupfer oben, B.Cu = Kupfer unten, Edge.Cuts = Platinenumriss).
+Klicke in der Projektverwaltung auf **Leiterplatteneditor**. Am Anfang ist nur der schwarze Arbeitsbereich zu sehen. Rechts ist die **Lagenliste**: Hier wählst du, auf welcher Lage du zeichnest (F.Cu = Kupfer oben, B.Cu = Kupfer unten, Edge.Cuts = Platinenumriss).
 
 ![Leiterplatteneditor mit nur dem Platinenumriss 12 × 48 mm (Lage Edge.Cuts).](images/k16_pcb_leer.png)
 
@@ -324,7 +324,7 @@ Für das Inhouse-Druck-Programm reicht die Datei `.kicad_pcb` direkt. Für Fräs
 
 ![Bohrdateien erzeugen: Excellon, Millimeter. Unten bei „Meldungen“ steht nach „Erstellen“ „Fertig.“](images/k31_bohrdateien.png)
 
-**Kontrolle im Gerber-Betrachter:** Öffne die erzeugten Dateien im **Gerber-Betrachter** aus dem Projektmanager. So siehst du genau, was die Maschine oder der Hersteller bekommt.
+**Kontrolle im Gerber-Betrachter:** Öffne die erzeugten Dateien im **Gerber-Betrachter** aus der Projektverwaltung. So siehst du genau, was die Maschine oder der Hersteller bekommt.
 
 ![Gerber-Betrachter mit F.Cu, B.Cu, Umriss und Bohrdateien aus dem Ordner `gerber/`.](images/k32_gerbview.png)
 

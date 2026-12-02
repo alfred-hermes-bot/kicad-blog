@@ -41,7 +41,7 @@ mit allen Einstellungen, die jemand einmal vorbereitet hat:
 | Vorlagen-Inhalt | Was es dir erspart |
 |-----------------|--------------------|
 | **Titelblock** mit Name, Klasse, Datum | Ausfüllen bei **Seite einrichten** |
-| **Platine/Board einrichten**: Lagenaufbau, Netzklassen, Designregeln | Regeln pro Projekt neu setzen |
+| **Platinenkonfiguration** (Board Setup): Lagenaufbau, Netzklassen, Designregeln | Regeln pro Projekt neu setzen |
 | **Verknüpfte Bibliothekstabelle** mit eigenen Bibliotheken | Bibliotheken suchen und eintragen |
 | **Zusatzdateien** (Stücklisten-Vorlage, Abgabe-Hinweise) | Dateien manuell kopieren |
 
@@ -61,7 +61,7 @@ Desktop.
 KiCad zeigt Vorlagen nur an, wenn sie an einem festen Ort liegen. Wo der
 ist, siehst du in KiCad selbst:
 
-1. Starte **KiCad** (den Projektmanager, nicht einen Editor)
+1. Starte **KiCad** (die Projektverwaltung, nicht einen Editor)
 2. Gehe zu **Einstellungen → Pfade konfigurieren**
 3. Suche die Zeile **`KICAD_USER_TEMPLATE_DIR`** – dahinter steht dein
    persönlicher Vorlagen-Ordner
@@ -138,9 +138,9 @@ Bevor du loslegst, kontrolliere, ob alles angekommen ist:
 
 - **Schaltplan:** Ist der Titelblock vorbelegt (Name, Klasse, Datum)?
   Trage jetzt nur noch deine konkreten Daten ein.
-- **Platine/Board einrichten:** Sind die Netzklassen und Designregeln gesetzt?
-- **Bibliothekstabelle:** Ist die Vorlagen-Bibliothek unter *Project
-  Specific Libraries* verknüpft?
+- **Platinenkonfiguration:** Sind die Netzklassen und Designregeln gesetzt?
+- **Bibliothekstabelle:** Ist die Vorlagen-Bibliothek unter **Projektspezifische Bibliotheken**
+  (*Project Specific Libraries*) verknüpft?
 
 Wenn ja: fertig. Ab jetzt dauert der Projektstart Sekunden statt
 Minuten – und jedes Projekt sieht einheitlich aus.
@@ -148,7 +148,7 @@ Minuten – und jedes Projekt sieht einheitlich aus.
 ::: callout-warning
 ### Häufige Fehler
 - **Vorlage erscheint nicht im Assistenten:** Der Ordner liegt nicht direkt unter `KICAD_USER_TEMPLATE_DIR` (häufiger Fehler: ein Ordner zu tief nach dem Entpacken, z. B. `template/htl-vorlage/htl-vorlage/`), der `meta`-Ordner fehlt, oder KiCad wurde nicht neu gestartet.
-- **Fehlermeldung beim Öffnen des neuen Projekts:** In der Vorlage enthaltene absolute Pfade (z. B. `C:\Users\ersteller\...` in der Bibliothekstabelle) zeigen auf Rechner, die es bei dir nicht gibt. Trage die Pfade unter **Verwalten Bauteilbibliotheken → Projektspezifische Bibliotheken** neu ein.
+- **Fehlermeldung beim Öffnen des neuen Projekts:** In der Vorlage enthaltene absolute Pfade (z. B. `C:\Users\ersteller\...` in der Bibliothekstabelle) zeigen auf Rechner, die es bei dir nicht gibt. Trage die Pfade unter **Symbolbibliotheken verwalten → Projektspezifische Bibliotheken** neu ein.
 - **Komische Reste im neuen Projekt:** Alles außer `meta` wird kopiert – inklusive eventueller Mülldateien aus der Vorlage. Lösche sie im neuen Projekt, sie stören weiter nicht.
 :::
 
