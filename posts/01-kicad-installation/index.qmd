@@ -38,12 +38,20 @@ Bei der Auswahl des Mirrors (Download-Server) ist es egal, welchen du nimmst –
 3. Der Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und
    akzeptiere die **GPLv3-Lizenz** – die du übrigens tatsächlich
    lesen kannst, weil sie keine versteckten Klauseln hat.
-4. **Komponentenauswahl:** Standardmäßig wird alles installiert,
+4. Bei der Frage **"Für wen soll KiCad installiert werden?"** wähle
+   **"Für jeden, der diesen Computer benutzt (alle Benutzer)"** –
+   so ist KiCad für alle Konten auf dem Rechner verfügbar.
+
+![Installationsbereich im Windows-Installer – alle Benutzer wählen](images/05-install-benutzer.png)
+
+5. **Komponentenauswahl:** Standardmäßig wird alles installiert,
    inklusive der offiziellen Bibliotheken und Support-Pakete für
    3D-Modelle. Für Einsteiger: Standard lassen.
    ![Komponentenauswahl im Windows-Installer](images/03-KomponentenAuswahl.png)
-5. Zielordner bestätigen (Standard: `C:\Program Files\KiCad\10.0`),
+6. Zielordner bestätigen (Standard: `C:\Program Files\KiCad\10.0`),
    **Install** klicken, kurzer Warte-Vorgang, **Finish**.
+
+![Fertigstellen des Windows-Installers – KiCad 10.0.8 starten](images/06-install-fertigstellen.png)
 
 ## Schritt 3: macOS
 
@@ -81,17 +89,100 @@ sudo dnf install kicad
 sudo pacman -S kicad
 ```
 
-## Schritt 5: Erster Start – Projekt anlegen
+## Schritt 5: Erster Start – Einrichtungsassistent
 
-1. Starte **KiCad** (Windows: Startmenü; macOS: Programme; Linux: `kicad &`).
-2. Der Projektmanager begrüßt dich – ohne Login, ohne
-   Aktivierung, direkt einsatzbereit.
-3. **Datei → Neues Projekt…**, Name vergeben (z. B. `blinkende-led`),
-   Speicherort wählen.
-4. Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in
-   einem Projekt – beide öffnest du direkt aus dem Projektmanager.
+Beim ersten Start fragt KiCad in einem kleinen Assistenten nach
+Grundeinstellungen – drei Fenster, jeweils mit **Weiter >** durchgehen:
 
-![KiCad-Projektmanager mit frisch angelegtem Projekt](images/04-projektmanager.png)
+1. **Konfiguration:** Hier kannst du *Mit Standardeinstellungen
+   starten* wählen. Für die ersten Projekte völlig ausreichend.
+
+![Einrichtungsassistent – Konfiguration: Mit Standardeinstellungen starten](images/07-erster-start-konfiguration.png)
+
+2. **Bibliotheken:** *Mit integrierten KiCad-Bibliotheken beginnen* –
+   die offiziellen Bibliotheken sind bei der Installation schon dabei.
+
+![Einrichtungsassistent – Bibliotheken: integrierte KiCad-Bibliotheken](images/08-erster-start-bibliotheken.png)
+
+3. **Aktualisierungen & Datenschutz:** Die Voreinstellungen (auf
+   Aktualisierungen prüfen, keine anonyme Datenerfassung) kannst du
+   so lassen – dann **Fertigstellen**.
+
+![Einrichtungsassistent – Aktualisierungen & Datenschutz](images/09-erster-start-updates.png)
+
+Danach lädt KiCad die Pakete – die Fortschrittsanzeige läuft unten
+rechts (z. B. *Lade Footprint-Bibliotheken*). Warten, bis das fertig
+ist, bevor du weiterarbeitest.
+
+![KiCad-Projektmanager beim Laden der Footprint-Bibliotheken](images/10-pakete-laden.png)
+
+## Schritt 6: HTL-InHouse-Plugin installieren
+
+An der Schule arbeiten wir mit einem eigenen Plugin samt
+Projektvorlage ("InHouse"). Die Installation:
+
+1. Lade die Datei **`htl-inhouse-3.1.zip`** (bzw. die aktuellste
+   Version) herunter.
+2. Im Projektmanager: **Werkzeuge → Plugin- und Content-Verwaltung**
+
+![Plugin- und Content-Verwaltung im Werkzeuge-Menü](images/11-plugin-verwaltung.png)
+
+3. Dort auf **Von Datei installieren:** klicken und die
+   heruntergeladene ZIP-Datei auswählen.
+
+![Plugin- und Content-Verwaltung – Von Datei installieren](images/12-plugin-von-datei.png)
+
+![htl-inhouse-3.1.zip auswählen](images/13-plugin-zip.png)
+
+4. Die Installation bestätigen und im Reiter **Installiert** prüfen,
+   dass *HTL InHouse* erscheint. Danach das Fenster schließen.
+
+![Reiter Installiert – HTL InHouse ist installiert](images/14-plugin-installiert.png)
+
+5. KiCad komplett schließen (X rechts oben) und neu starten –
+   erst dann ist die Vorlage verfügbar.
+
+## Schritt 7: Projekt anlegen
+
+1. Im Projektmanager: **Datei → Neues Projekt…**
+
+![Datei-Menü – Neues Projekt](images/15-neues-projekt-menue.png)
+
+2. Im Dialog **Projektvorlagenauswahl** bei **Benutzervorlagen** die
+   Vorlage **InHouse** auswählen (Standard-Vorlage für In-House-Boards
+   an der HTL Anichstrasse, z. B. mit Mindest-Leiterbahnbreite 1 mm)
+   und mit **OK** bestätigen.
+
+![Projektvorlagenauswahl – InHouse-Vorlage wählen](images/16-vorlage-inhouse.png)
+
+3. Als Speicherort **Dokumente > KiCad > Projekte** wählen – legt
+   dort ggf. mit **Neuer Ordner** den Ordner `Projekte` an. Dort
+   gehört dein Projekt hin, dann findest du es später auch wieder.
+4. Den **Dateinamen** für das Projekt eingeben (z. B. `1.Projekt`)
+   und mit **Speichern** ablegen. Das Häkchen *"Ein neues Verzeichnis
+   für das Projekt erstellen"* bleibt gesetzt.
+
+![Neuer Projektordner unter Dokumente > KiCad > Projekte anlegen](images/17-projekt-speichern.png)
+
+Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in
+einem Projekt – beide öffnest du direkt aus dem Projektmanager.
+
+![Projektmanager mit frisch angelegtem Projekt](images/18-projekt-angelegt.png)
+
+5. Doppelklicke die Datei `.kicad_sch` im Projektdateien-Baum (oder
+   klicke auf **Schaltplaneditor**) – schon bist du im Schaltplan,
+   inklusive HTL-Zeichnungsblatt.
+
+![Schaltplaneditor mit InHouse-Zeichnungsblatt](images/19-schaltplaneditor.png)
+
+::: callout-note
+## Leiterplatte geht nicht ohne Projekt
+
+Der **Leiterplatteneditor** lässt sich erst starten, wenn ein Projekt
+geöffnet ist – sonst kommt nur der Hinweis *"Erstellen (oder öffnen)
+Sie ein Projekt, um eine Leiterplatte zu bearbeiten."* Lege also erst
+ein Projekt an (Schritt 7), dann klappt es.
+:::
 
 ::: callout-tip
 ## Tipp: Englisch behalten
@@ -99,7 +190,7 @@ Da die englischen Begriffe in Tutorials und Foren üblich sind, ist es oft einfa
 **Einstellungen → Sprache** wechseln.
 :::
 
-## Schritt 6: Sprachpaket (optional)
+## Schritt 8: Sprachpaket (optional)
 
 Falls KiCad nicht auf Deutsch startet: **Einstellungen → Sprache →
 Deutsch**, anschließend KiCad neu starten. Die Übersetzungen kommen
