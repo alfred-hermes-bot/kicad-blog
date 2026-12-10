@@ -2,85 +2,69 @@
 title: "KiCad: InHouse-Plug-in installieren"
 author: ["Human", "Mistral Vibe (KI Assistent)"]
 order: 2
-date: 2026-11-28T12:00:00
+date: 2026-12-10
 categories: [Anleitung, Plugins, KiCad, PCM]
-description: "Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager)."
+description: "Installiere das InHouse-Paket mit Vorlage, Bauteilen und Plug-in über die Plugin- und Content-Verwaltung (Plugin and Content Manager) aus dem HTL-Repository – ohne ZIP-Datei."
 ---
 
-Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse Components) und der InHouse-Vorlage (InHouse Template) über die Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Die Pakete stammen aus der HTLinn Cloud.
+Das InHouse-Paket (HTL InHouse) enthält die Projektvorlage, die Symbol- und Footprintbibliotheken mit 3D- und SPICE-Modellen sowie ein kleines Plug-in. Es kommt aus einem Repository der HTLinn Cloud: Du trägst dessen Adresse einmal ein, danach installierst und aktualisierst du das Paket direkt in der Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Eine ZIP-Datei musst du dafür nicht mehr herunterladen.
 
 ## Voraussetzungen
 
-- KiCad 10 ist installiert.
-- Du hast die ZIP-Datei des InHouse-Pakets von [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661) heruntergeladen.
-- Die ZIP-Datei wurde nicht entpackt.
+- KiCad 10 ist installiert. Ältere Versionen können das Repository nicht lesen.
+- Du bist im Schulnetz (WLAN oder LAN der HTL Anichstrasse). Von zu Hause nimmst du den Weg am Ende des Beitrags.
 
-## Paket installieren
+## Repository eintragen (einmalig)
 
-**1.** **Lade** die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.
+**1.** **Starte** die KiCad-Projektverwaltung (KiCad Project Manager).
 
-**2.** **Starte** die KiCad-Projektverwaltung (KiCad Project Manager).
-
-**3.** **Öffne** über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)** die PCM.
+**2.** **Öffne** über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)** die PCM – oder drücke **Strg+M**.
 
 ![Plugin- und Content-Verwaltung im Werkzeuge-Menü](images/11-plugin-verwaltung.png)
 
-**4.** **Wähle** oben rechts **Aus Datei installieren (Install from file…)**.
+**3.** **Wähle** oben neben der Repository-Auswahl **Verwalten … (Manage Repositories)**.
 
-![Plugin- und Content-Verwaltung – Aus Datei installieren](images/12-plugin-von-datei.png)
+![Repositorys verwalten mit der eingetragenen URL des HTL-Repositories](images/20-repository-verwalten.png)
 
-**5.** **Wähle** im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht. Achte darauf, das Plugin in der jeweils aktuellen Version zu installieren – den Download der neuesten Version findest du immer unter [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661).
+**4.** **Klicke** **Repository hinzufügen (Add Repository)** und trage als Adresse das HTL-Repository ein:
 
-![htl-inhouse zip in der aktuellen Version auswählen](images/13-plugin-zip.png)
+```text
+https://cloud.htlinn.ac.at/kicadinternal/pcm/repository.json
+```
 
-**6.** **Die** PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf **Installieren (Install)**, falls ein Bestätigungsdialog angezeigt wird.
+Als Namen kannst du `HTL Anichstrasse` verwenden.
 
-**7.** **Prüfe** im Reiter **Installiert (Installed)**, dass *HTL InHouse* erscheint, und schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) danach.
+**5.** **Bestätige** mit **OK** und schließe das Fenster. In der Repository-Auswahl steht jetzt das HTL-Repository – seine Pakete kommen aus der HTLinn Cloud.
 
-![Reiter Installiert – HTL InHouse ist installiert](images/14-plugin-installiert.png)  
+## InHouse-Paket installieren
 
-**8.** **Öffne** den Leiterplatteneditor (PCB Editor) einmalig, damit die Bibliotheken und Vorlagen vollständig initialisiert werden.
+**1.** **Bleibe** in der PCM und wähle in der Repository-Auswahl das HTL-Repository.
 
-   **Wenn du noch kein Projekt hast:** Lege zunächst in der KiCad-Projektverwaltung (KiCad Project Manager) ein neues Projekt an, ganz egal welche Vorlage du verwendest. Es wird nur benötigt, um einmalig den Leiterplatteneditor zu öffnen.
+**2.** **Wähle** die Kategorie **Plugins** und links das Paket **HTL InHouse**. Rechts erscheint die Beschreibung mit Vorlage, Bibliotheken und Modellen.
 
-   Öffne anschließend den Leiterplatteneditor (PCB Editor) über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.
+![Reiter Repository mit dem Paket HTL InHouse und der Schaltfläche Installieren](images/21-repository-inhouse.png)
 
-   **Wenn du bereits ein Projekt hast:** Öffne es in der Projektverwaltung und starte den Leiterplatteneditor über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.
+**3.** **Klicke** beim Paket auf **Installieren (Install)**.
 
-   Schließe den Leiterplatteneditor danach wieder.
+**4.** **Wechsle** auf den Reiter **Ausstehend (Pending)**. Dort steht das Paket als **Installation ausstehend (Install Pending)**.
 
-**9.** **Schließe** alle geöffneten KiCad-Fenster und starte KiCad neu, um die Installation abzuschließen.
+![Reiter Ausstehend mit der Installation ausstehend und der Schaltfläche Änderungen anwenden](images/22-ausstehend-anwenden.png)
 
+**5.** **Klicke** unten **Änderungen anwenden (Apply Pending Changes)**. Die PCM lädt das Paket und installiert es.
 
-::: callout-important
-## Empfohlen für Einsteiger: Standard-Bibliotheken deaktivieren
+**6.** **Prüfe** das Ergebnis: Das Paket bietet jetzt **Deinstallieren (Uninstall)** statt **Installieren** an, und im Reiter **Installiert (Installed)** steht es in der Liste. Schließe die PCM.
 
-KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog **Symbol wählen (Choose Symbol)** dadurch hunderte ähnliche Bauteile – und verlierst leicht den Überblick. Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der InHouse-Bibliothek. Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
+![Plugin- und Content-Verwaltung – HTL InHouse ist installiert](images/14-plugin-installiert.png)
 
-- Symbol-Bibliotheken deaktivieren
+**7.** **Schließe** alle KiCad-Fenster und starte KiCad neu.
 
-**1.** **Öffne** den Schaltplaneditor (Schematic Editor).
+## Vorlage verfügbar machen (einmalig)
 
-**2.** **Wähle** **Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries)**.
+**1.** **Öffne** ein Projekt – ein leeres genügt. Ein Projekt muss es sein, weil der Leiterplatteneditor (PCB Editor) ohne Projekt nicht startet; die Meldung lautet dann *"Erstellen (oder öffnen) Sie ein Projekt, um eine Leiterplatte zu bearbeiten."*
 
-**3.** **Entferne** in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer der InHouse-Symbolbibliothek (InHouse Symbol Library)**.
+**2.** **Starte** den Leiterplatteneditor einmal und schließe ihn wieder. Das mitgelieferte Plug-in verknüpft dabei die InHouse-Vorlage mit deinen Benutzervorlagen (User Templates).
 
-**4.** **Bestätige** mit **OK**.
-
-- Footprint-Bibliotheken deaktivieren
-
-**1.** **Öffne** den Leiterplatteneditor (PCB Editor).
-
-**2.** **Wähle** **Einstellungen (Preferences) → Footprintbibliotheken verwalten (Manage Footprint Libraries)**.
-
-**3.** **Entferne** in der Spalte **Aktiv (Active)** das Häkchen bei **allen Bibliotheken außer der InHouse-Footprint-Bibliothek (InHouse Footprint Library)**.
-
-**4.** **Bestätige** mit **OK**.
-
-Im Dialog **Symbol wählen (Choose Symbol)** bzw. **Footprint wählen (Choose Footprint)** erscheinen danach nur noch die InHouse-Bauteile – übersichtlich und einheitlich.
-
-**Keine Sorge:** Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte **Aktiv (Active)** erneut, bringst du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren.
-:::
+**3.** **Starte** KiCad erneut, damit die Vorlage in der Auswahl erscheint.
 
 ## InHouse-Vorlage testen
 
@@ -110,12 +94,6 @@ Du hast jetzt Schaltplan (`.kicad_sch`) und Board (`.kicad_pcb`) in einem Projek
 
 Die Vorlage enthält die für die InHouse-Fertigung vorbereiteten Projekteinstellungen. Bei einer erfolgreichen Installation erscheint der Vorlageneintrag in der Vorlagenauswahl (Template Chooser).
 
-::: callout-note
-## Leiterplatte geht nicht ohne Projekt
-
-Der **Leiterplatteneditor (PCB Editor)** lässt sich erst starten, wenn ein Projekt geöffnet ist – sonst kommt nur der Hinweis *"Erstellen (oder öffnen) Sie ein Projekt, um eine Leiterplatte zu bearbeiten."* Lege also erst ein Projekt an, z. B. mit der InHouse-Vorlage wie oben beschrieben.
-:::
-
 ## InHouse-Bauteile testen
 
 **1.** **Öffne** ein neues oder bestehendes Projekt.
@@ -124,29 +102,46 @@ Der **Leiterplatteneditor (PCB Editor)** lässt sich erst starten, wenn ein Proj
 
 **3.** **Wähle** die Aktion zum Platzieren eines Symbols (Place Symbol).
 
-**4.** **Öffne** den Dialog **Symbol wählen (Choose Symbol)**.
+**4.** **Öffne** den Dialog **Symbol wählen (Choose Symbol)** und prüfe, ob die Bibliothek `PCM_InHouse_Libary` in der Liste steht.
 
-**5.** **Prüfe,** ob die InHouse-Symbolbibliothek (InHouse Symbol Library) in der Bibliotheksliste verfügbar ist.
-
-Falls du die Footprint-Zuweisung prüfen möchtest, öffne anschließend den Leiterplatteneditor (PCB Editor). Die InHouse-Footprint-Bibliothek (InHouse Footprint Library) sollte ebenfalls in der Bibliotheksverwaltung verfügbar sein.
-
-
-## Hintergrund und Tipps
+Für die Footprints gilt dasselbe im Leiterplatteneditor (PCB Editor): Dort heißt die Bibliothek `PCM_InHouse_Libary_Footprints`.
 
 ::: callout-tip
-### Download vereinfachen: Nextcloud-Desktop-App
+## Nur InHouse-Bauteile anzeigen (optional)
 
-Statt die ZIP-Datei jedes Mal im Browser herunterzuladen, installiere dir einmalig die [Nextcloud-Desktop-App](https://nextcloud.com/install/#install-clients) (Nextcloud Desktop Client) und melde dich mit deinem HTLinn-Konto bei `https://cloud.htlinn.ac.at` an. Die Dateien der HTLinn Cloud werden dann automatisch mit deinem Nextcloud-Ordner synchronisiert – immer auf dem neuesten Stand. Wähle die ZIP-Datei bei der Installation direkt aus diesem Ordner aus, ein separater Browser-Download entfällt.
-
-Die App ist auch für die Bibliotheken aus dem Beitrag [KiCad: Eigene Bibliotheken als Plug-in installieren](../03-kicad-bibliotheken-als-plugin/) nützlich.
+KiCad bringt tausende Standard-Bauteile mit, die sofort aktiv sind – im Dialog **Symbol wählen (Choose Symbol)** verlierst du als Einsteiger leicht den Überblick. Wenn du nur mit den InHouse-Bauteilen arbeiten willst: **Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries)** und in der Spalte **Aktiv (Active)** bei allen Bibliotheken außer `PCM_InHouse_Libary` das Häkchen entfernen; dasselbe im Leiterplatteneditor unter **Footprintbibliotheken verwalten (Manage Footprint Libraries)** für `PCM_InHouse_Libary_Footprints`. Gelöscht wird dabei nichts: Ein Häkchen bringt jede Bibliothek zurück.
 :::
+
+## InHouse-Plug-in aktualisieren
+
+**1.** **Öffne** die PCM (Strg+M) und wähle in der Repository-Auswahl das HTL-Repository.
+
+**2.** **Wähle** das Paket *HTL InHouse*. Ist eine neue Version verfügbar, zeigt die PCM **Aktualisieren (Update)** an – klicke darauf.
+
+**3.** **Klicke** unter **Ausstehend (Pending)** auf **Änderungen anwenden (Apply Pending Changes)** und starte KiCad neu.
+
+Die installierte Version siehst du, wenn du das Paket auswählst; die Versionshistorie steht in der HTLinn Cloud. Deinstallieren geht an derselben Stelle über **Deinstallieren (Uninstall)**.
+
+::: callout-warning
+## Nur im Schulnetz erreichbar
+
+Das Repository liegt in der HTLinn Cloud und antwortet nur im Schulnetz. Von zu Hause aus kannst du es zwar eintragen, es bleibt dann aber leer – dort installierst du das Paket wie unten beschrieben aus der ZIP-Datei.
+:::
+
+## Nicht im Schulnetz: Paket aus ZIP-Datei installieren
+
+**1.** **Lade** die ZIP-Datei des InHouse-Pakets von [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661) herunter und entpacke sie nicht.
+
+**2.** **Öffne** die PCM und wähle unten **Von Datei installieren … (Install from File…)**.
+
+**3.** **Wähle** die heruntergeladene ZIP-Datei aus und klicke beim Paket auf **Installieren (Install)**.
+
+**4.** **Klicke** unter **Ausstehend (Pending)** auf **Änderungen anwenden (Apply Pending Changes)** und starte KiCad neu.
+
+Im Schulnetz brauchst du das nicht: Dort aktualisiert die PCM das Paket selbst. Ein bereits installiertes Paket wird durch die ZIP-Datei genauso ersetzt – eine Deinstallation ist vorher nicht nötig.
 
 ## Nächste Schritte
 
 - Nach der Installation stehen dir die InHouse-Bauteile und die InHouse-Vorlage in allen Projekten zur Verfügung.
-- Die grundlegende Bedienung der PCM wird im Beitrag [KiCad: Plugin- und Content-Verwaltung](../10-kicad-pcm/) erklärt.
-- Die dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag [KiCad: Eigene Bibliotheken als Plug-in installieren](../03-kicad-bibliotheken-als-plugin/) beschrieben.
-
-## InHouse-Plug-in aktualisieren
-
-Lade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…)**. Wähle die ZIP-Datei unentpackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu.
+- Die grundlegende Bedienung der PCM wird im Beitrag [KiCad: Die Plugin- und Content-Verwaltung](/posts/10-kicad-pcm/) erklärt.
+- Die dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag [KiCad: Eigene Bibliotheken als Plug-in installieren](/posts/03-kicad-bibliotheken-als-plugin/) beschrieben.
