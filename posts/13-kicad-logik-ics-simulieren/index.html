@@ -244,7 +244,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="voraussetzungen-und-vorbereitung" class="level2">
 <h2 class="anchored" data-anchor-id="voraussetzungen-und-vorbereitung">Voraussetzungen und Vorbereitung</h2>
 <ul>
-<li>KiCad 10 und das <a href="../../posts/02-kicad-inhouse-plugin/">InHouse-Plug-in</a></li>
+<li>KiCad 10 und das <a href="../../posts/02-kicad-inhouse-plugin/">InHouse-Paket</a></li>
 <li>Grundkenntnisse der Simulation, z. B. aus dem <a href="../../posts/05-kicad-kondensator-simulation/">Beitrag zur Kondensator-Ladung</a> oder der <a href="../../posts/11-kicad-opv-simulation/">OPV-Simulation</a></li>
 <li>Die Symbole <code>74LS00</code>, <code>74LS02</code>, <code>74LS04</code>, <code>74LS14</code> und <code>74LS32</code> aus der Bibliothek <strong>PCM_InHouse_Libary</strong>; sie bringen ihre <code>Sim.*</code>-Felder gleich mit</li>
 <li>Ein aktuelles Plug-in (die IEC-Symbole mit Versorgungspins kamen mit dem Symbol-Update); ältere Stände zeigen US-Gatterschaltzeichen und eine separate Versorgungseinheit</li>
@@ -588,7 +588,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Mit einer <strong>älteren</strong> Installation des InHouse-Plug-ins können zwei Modell-Eigenheiten auftreten, die inzwischen behoben sind:</p>
+<p>Mit einer <strong>älteren</strong> Installation des InHouse-Pakets können zwei Modell-Eigenheiten auftreten, die inzwischen behoben sind:</p>
 <ul>
 <li>Die Gattermodelle verwendeten in den B-Quellen die Funktion <code>if(...)</code>. KiCads mitgelieferte ngspice-Version kennt sie nicht (<em>no such function ‘if’</em>) – die Modelle laden dann gar nicht erst.</li>
 <li>Das ursprüngliche 74LS14-Modell arbeitete mit einer rein algebraischen Mitkopplung und brach mit <em>Timestep too small</em> ab.</li>
