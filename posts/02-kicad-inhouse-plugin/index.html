@@ -8,8 +8,8 @@
 
 <meta name="author" content="Human">
 <meta name="author" content="Mistral Vibe (KI Assistent)">
-<meta name="dcterms.date" content="2026-11-28">
-<meta name="description" content="Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager).">
+<meta name="dcterms.date" content="2026-12-10">
+<meta name="description" content="Installiere das InHouse-Paket mit Vorlage, Bauteilen und Plug-in über die Plugin- und Content-Verwaltung (Plugin and Content Manager) aus dem HTL-Repository – ohne ZIP-Datei.">
 
 <title>KiCad: InHouse-Plug-in installieren – KiCad Blog</title>
 <style>
@@ -81,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="../../styles.css">
 <meta property="og:title" content="KiCad: InHouse-Plug-in installieren – KiCad Blog">
-<meta property="og:description" content="Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager).">
+<meta property="og:description" content="Installiere das InHouse-Paket mit Vorlage, Bauteilen und Plug-in über die Plugin- und Content-Verwaltung (Plugin and Content Manager) aus dem HTL-Repository – ohne ZIP-Datei.">
 <meta property="og:image" content="https://alfred-hermes-bot.github.io/kicad-blog/posts/02-kicad-inhouse-plugin/images/11-plugin-verwaltung.png">
 <meta property="og:site_name" content="KiCad Blog">
 <meta property="og:image:height" content="802">
@@ -130,12 +130,14 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#voraussetzungen" id="toc-voraussetzungen" class="nav-link active" data-scroll-target="#voraussetzungen">Voraussetzungen</a></li>
-  <li><a href="#paket-installieren" id="toc-paket-installieren" class="nav-link" data-scroll-target="#paket-installieren">Paket installieren</a></li>
+  <li><a href="#repository-eintragen-einmalig" id="toc-repository-eintragen-einmalig" class="nav-link" data-scroll-target="#repository-eintragen-einmalig">Repository eintragen (einmalig)</a></li>
+  <li><a href="#inhouse-paket-installieren" id="toc-inhouse-paket-installieren" class="nav-link" data-scroll-target="#inhouse-paket-installieren">InHouse-Paket installieren</a></li>
+  <li><a href="#vorlage-verfügbar-machen-einmalig" id="toc-vorlage-verfügbar-machen-einmalig" class="nav-link" data-scroll-target="#vorlage-verfügbar-machen-einmalig">Vorlage verfügbar machen (einmalig)</a></li>
   <li><a href="#inhouse-vorlage-testen" id="toc-inhouse-vorlage-testen" class="nav-link" data-scroll-target="#inhouse-vorlage-testen">InHouse-Vorlage testen</a></li>
   <li><a href="#inhouse-bauteile-testen" id="toc-inhouse-bauteile-testen" class="nav-link" data-scroll-target="#inhouse-bauteile-testen">InHouse-Bauteile testen</a></li>
-  <li><a href="#hintergrund-und-tipps" id="toc-hintergrund-und-tipps" class="nav-link" data-scroll-target="#hintergrund-und-tipps">Hintergrund und Tipps</a></li>
-  <li><a href="#nächste-schritte" id="toc-nächste-schritte" class="nav-link" data-scroll-target="#nächste-schritte">Nächste Schritte</a></li>
   <li><a href="#inhouse-plug-in-aktualisieren" id="toc-inhouse-plug-in-aktualisieren" class="nav-link" data-scroll-target="#inhouse-plug-in-aktualisieren">InHouse-Plug-in aktualisieren</a></li>
+  <li><a href="#nicht-im-schulnetz-paket-aus-zip-datei-installieren" id="toc-nicht-im-schulnetz-paket-aus-zip-datei-installieren" class="nav-link" data-scroll-target="#nicht-im-schulnetz-paket-aus-zip-datei-installieren">Nicht im Schulnetz: Paket aus ZIP-Datei installieren</a></li>
+  <li><a href="#nächste-schritte" id="toc-nächste-schritte" class="nav-link" data-scroll-target="#nächste-schritte">Nächste Schritte</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/edit/main/posts/02-kicad-inhouse-plugin/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/blob/main/posts/02-kicad-inhouse-plugin/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -155,7 +157,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (Components) und Vorlagen (Templates) über die Plugin- und Content-Verwaltung (Plugin and Content Manager).
+    Installiere das InHouse-Paket mit Vorlage, Bauteilen und Plug-in über die Plugin- und Content-Verwaltung (Plugin and Content Manager) aus dem HTL-Repository – ohne ZIP-Datei.
   </div>
 </div>
 
@@ -173,7 +175,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 28, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -185,123 +187,89 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Installiere das InHouse-Plug-in (InHouse Plug-in) mit seinen Bauteilen (InHouse Components) und der InHouse-Vorlage (InHouse Template) über die Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Die Pakete stammen aus der HTLinn Cloud.</p>
+<p>Das InHouse-Paket (HTL InHouse) enthält die Projektvorlage, die Symbol- und Footprintbibliotheken mit 3D- und SPICE-Modellen sowie ein kleines Plug-in. Es kommt aus einem Repository der HTLinn Cloud: Du trägst dessen Adresse einmal ein, danach installierst und aktualisierst du das Paket direkt in der Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Eine ZIP-Datei musst du dafür nicht mehr herunterladen.</p>
 <section id="voraussetzungen" class="level2">
 <h2 class="anchored" data-anchor-id="voraussetzungen">Voraussetzungen</h2>
 <ul>
-<li>KiCad 10 ist installiert.</li>
-<li>Du hast die ZIP-Datei des InHouse-Pakets von <a href="https://cloud.htlinn.ac.at/f/3704661">HTLinn Cloud</a> heruntergeladen.</li>
-<li>Die ZIP-Datei wurde nicht entpackt.</li>
+<li>KiCad 10 ist installiert. Ältere Versionen können das Repository nicht lesen.</li>
+<li>Du bist im Schulnetz (WLAN oder LAN der HTL Anichstrasse). Von zu Hause nimmst du den Weg am Ende des Beitrags.</li>
 </ul>
 </section>
-<section id="paket-installieren" class="level2">
-<h2 class="anchored" data-anchor-id="paket-installieren">Paket installieren</h2>
-<ol type="1">
-<li>Lade die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.</li>
-<li>Starte die KiCad-Projektverwaltung (KiCad Project Manager).</li>
-<li>Öffne über <strong>Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)</strong> die PCM.</li>
-</ol>
+<section id="repository-eintragen-einmalig" class="level2">
+<h2 class="anchored" data-anchor-id="repository-eintragen-einmalig">Repository eintragen (einmalig)</h2>
+<p><strong>1.</strong> <strong>Starte</strong> die KiCad-Projektverwaltung (KiCad Project Manager).</p>
+<p><strong>2.</strong> <strong>Öffne</strong> über <strong>Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)</strong> die PCM – oder drücke <strong>Strg+M</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/11-plugin-verwaltung.png" class="img-fluid figure-img"></p>
 <figcaption>Plugin- und Content-Verwaltung im Werkzeuge-Menü</figcaption>
 </figure>
 </div>
-<ol start="4" type="1">
-<li>Wähle oben rechts <strong>Aus Datei installieren (Install from file…)</strong>.</li>
-</ol>
+<p><strong>3.</strong> <strong>Wähle</strong> oben neben der Repository-Auswahl <strong>Verwalten … (Manage Repositories)</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/12-plugin-von-datei.png" class="img-fluid figure-img"></p>
-<figcaption>Plugin- und Content-Verwaltung – Aus Datei installieren</figcaption>
+<p><img src="images/20-repository-verwalten.png" class="img-fluid figure-img"></p>
+<figcaption>Repositorys verwalten mit der eingetragenen URL des HTL-Repositories</figcaption>
 </figure>
 </div>
-<ol start="5" type="1">
-<li>Wähle im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht. Achte darauf, das Plugin in der <strong>jeweils aktuellen Version</strong> zu installieren – den Download der neuesten Version findest du immer unter <a href="https://cloud.htlinn.ac.at/f/3704661">HTLinn Cloud</a>.</li>
-</ol>
+<p><strong>4.</strong> <strong>Klicke</strong> <strong>Repository hinzufügen (Add Repository)</strong> und trage als Adresse das HTL-Repository ein:</p>
+<pre class="text"><code>https://cloud.htlinn.ac.at/kicadinternal/pcm/repository.json</code></pre>
+<p>Als Namen kannst du <code>HTL Anichstrasse</code> verwenden.</p>
+<p><strong>5.</strong> <strong>Bestätige</strong> mit <strong>OK</strong> und schließe das Fenster. In der Repository-Auswahl steht jetzt das HTL-Repository – seine Pakete kommen aus der HTLinn Cloud.</p>
+</section>
+<section id="inhouse-paket-installieren" class="level2">
+<h2 class="anchored" data-anchor-id="inhouse-paket-installieren">InHouse-Paket installieren</h2>
+<p><strong>1.</strong> <strong>Bleibe</strong> in der PCM und wähle in der Repository-Auswahl das HTL-Repository.</p>
+<p><strong>2.</strong> <strong>Wähle</strong> die Kategorie <strong>Plugins</strong> und links das Paket <strong>HTL InHouse</strong>. Rechts erscheint die Beschreibung mit Vorlage, Bibliotheken und Modellen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/13-plugin-zip.png" class="img-fluid figure-img"></p>
-<figcaption>htl-inhouse zip in der aktuellen Version auswählen</figcaption>
+<p><img src="images/21-repository-inhouse.png" class="img-fluid figure-img"></p>
+<figcaption>Reiter Repository mit dem Paket HTL InHouse und der Schaltfläche Installieren</figcaption>
 </figure>
 </div>
-<ol start="6" type="1">
-<li>Die PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf <strong>Installieren (Install)</strong>, falls ein Bestätigungsdialog angezeigt wird.</li>
-<li>Prüfe im Reiter <strong>Installiert (Installed)</strong>, dass <em>HTL InHouse</em> erscheint, und schließe das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) danach.</li>
-</ol>
+<p><strong>3.</strong> <strong>Klicke</strong> beim Paket auf <strong>Installieren (Install)</strong>.</p>
+<p><strong>4.</strong> <strong>Wechsle</strong> auf den Reiter <strong>Ausstehend (Pending)</strong>. Dort steht das Paket als <strong>Installation ausstehend (Install Pending)</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/22-ausstehend-anwenden.png" class="img-fluid figure-img"></p>
+<figcaption>Reiter Ausstehend mit der Installation ausstehend und der Schaltfläche Änderungen anwenden</figcaption>
+</figure>
+</div>
+<p><strong>5.</strong> <strong>Klicke</strong> unten <strong>Änderungen anwenden (Apply Pending Changes)</strong>. Die PCM lädt das Paket und installiert es.</p>
+<p><strong>6.</strong> <strong>Prüfe</strong> das Ergebnis: Das Paket bietet jetzt <strong>Deinstallieren (Uninstall)</strong> statt <strong>Installieren</strong> an, und im Reiter <strong>Installiert (Installed)</strong> steht es in der Liste. Schließe die PCM.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/14-plugin-installiert.png" class="img-fluid figure-img"></p>
-<figcaption>Reiter Installiert – HTL InHouse ist installiert</figcaption>
+<figcaption>Plugin- und Content-Verwaltung – HTL InHouse ist installiert</figcaption>
 </figure>
 </div>
-<ol start="8" type="1">
-<li><p>Öffne den Leiterplatteneditor (PCB Editor) einmalig, damit die Bibliotheken und Vorlagen vollständig initialisiert werden.</p>
-<p><strong>Wenn du noch kein Projekt hast:</strong> Lege zunächst in der KiCad-Projektverwaltung (KiCad Project Manager) ein neues Projekt an, ganz egal welche Vorlage du verwendest. Es wird nur benötigt, um einmalig den Leiterplatteneditor zu öffnen.</p>
-<p>Öffne anschließend den Leiterplatteneditor (PCB Editor) über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.</p>
-<p><strong>Wenn du bereits ein Projekt hast:</strong> Öffne es in der Projektverwaltung und starte den Leiterplatteneditor über das Projektfenster bzw. den entsprechenden Eintrag in der Werkzeugleiste.</p>
-<p>Schließe den Leiterplatteneditor danach wieder.</p></li>
-<li><p>Schließe alle geöffneten KiCad-Fenster und starte KiCad neu, um die Installation abzuschließen.</p></li>
-</ol>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Empfohlen für Einsteiger: Standard-Bibliotheken deaktivieren
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog <strong>Symbol wählen (Choose Symbol)</strong> dadurch hunderte ähnliche Bauteile – und verlierst leicht den Überblick. <strong>Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der InHouse-Bibliothek.</strong> Diese Einstellung ist besonders für Einsteiger dringend empfohlen.</p>
-<ul>
-<li>Symbol-Bibliotheken deaktivieren</li>
-</ul>
-<ol type="1">
-<li>Öffne den Schaltplaneditor (Schematic Editor).</li>
-<li>Wähle <strong>Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries)</strong>.</li>
-<li>Entferne in der Spalte <strong>Aktiv (Active)</strong> das Häkchen bei <strong>allen Bibliotheken außer der InHouse-Symbolbibliothek (InHouse Symbol Library)</strong>.</li>
-<li>Bestätige mit <strong>OK</strong>.</li>
-</ol>
-<ul>
-<li>Footprint-Bibliotheken deaktivieren</li>
-</ul>
-<ol type="1">
-<li>Öffne den Leiterplatteneditor (PCB Editor).</li>
-<li>Wähle <strong>Einstellungen (Preferences) → Footprintbibliotheken verwalten (Manage Footprint Libraries)</strong>.</li>
-<li>Entferne in der Spalte <strong>Aktiv (Active)</strong> das Häkchen bei <strong>allen Bibliotheken außer der InHouse-Footprint-Bibliothek (InHouse Footprint Library)</strong>.</li>
-<li>Bestätige mit <strong>OK</strong>.</li>
-</ol>
-<p>Im Dialog <strong>Symbol wählen (Choose Symbol)</strong> bzw. <strong>Footprint wählen (Choose Footprint)</strong> erscheinen danach nur noch die InHouse-Bauteile – übersichtlich und einheitlich.</p>
-<p><strong>Keine Sorge:</strong> Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte <strong>Aktiv (Active)</strong> erneut, bringst du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren.</p>
-</div>
-</div>
+<p><strong>7.</strong> <strong>Schließe</strong> alle KiCad-Fenster und starte KiCad neu.</p>
+</section>
+<section id="vorlage-verfügbar-machen-einmalig" class="level2">
+<h2 class="anchored" data-anchor-id="vorlage-verfügbar-machen-einmalig">Vorlage verfügbar machen (einmalig)</h2>
+<p><strong>1.</strong> <strong>Öffne</strong> ein Projekt – ein leeres genügt. Ein Projekt muss es sein, weil der Leiterplatteneditor (PCB Editor) ohne Projekt nicht startet; die Meldung lautet dann <em>“Erstellen (oder öffnen) Sie ein Projekt, um eine Leiterplatte zu bearbeiten.”</em></p>
+<p><strong>2.</strong> <strong>Starte</strong> den Leiterplatteneditor einmal und schließe ihn wieder. Das mitgelieferte Plug-in verknüpft dabei die InHouse-Vorlage mit deinen Benutzervorlagen (User Templates).</p>
+<p><strong>3.</strong> <strong>Starte</strong> KiCad erneut, damit die Vorlage in der Auswahl erscheint.</p>
 </section>
 <section id="inhouse-vorlage-testen" class="level2">
 <h2 class="anchored" data-anchor-id="inhouse-vorlage-testen">InHouse-Vorlage testen</h2>
-<ol type="1">
-<li>Öffne die KiCad-Projektverwaltung (KiCad Project Manager).</li>
-<li>Wähle <strong>Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)</strong>.</li>
-</ol>
+<p><strong>1.</strong> <strong>Öffne</strong> die KiCad-Projektverwaltung (KiCad Project Manager).</p>
+<p><strong>2.</strong> <strong>Wähle</strong> <strong>Datei (File) → Neues Projekt aus einer Vorlage… (New Project from Template…)</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/15-neues-projekt-menue.png" class="img-fluid figure-img"></p>
 <figcaption>Datei-Menü – Neues Projekt</figcaption>
 </figure>
 </div>
-<ol start="3" type="1">
-<li>Im Dialog <strong>Projektvorlagenauswahl (Template Chooser)</strong> wähle bei <strong>Benutzervorlagen (User Templates)</strong> die Vorlage <strong>InHouse</strong> aus – die Standard-Vorlage für In-House-Boards an der HTL Anichstrasse, z. B. mit Mindest-Leiterbahnbreite 1 mm – und bestätige mit <strong>OK</strong>.</li>
-</ol>
+<p><strong>3.</strong> <strong>Im</strong> Dialog <strong>Projektvorlagenauswahl (Template Chooser)</strong> wähle bei <strong>Benutzervorlagen (User Templates)</strong> die Vorlage InHouse aus – die Standard-Vorlage für In-House-Boards an der HTL Anichstrasse, z. B. mit Mindest-Leiterbahnbreite 1 mm – und bestätige mit <strong>OK</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/16-vorlage-inhouse.png" class="img-fluid figure-img"></p>
 <figcaption>Projektvorlagenauswahl – InHouse-Vorlage wählen</figcaption>
 </figure>
 </div>
-<ol start="4" type="1">
-<li>Wähle als Speicherort <strong>Dokumente &gt; KiCad &gt; Projekte</strong> – lege dort ggf. mit <strong>Neuer Ordner (New Folder)</strong> den Ordner <code>Projekte</code> an. Dort gehört dein Projekt hin, dann findest du es später auch wieder.</li>
-<li>Gib den <strong>Dateinamen</strong> für das Projekt ein (z. B. <code>1.Projekt</code>) und lege es mit <strong>Speichern (Save)</strong> ab. Das Häkchen <em>“Ein neues Verzeichnis für das Projekt erstellen”</em> bleibt gesetzt.</li>
-</ol>
+<p><strong>4.</strong> <strong>Wähle</strong> als Speicherort Dokumente &gt; KiCad &gt; Projekte – lege dort ggf. mit <strong>Neuer Ordner (New Folder)</strong> den Ordner <code>Projekte</code> an. Dort gehört dein Projekt hin, dann findest du es später auch wieder.</p>
+<p><strong>5.</strong> <strong>Gib</strong> den Dateinamen für das Projekt ein (z. B. <code>1.Projekt</code>) und lege es mit <strong>Speichern (Save)</strong> ab. Das Häkchen <em>“Ein neues Verzeichnis für das Projekt erstellen”</em> bleibt gesetzt.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/17-projekt-speichern.png" class="img-fluid figure-img"></p>
@@ -315,9 +283,7 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Projektverwaltung mit frisch angelegtem Projekt</figcaption>
 </figure>
 </div>
-<ol start="6" type="1">
-<li>Doppelklicke die Datei <code>.kicad_sch</code> im Projektdateien-Baum (oder klicke auf <strong>Schaltplaneditor (Schematic Editor)</strong>) – schon bist du im Schaltplan, inklusive HTL-Zeichnungsblatt.</li>
-</ol>
+<p><strong>6.</strong> <strong>Doppelklicke</strong> die Datei <code>.kicad_sch</code> im Projektdateien-Baum (oder klicke auf <strong>Schaltplaneditor (Schematic Editor)</strong>) – schon bist du im Schaltplan, inklusive HTL-Zeichnungsblatt.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/19-schaltplaneditor.png" class="img-fluid figure-img"></p>
@@ -325,59 +291,63 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>Die Vorlage enthält die für die InHouse-Fertigung vorbereiteten Projekteinstellungen. Bei einer erfolgreichen Installation erscheint der Vorlageneintrag in der Vorlagenauswahl (Template Chooser).</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Leiterplatte geht nicht ohne Projekt
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Der <strong>Leiterplatteneditor (PCB Editor)</strong> lässt sich erst starten, wenn ein Projekt geöffnet ist – sonst kommt nur der Hinweis <em>“Erstellen (oder öffnen) Sie ein Projekt, um eine Leiterplatte zu bearbeiten.”</em> Lege also erst ein Projekt an, z. B. mit der InHouse-Vorlage wie oben beschrieben.</p>
-</div>
-</div>
 </section>
 <section id="inhouse-bauteile-testen" class="level2">
 <h2 class="anchored" data-anchor-id="inhouse-bauteile-testen">InHouse-Bauteile testen</h2>
-<ol type="1">
-<li>Öffne ein neues oder bestehendes Projekt.</li>
-<li>Starte den Schaltplaneditor (Schematic Editor).</li>
-<li>Wähle die Aktion zum Platzieren eines Symbols (Place Symbol).</li>
-<li>Öffne den Dialog <strong>Symbol wählen (Choose Symbol)</strong>.</li>
-<li>Prüfe, ob die InHouse-Symbolbibliothek (InHouse Symbol Library) in der Bibliotheksliste verfügbar ist.</li>
-</ol>
-<p>Falls du die Footprint-Zuweisung prüfen möchtest, öffne anschließend den Leiterplatteneditor (PCB Editor). Die InHouse-Footprint-Bibliothek (InHouse Footprint Library) sollte ebenfalls in der Bibliotheksverwaltung verfügbar sein.</p>
-</section>
-<section id="hintergrund-und-tipps" class="level2">
-<h2 class="anchored" data-anchor-id="hintergrund-und-tipps">Hintergrund und Tipps</h2>
+<p><strong>1.</strong> <strong>Öffne</strong> ein neues oder bestehendes Projekt.</p>
+<p><strong>2.</strong> <strong>Starte</strong> den Schaltplaneditor (Schematic Editor).</p>
+<p><strong>3.</strong> <strong>Wähle</strong> die Aktion zum Platzieren eines Symbols (Place Symbol).</p>
+<p><strong>4.</strong> <strong>Öffne</strong> den Dialog <strong>Symbol wählen (Choose Symbol)</strong> und prüfe, ob die Bibliothek <code>PCM_InHouse_Libary</code> in der Liste steht.</p>
+<p>Für die Footprints gilt dasselbe im Leiterplatteneditor (PCB Editor): Dort heißt die Bibliothek <code>PCM_InHouse_Libary_Footprints</code>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Download vereinfachen: Nextcloud-Desktop-App
+<span class="screen-reader-only">Tip</span>Nur InHouse-Bauteile anzeigen (optional)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Statt die ZIP-Datei jedes Mal im Browser herunterzuladen, installiere dir einmalig die <a href="https://nextcloud.com/install/#install-clients">Nextcloud-Desktop-App</a> (Nextcloud Desktop Client) und melde dich mit deinem HTLinn-Konto bei <code>https://cloud.htlinn.ac.at</code> an. Die Dateien der HTLinn Cloud werden dann automatisch mit deinem Nextcloud-Ordner synchronisiert – immer auf dem neuesten Stand. Wähle die ZIP-Datei bei der Installation direkt aus diesem Ordner aus, ein separater Browser-Download entfällt.</p>
-<p>Die App ist auch für die Bibliotheken aus dem Beitrag <a href="../03-kicad-bibliotheken-als-plugin/">KiCad: Eigene Bibliotheken als Plug-in installieren</a> nützlich.</p>
+<p>KiCad bringt tausende Standard-Bauteile mit, die sofort aktiv sind – im Dialog <strong>Symbol wählen (Choose Symbol)</strong> verlierst du als Einsteiger leicht den Überblick. Wenn du nur mit den InHouse-Bauteilen arbeiten willst: <strong>Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries)</strong> und in der Spalte <strong>Aktiv (Active)</strong> bei allen Bibliotheken außer <code>PCM_InHouse_Libary</code> das Häkchen entfernen; dasselbe im Leiterplatteneditor unter <strong>Footprintbibliotheken verwalten (Manage Footprint Libraries)</strong> für <code>PCM_InHouse_Libary_Footprints</code>. Gelöscht wird dabei nichts: Ein Häkchen bringt jede Bibliothek zurück.</p>
 </div>
 </div>
+</section>
+<section id="inhouse-plug-in-aktualisieren" class="level2">
+<h2 class="anchored" data-anchor-id="inhouse-plug-in-aktualisieren">InHouse-Plug-in aktualisieren</h2>
+<p><strong>1.</strong> <strong>Öffne</strong> die PCM (Strg+M) und wähle in der Repository-Auswahl das HTL-Repository.</p>
+<p><strong>2.</strong> <strong>Wähle</strong> das Paket <em>HTL InHouse</em>. Ist eine neue Version verfügbar, zeigt die PCM <strong>Aktualisieren (Update)</strong> an – klicke darauf.</p>
+<p><strong>3.</strong> <strong>Klicke</strong> unter <strong>Ausstehend (Pending)</strong> auf <strong>Änderungen anwenden (Apply Pending Changes)</strong> und starte KiCad neu.</p>
+<p>Die installierte Version siehst du, wenn du das Paket auswählst; die Versionshistorie steht in der HTLinn Cloud. Deinstallieren geht an derselben Stelle über <strong>Deinstallieren (Uninstall)</strong>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Nur im Schulnetz erreichbar
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Das Repository liegt in der HTLinn Cloud und antwortet nur im Schulnetz. Von zu Hause aus kannst du es zwar eintragen, es bleibt dann aber leer – dort installierst du das Paket wie unten beschrieben aus der ZIP-Datei.</p>
+</div>
+</div>
+</section>
+<section id="nicht-im-schulnetz-paket-aus-zip-datei-installieren" class="level2">
+<h2 class="anchored" data-anchor-id="nicht-im-schulnetz-paket-aus-zip-datei-installieren">Nicht im Schulnetz: Paket aus ZIP-Datei installieren</h2>
+<p><strong>1.</strong> <strong>Lade</strong> die ZIP-Datei des InHouse-Pakets von <a href="https://cloud.htlinn.ac.at/f/3704661">HTLinn Cloud</a> herunter und entpacke sie nicht.</p>
+<p><strong>2.</strong> <strong>Öffne</strong> die PCM und wähle unten <strong>Von Datei installieren … (Install from File…)</strong>.</p>
+<p><strong>3.</strong> <strong>Wähle</strong> die heruntergeladene ZIP-Datei aus und klicke beim Paket auf <strong>Installieren (Install)</strong>.</p>
+<p><strong>4.</strong> <strong>Klicke</strong> unter <strong>Ausstehend (Pending)</strong> auf <strong>Änderungen anwenden (Apply Pending Changes)</strong> und starte KiCad neu.</p>
+<p>Im Schulnetz brauchst du das nicht: Dort aktualisiert die PCM das Paket selbst. Ein bereits installiertes Paket wird durch die ZIP-Datei genauso ersetzt – eine Deinstallation ist vorher nicht nötig.</p>
 </section>
 <section id="nächste-schritte" class="level2">
 <h2 class="anchored" data-anchor-id="nächste-schritte">Nächste Schritte</h2>
 <ul>
 <li>Nach der Installation stehen dir die InHouse-Bauteile und die InHouse-Vorlage in allen Projekten zur Verfügung.</li>
-<li>Die grundlegende Bedienung der PCM wird im Beitrag <a href="../10-kicad-pcm/">KiCad: Plugin- und Content-Verwaltung</a> erklärt.</li>
-<li>Die dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag <a href="../03-kicad-bibliotheken-als-plugin/">KiCad: Eigene Bibliotheken als Plug-in installieren</a> beschrieben.</li>
+<li>Die grundlegende Bedienung der PCM wird im Beitrag <a href="../../posts/10-kicad-pcm/">KiCad: Die Plugin- und Content-Verwaltung</a> erklärt.</li>
+<li>Die dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag <a href="../../posts/03-kicad-bibliotheken-als-plugin/">KiCad: Eigene Bibliotheken als Plug-in installieren</a> beschrieben.</li>
 </ul>
-</section>
-<section id="inhouse-plug-in-aktualisieren" class="level2">
-<h2 class="anchored" data-anchor-id="inhouse-plug-in-aktualisieren">InHouse-Plug-in aktualisieren</h2>
-<p>Lade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über <strong>Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…)</strong>. Wähle die ZIP-Datei unentpackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu.</p>
 
 
 </section>

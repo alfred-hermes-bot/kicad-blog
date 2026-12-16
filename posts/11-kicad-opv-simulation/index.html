@@ -229,7 +229,7 @@ window.Quarto = {
 <ul>
 <li>KiCad 10 und das <a href="../../posts/02-kicad-inhouse-plugin/">InHouse-Plug-in</a></li>
 <li>Grundkenntnisse der Simulation, wie im <a href="../../posts/05-kicad-kondensator-simulation/">Beitrag zur Kondensator-Ladung</a></li>
-<li>Ein OPV-Symbol mit einem passenden <strong>ngspice-Simulationsmodell</strong>; die InHouse-Bibliothek enthält mehrere Modelle.</li>
+<li>Ein OPV-Symbol mit einem passenden ngspice-Simulationsmodell; die InHouse-Bibliothek enthält mehrere Modelle.</li>
 </ul>
 </section>
 <section id="neues-projekt-anlegen" class="level2">
@@ -246,7 +246,7 @@ window.Quarto = {
 <figcaption>InHouse-Vorlage auswählen</figcaption>
 </figure>
 </div>
-<p>Wähle einen Speicherort und einen Projektnamen. In diesem Beispiel heißt das Projekt <strong>OPV_Simulation</strong>. Wähle am besten einen Speicherort, der automatisch in eine Cloud synchronisiert wird, damit du von überall auf das Projekt zugreifen kannst und es nicht verloren geht.</p>
+<p>Wähle einen Speicherort und einen Projektnamen. In diesem Beispiel heißt das Projekt OPV_Simulation. Wähle am besten einen Speicherort, der automatisch in eine Cloud synchronisiert wird, damit du von überall auf das Projekt zugreifen kannst und es nicht verloren geht.</p>
 </section>
 <section id="schaltung-aufbauen" class="level2">
 <h2 class="anchored" data-anchor-id="schaltung-aufbauen">Schaltung aufbauen</h2>
@@ -268,7 +268,7 @@ window.Quarto = {
 <figcaption>Platzierung der Bauteile</figcaption>
 </figure>
 </div>
-<p>Mit dem Tastenkürzel <strong>A</strong> wählst du Bauteile. Achte darauf, nur Bauteile aus der InHouse-Bibliothek zu verwenden, damit die Simulation funktioniert.</p>
+<p>Mit dem Tastenkürzel A wählst du Bauteile. Achte darauf, nur Bauteile aus der InHouse-Bibliothek zu verwenden, damit die Simulation funktioniert.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -299,8 +299,8 @@ window.Quarto = {
 <figcaption>Netze benennen</figcaption>
 </figure>
 </div>
-<p>Du benötigst Masse (GND) als Bezugspunkt sowie eine symmetrische OPV-Versorgung von <strong>+15 V und −15 V</strong>. Verbinde die Versorgungspins des OPV mit den entsprechenden Quellen und deren Bezugspunkte mit GND.</p>
-<p>Die Bauteilwerte der Widerstände sind in der Schaltung mit <strong>2 kΩ</strong> für R1 und <strong>1 kΩ</strong> für R2 angegeben. Um einen Bauteilwert zu ändern, wähle das Bauteil aus und drücke <strong>E</strong>. Im Dialogfenster kannst du den Wert ändern. Alternativ kannst du die Werte auch im Eigenschaften-Fenster (Properties) des Bauteils ändern, das standardmäßig links im Schaltplaneditor angezeigt wird.</p>
+<p>Du benötigst Masse (GND) als Bezugspunkt sowie eine symmetrische OPV-Versorgung von +15 V und −15 V. Verbinde die Versorgungspins des OPV mit den entsprechenden Quellen und deren Bezugspunkte mit GND.</p>
+<p>Die Bauteilwerte der Widerstände sind in der Schaltung mit 2 kΩ für R1 und 1 kΩ für R2 angegeben. Um einen Bauteilwert zu ändern, wähle das Bauteil aus und drücke E. Im Dialogfenster kannst du den Wert ändern. Alternativ kannst du die Werte auch im Eigenschaften-Fenster (Properties) des Bauteils ändern, das standardmäßig links im Schaltplaneditor angezeigt wird.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/05_Bauteilwerte_einstellen.png" class="img-fluid figure-img"></p>
@@ -310,14 +310,14 @@ window.Quarto = {
 </section>
 <section id="invertierender-verstärker" class="level2">
 <h2 class="anchored" data-anchor-id="invertierender-verstärker">Invertierender Verstärker</h2>
-<p>Die aufgebaute Schaltung ist ein <strong>invertierender Verstärker</strong>.</p>
+<p>Die aufgebaute Schaltung ist ein invertierender Verstärker.</p>
 <p>Die ideale Verstärkung beträgt:</p>
 <p><span class="math display">\[\frac{U_\mathrm{out}}{U_\mathrm{in}}=-\frac{R_1}{R_2}\]</span></p>
-<p>In unserem Beispiel ergibt sich eine Verstärkung von <strong>−2</strong>. Diese Verstärkung soll nun mithilfe einer Simulation überprüft werden.</p>
+<p>In unserem Beispiel ergibt sich eine Verstärkung von −2. Diese Verstärkung soll nun mithilfe einer Simulation überprüft werden.</p>
 </section>
 <section id="simulation-vorbereiten" class="level2">
 <h2 class="anchored" data-anchor-id="simulation-vorbereiten">Simulation vorbereiten</h2>
-<p>Verwende als Eingang eine Sinusquelle mit <strong>dc = 0V</strong> Offset, <strong>ampl = 1 V</strong> Amplitude und <strong>f = 1kHz</strong> Frequenz. Die Versorgungsspannung kann ebenfalls eingestellt werden, indem die Spannungsquelle ausgewählt wird, die Taste <strong>E</strong> gedrückt wird und dort die Werte in der Zeile <code>Sim.Params</code> angepasst werden.</p>
+<p>Verwende als Eingang eine Sinusquelle mit dc = 0V Offset, ampl = 1 V Amplitude und f = 1kHz Frequenz. Die Versorgungsspannung kann ebenfalls eingestellt werden, indem die Spannungsquelle ausgewählt wird, die Taste E gedrückt wird und dort die Werte in der Zeile <code>Sim.Params</code> angepasst werden.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/05_Eingangssignal_einstellen.png" class="img-fluid figure-img"></p>
@@ -335,7 +335,7 @@ window.Quarto = {
 <section id="simulation-durchführen-und-vergleichen" class="level2">
 <h2 class="anchored" data-anchor-id="simulation-durchführen-und-vergleichen">Simulation durchführen und vergleichen</h2>
 <p><strong>Erwartetes Verhalten:</strong></p>
-<p>Im linearen Bereich erwarten wir etwa <strong>2 V Ausgangsamplitude</strong>; das Ausgangssignal ist gegenüber dem Eingang invertiert. Größere Eingangsamplituden führen in die Begrenzung, weil der Ausgang nur bis nahe an die Versorgungsspannung schwingen kann.</p>
+<p>Im linearen Bereich erwarten wir etwa 2 V Ausgangsamplitude; das Ausgangssignal ist gegenüber dem Eingang invertiert. Größere Eingangsamplituden führen in die Begrenzung, weil der Ausgang nur bis nahe an die Versorgungsspannung schwingen kann.</p>
 <p>Öffne im Schaltplaneditor den <strong>Simulator</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -356,7 +356,7 @@ window.Quarto = {
 <figcaption>Transientenanalyse einrichten</figcaption>
 </figure>
 </div>
-<p>Wähle eine Endzeit von <strong>5 ms</strong> und einen Zeitschritt von <strong>10 µs</strong> als Ausgangspunkt. Klicke auf <strong>OK</strong> und starte die Simulation.</p>
+<p>Wähle eine Endzeit von 5 ms und einen Zeitschritt von 10 µs als Ausgangspunkt. Klicke auf <strong>OK</strong> und starte die Simulation.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/09_Simulation_starten.png" class="img-fluid figure-img"></p>
@@ -370,7 +370,7 @@ window.Quarto = {
 <figcaption>Simulationsergebnis</figcaption>
 </figure>
 </div>
-<p>Vergleiche die Kurven mit der erwarteten Verstärkung: Bei 1 V Eingangsamplitude erwartest du etwa <strong>2 V Ausgangsamplitude</strong>, gegenüber dem Eingang um 180° phasenverschoben.</p>
+<p>Vergleiche die Kurven mit der erwarteten Verstärkung: Bei 1 V Eingangsamplitude erwartest du etwa 2 V Ausgangsamplitude, gegenüber dem Eingang um 180° phasenverschoben.</p>
 <p>Damit stimmen die Kurvenverläufe mit den Erwartungen überein.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">

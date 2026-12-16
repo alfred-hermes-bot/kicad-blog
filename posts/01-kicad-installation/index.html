@@ -165,7 +165,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#schritt-1-download" id="toc-schritt-1-download" class="nav-link active" data-scroll-target="#schritt-1-download">Schritt 1: Download</a></li>
-  <li><a href="#schritt-2-windows-1011-installieren" id="toc-schritt-2-windows-1011-installieren" class="nav-link" data-scroll-target="#schritt-2-windows-1011-installieren">Schritt 2: Windows (10/11) installieren</a></li>
+  <li><a href="#schritt-2-windows-installieren" id="toc-schritt-2-windows-installieren" class="nav-link" data-scroll-target="#schritt-2-windows-installieren">Schritt 2: Windows installieren</a></li>
   <li><a href="#schritt-3-erster-start-einrichtungsassistent" id="toc-schritt-3-erster-start-einrichtungsassistent" class="nav-link" data-scroll-target="#schritt-3-erster-start-einrichtungsassistent">Schritt 3: Erster Start – Einrichtungsassistent</a></li>
   <li><a href="#schritt-4-projekt-anlegen" id="toc-schritt-4-projekt-anlegen" class="nav-link" data-scroll-target="#schritt-4-projekt-anlegen">Schritt 4: Projekt anlegen</a></li>
   <li><a href="#schritt-5-sprachpaket-optional" id="toc-schritt-5-sprachpaket-optional" class="nav-link" data-scroll-target="#schritt-5-sprachpaket-optional">Schritt 5: Sprachpaket (optional)</a></li>
@@ -229,7 +229,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>KiCad 10 ist die aktuelle stabile Version (Stand September 2026). Hier führen wir dich durch die Installation auf allen drei Betriebssystemen – inklusive der ersten Startvorbereitung.</p>
 <section id="schritt-1-download" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-1-download">Schritt 1: Download</h2>
-<p>Gehe auf die offizielle Download-Seite <a href="https://www.kicad.org/download/">https://www.kicad.org/download/</a> und wähle dein Betriebssystem. <strong>Nimm die stabile Version (10.0.x), nicht die Nightly-Builds</strong> – die sind nur für Tester gedacht.</p>
+<p>Gehe auf die offizielle Download-Seite <a href="https://www.kicad.org/download/">https://www.kicad.org/download/</a> und wähle dein Betriebssystem. Nimm die stabile Version (10.0.x), nicht die Nightly-Builds – die sind nur für Tester gedacht.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -257,30 +257,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 </section>
-<section id="schritt-2-windows-1011-installieren" class="level2">
-<h2 class="anchored" data-anchor-id="schritt-2-windows-1011-installieren">Schritt 2: Windows (10/11) installieren</h2>
-<ol type="1">
-<li>Lade den <strong>Windows-Installer</strong> (64-bit) als <code>.exe</code> herunter.</li>
-<li><strong>Doppelklick</strong> auf die Datei – Windows fragt ggf. nach einer Freigabe (“Dieser App erlauben, Änderungen vorzunehmen”) → <strong>Ja</strong>.</li>
-<li>Der Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und akzeptiere die <strong>GPLv3-Lizenz</strong> – die du übrigens tatsächlich lesen kannst, weil sie keine versteckten Klauseln hat.</li>
-<li>Bei der Frage <strong>“Für wen soll KiCad installiert werden?”</strong> wähle <strong>“Für jeden, der diesen Computer benutzt (alle Benutzer)”</strong> – so ist KiCad für alle Konten auf dem Rechner verfügbar.</li>
-</ol>
+<section id="schritt-2-windows-installieren" class="level2">
+<h2 class="anchored" data-anchor-id="schritt-2-windows-installieren">Schritt 2: Windows installieren</h2>
+<p><strong>1.</strong> <strong>Lade</strong> den Windows-Installer (64-bit) als <code>.exe</code> herunter.</p>
+<p><strong>2.</strong> <strong>Doppelklick</strong> auf die Datei – Windows fragt ggf. nach einer Freigabe (“Dieser App erlauben, Änderungen vorzunehmen”) → <strong>Ja</strong>.</p>
+<p><strong>3.</strong> <strong>Der</strong> Installer öffnet sich. Wähle die Sprache (z. B. Deutsch) und akzeptiere die GPLv3-Lizenz – die du übrigens tatsächlich lesen kannst, weil sie keine versteckten Klauseln hat.</p>
+<p><strong>4.</strong> <strong>Bei</strong> der Frage <strong>“Für wen soll KiCad installiert werden?”</strong> wähle <strong>“Für jeden, der diesen Computer benutzt (alle Benutzer)”</strong> – so ist KiCad für alle Konten auf dem Rechner verfügbar.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/05-install-benutzer.png" class="img-fluid figure-img"></p>
 <figcaption>Installationsbereich im Windows-Installer – alle Benutzer wählen</figcaption>
 </figure>
 </div>
-<ol start="5" type="1">
-<li><p><strong>Komponentenauswahl:</strong> Standardmäßig wird alles installiert, inklusive der offiziellen Bibliotheken und Support-Pakete für 3D-Modelle. Für Einsteiger: Standard lassen.</p>
+<p><strong>5.</strong> <strong>Komponentenauswahl:</strong> Standardmäßig wird alles installiert, inklusive der offiziellen Bibliotheken und Support-Pakete für 3D-Modelle. Für Einsteiger: Standard lassen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/03-KomponentenAuswahl.png" class="img-fluid figure-img"></p>
 <figcaption>Komponentenauswahl im Windows-Installer</figcaption>
 </figure>
-</div></li>
-<li><p>Zielordner bestätigen (Standard: <code>C:\Program Files\KiCad\10.0</code>), <strong>Install</strong> klicken, kurzer Warte-Vorgang, <strong>Finish</strong>.</p></li>
-</ol>
+</div>
+<p><strong>6.</strong> <strong>Zielordner</strong> bestätigen (Standard: <code>C:\Program Files\KiCad\10.0</code>), <strong>Install</strong> klicken, kurzer Warte-Vorgang, <strong>Finish</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/06-install-fertigstellen.png" class="img-fluid figure-img"></p>
@@ -291,27 +287,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="schritt-3-erster-start-einrichtungsassistent" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-3-erster-start-einrichtungsassistent">Schritt 3: Erster Start – Einrichtungsassistent</h2>
 <p>Beim ersten Start fragt KiCad in einem kleinen Assistenten nach Grundeinstellungen – drei Fenster, jeweils mit <strong>Weiter &gt;</strong> durchgehen:</p>
-<ol type="1">
-<li><strong>Konfiguration:</strong> Hier kannst du <em>Mit Standardeinstellungen starten</em> wählen. Für die ersten Projekte völlig ausreichend.</li>
-</ol>
+<p><strong>1.</strong> <strong>Konfiguration:</strong> Hier kannst du <em>Mit Standardeinstellungen starten</em> wählen. Für die ersten Projekte völlig ausreichend.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/07-erster-start-konfiguration.png" class="img-fluid figure-img"></p>
 <figcaption>Einrichtungsassistent – Konfiguration: Mit Standardeinstellungen starten</figcaption>
 </figure>
 </div>
-<ol start="2" type="1">
-<li><strong>Bibliotheken:</strong> <em>Mit integrierten KiCad-Bibliotheken beginnen</em> – die offiziellen Bibliotheken sind bei der Installation schon dabei.</li>
-</ol>
+<p><strong>2.</strong> <strong>Bibliotheken:</strong> <em>Mit integrierten KiCad-Bibliotheken beginnen</em> – die offiziellen Bibliotheken sind bei der Installation schon dabei.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/08-erster-start-bibliotheken.png" class="img-fluid figure-img"></p>
 <figcaption>Einrichtungsassistent – Bibliotheken: integrierte KiCad-Bibliotheken</figcaption>
 </figure>
 </div>
-<ol start="3" type="1">
-<li><strong>Aktualisierungen &amp; Datenschutz:</strong> Die Voreinstellungen (auf Aktualisierungen prüfen, keine anonyme Datenerfassung) kannst du so lassen – dann <strong>Fertigstellen</strong>.</li>
-</ol>
+<p><strong>3.</strong> <strong>Aktualisierungen &amp; Datenschutz:</strong> Die Voreinstellungen (auf Aktualisierungen prüfen, keine anonyme Datenerfassung) kannst du so lassen – dann <strong>Fertigstellen</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/09-erster-start-updates.png" class="img-fluid figure-img"></p>
@@ -328,12 +318,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="schritt-4-projekt-anlegen" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-4-projekt-anlegen">Schritt 4: Projekt anlegen</h2>
-<ol type="1">
-<li>Starte <strong>KiCad</strong> (Windows: Startmenü; macOS: Programme; Linux: <code>kicad &amp;</code>).</li>
-<li>Die Projektverwaltung begrüßt dich – ohne Login, ohne Aktivierung, direkt einsatzbereit.</li>
-<li><strong>Datei → Neues Projekt…</strong>, Name vergeben (z. B. <code>blinkende-led</code>), Speicherort wählen.</li>
-<li>Du hast jetzt Schaltplan (<code>.kicad_sch</code>) und Board (<code>.kicad_pcb</code>) in einem Projekt – beide öffnest du direkt aus der Projektverwaltung.</li>
-</ol>
+<p><strong>1.</strong> <strong>Starte</strong> KiCad (Windows: Startmenü; macOS: Programme; Linux: <code>kicad &amp;</code>).</p>
+<p><strong>2.</strong> <strong>Die</strong> Projektverwaltung begrüßt dich – ohne Login, ohne Aktivierung, direkt einsatzbereit.</p>
+<p><strong>3.</strong> <strong>Datei → Neues Projekt…</strong>, Name vergeben (z. B. <code>blinkende-led</code>), Speicherort wählen.</p>
+<p><strong>4.</strong> <strong>Du</strong> hast jetzt Schaltplan (<code>.kicad_sch</code>) und Board (<code>.kicad_pcb</code>) in einem Projekt – beide öffnest du direkt aus der Projektverwaltung.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/04-projekt-angelegt.png" class="img-fluid figure-img"></p>
@@ -350,7 +338,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Statt eines leeren Projekts arbeiten wir an der Schule mit dem <strong>InHouse-Plug-in</strong> samt Projektvorlage. Wie du das Plug-in installierst und dein erstes Projekt mit der InHouse-Vorlage anlegst, erfährst du im Beitrag <a href="../02-kicad-inhouse-plugin/">KiCad: InHouse-Plug-in installieren</a>.</p>
+<p>Statt eines leeren Projekts arbeiten wir an der Schule mit dem InHouse-Plug-in samt Projektvorlage. Wie du das Plug-in installierst und dein erstes Projekt mit der InHouse-Vorlage anlegst, erfährst du im Beitrag <a href="../02-kicad-inhouse-plugin/">KiCad: InHouse-Plug-in installieren</a>.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -374,12 +362,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="schritt-6-macos-installieren-alternative-zu-windows" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-6-macos-installieren-alternative-zu-windows">Schritt 6: macOS installieren (Alternative zu Windows)</h2>
 <p>Wenn du einen Mac hast, überspringst du Schritt 2 und installierst stattdessen hier. Danach gehst du genauso durch die Schritte 3–5 (Erster Start, Projekt anlegen, Sprachpaket).</p>
-<ol type="1">
-<li>Lade die <strong><code>.dmg</code>-Datei</strong> von kicad.org (Apple Silicon oder Intel, je nach Mac).</li>
-<li>Doppelklick auf die <code>.dmg</code> – das Fenster mit dem KiCad-Icon erscheint.</li>
-<li><strong>Ziehe das KiCad-Icon in den Programme-Ordner.</strong></li>
-<li>Erster Start: macOS blockiert ggf. Apps “von einem nicht überprüften Entwickler” (KiCad wird ordnungsgemäß signiert – falls trotzdem eine Meldung kommt: Systemeinstellungen → Sicherheit → <strong>Trotzdem öffnen</strong>).</li>
-</ol>
+<p><strong>1.</strong> <strong>Lade</strong> die <code>.dmg</code>-Datei von kicad.org (Apple Silicon oder Intel, je nach Mac).</p>
+<p><strong>2.</strong> <strong>Doppelklick</strong> auf die <code>.dmg</code> – das Fenster mit dem KiCad-Icon erscheint.</p>
+<p><strong>3.</strong> <strong>Ziehe das KiCad-Icon in den Programme-Ordner.</strong></p>
+<p><strong>4.</strong> <strong>Erster</strong> Start: macOS blockiert ggf. Apps “von einem nicht überprüften Entwickler” (KiCad wird ordnungsgemäß signiert – falls trotzdem eine Meldung kommt: Systemeinstellungen → Sicherheit → <strong>Trotzdem öffnen</strong>).</p>
 </section>
 <section id="schritt-7-linux-installieren-alternative-zu-windows" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-7-linux-installieren-alternative-zu-windows">Schritt 7: Linux installieren (Alternative zu Windows)</h2>
