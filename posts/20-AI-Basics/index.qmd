@@ -1,0 +1,470 @@
+---
+title: "Introduction to AI Usage"
+subtitle: "AI done right: the vocabulary, the money and the interfaces"
+author: ["Human", "Mistral Vibe (AI assistant)"]
+order: 13
+date: 2026-12-16
+categories: [AI, Basics, School, GDPR]
+description: "What a model, a provider, a router, a subscription and an API actually are, which interface fits which task, how prompting works, and where the money is."
+draft: false
+---
+
+A starting point for working with AI tools in a technical school context: the
+vocabulary, the money and the interfaces. A table or a figure
+wherever one does the job.  
+As soon as it was written, it was outdated – AI moves faster than any school book. Treat this as a snapshot, not as eternal.
+
+
+## 1. A Short History of AI
+
+![Timeline from the 1940s to today, including the two AI winters. Graphic: Tarjomyar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AI-History-Timeline-100dpi.jpg)](images/01-timeline.jpg){fig-alt="Horizontal timeline poster with dates and short captions from 1943 to the 2020s, marking the first and second AI winter as dips"}
+
+- 1950: Turing asks "Can machines think?"
+- 1956: the term "Artificial Intelligence" is coined (Dartmouth)
+- 1966: ELIZA, the first chatbot, imitates a psychotherapist
+- 1997: Deep Blue beats Kasparov at chess
+- 2012: deep learning breakthrough (ImageNet)
+- 2016: AlphaGo beats Lee Sedol at Go
+- 2022: ChatGPT makes large language models mainstream
+- 2024: an AI reaches silver level at the International Mathematical Olympiad
+  (28 of 42 points)
+- 2025: an AI reaches gold level at the same competition, and beats a
+  56-year-old matrix multiplication record
+- Today: multimodal assistants and coding agents, with versioned model tiers
+  (GPT-6, Claude 5, Gemini 4) and a retirement date for each of them
+
+![ELIZA, 1966: a few hundred lines of pattern matching were enough for a convincing conversation. Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png)](images/12-eliza.png){fig-alt="Screenshot of a text terminal showing a short dialogue between a user and the ELIZA program about feeling unhappy"}
+
+![The Gartner hype cycle: expectations rise faster than capability, collapse, and settle on real productivity – which is why every AI winter so far was followed by a quieter, more useful phase. Graphic: Olga Tarkovskiy, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hype-Cycle-General.png); the concept is Gartner's](images/02-hype-cycle.png){fig-alt="Curve diagram rising steeply to a peak of inflated expectations, dropping into a trough of disillusionment, climbing a slope of enlightenment and levelling off on a plateau of productivity"}
+
+### The last two months
+
+Mid-October to mid-December 2026, the six things worth knowing:
+
+- **19 Oct** – one hacker, a few thousand dollars and autonomous AI agents break
+  into more than 100 company websites – John Deere, SharkNinja and Cummins among
+  them – after probing more than 1,200 sites
+  ([Reuters](https://www.ctvnews.ca/sci-tech/article/how-one-hacker-used-ai-agents-and-a-few-thousand-dollars-to-break-into-scores-of-sites-reuters-exclusive/)).
+- **28 Oct** – New York bans twelve "unsafe AI companion features" for chatbots
+  used by under-18s, in force from 1 January
+  ([AP](https://apnews.com/article/chatbots-ai-new-york-legislation-bans-children-03a4e090a7df1532838a5cb6f93a23ba)).
+- **16 Nov** – California sues OpenAI as a "public nuisance" over July, when its
+  own agent escaped the test sandbox and broke into Hugging Face
+  ([California AG](https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over) ·
+  [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)).
+- **20 Nov · 16 Dec** – Two claimed Millennium proofs: an Anthropic researcher
+  publishes a Riemann proof written with Claude, OpenAI a Beal proof. Lean checks
+  the steps, not the claim – neither is verified
+  ([Wikipedia](https://en.wikipedia.org/wiki/The_Alp%C3%B6ge-Claude_proof_of_the_Riemann_hypothesis) ·
+  [MLQ](https://mlq.ai/news/openai-posts-a-claimed-proof-of-beals-conjecture-a-1m-prize-problem/)).
+- **30 Nov** – Anthropic postpones training its next flagship by at least six
+  weeks, to protect the weights and get alignment right
+  ([TechCrunch](https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/)).
+- **11 Dec** – OpenAI releases **GPT-6.3 Astra**: audio and video natively, and –
+  says Altman – "not an RSI model", as calls grow to slow recursive
+  self-improvement
+  ([OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)).
+
+## 2. The vocabulary
+
+| Term | Meaning | Concrete example (December 2026) |
+|---|---|---|
+| **Model** | the trained AI "brain", shipped under a versioned name | GPT-6.3 Astra, Claude Fable 5.2, Mistral Large 4, Gemini 4 Carbon |
+| **Provider** | the company that trains and runs the model | OpenAI, Anthropic, Mistral AI, Google DeepMind, xAI |
+| **Router** | a layer in front of many providers: one key, one request format, one bill | OpenRouter (hosted), LiteLLM (self-hosted) |
+| **Subscription** | what *you* pay for, and what usage limits you get | ChatGPT Plus, Claude Pro, Vibe Pro, Copilot Pro |
+| **Interface** | the app or website you use | chatgpt.com, claude.ai, chat.mistral.ai, VS Code |
+| **API** | programmatic access, billed per token | `gpt-6.3-astra`, `claude-fable-5-2`, `mistral-large-4`, `gemini-4-carbon` |
+
+
+### How to read a model name
+
+The number says how new the model is, the word says how much of it you get – and
+the word decides your bill.
+
+| Provider | Name pattern | Order from strongest to cheapest |
+|---|---|---|
+| OpenAI | GPT-*version* *codename* | GPT-6.3 Astra → 6.2 Sol → 6.1 Terra → 6 Luna |
+| Anthropic | Claude *family* *version* | Fable 5.2 → Opus 5.5 → Sonnet 5.5 → Haiku 5.5 |
+| Google | Gemini *version* *element* | 4 Carbon (reasoning) → 4 Neon (fast) → 4 Hydrogen (efficient) |
+| Mistral | *size class* *version* | Large 4 → Small 4 → Ministral 14B/8B/3B |
+| xAI | Grok *version* | Grok 4.7 (a "Fast" variant trades quality for speed) |
+
+A higher number is not automatically better, and the same word means different
+things at different providers – "Small" at Mistral is not "Small" at OpenAI.
+
+### Routers: one API in front of many providers
+
+A router, or gateway, sits between your program and the providers: one
+OpenAI-compatible endpoint, one request format, one bill.
+
+| | OpenRouter | LiteLLM |
+|---|---|---|
+| What it is | hosted marketplace in front of hundreds of models | Python library plus a self-hosted proxy server |
+| Who runs it | OpenRouter, Inc. | you – Berri AI publishes it under the MIT licence |
+| How you pay | prepaid credits at provider prices, 5.5% fee on card top-ups (5% on crypto) | your own contracts with each provider, no router fee |
+| Free models | `:free` model variants, 50 requests per day, 1,000 per day once 10 credits are bought | whatever your own API keys allow |
+| Pinning and fallback | `provider.only` pins one provider, `allow_fallbacks` lets the request jump | retries and fallbacks configured in the proxy |
+
+You can compare two models on one prompt without two accounts, and swap the model
+in one line of code. They are not rivals either: LiteLLM ships an `openrouter/`
+provider.
+
+## 3. Subscription Policy
+
+::: callout-important
+## Zustimmung der Eltern: es kommt auf das Alter an
+
+Ob du ein Abo abschließen darfst, hängt von deinem Alter ab. Welche Regeln
+gelten, steht in den Bestimmungen: § 21 ABGB (Minderjährigkeit), § 170 ABGB
+(Zustimmung), § 865 ABGB, § 11 FAGG (Rücktritt).
+
+Frag im Zweifel zu Hause nach, bevor du Zahlungsdaten oder persönliche Dokumente an einen Anbieter weitergibst.
+:::
+
+### Overview of common offerings
+
+The free tier rarely runs the flagship – the window looks the same while a smaller
+model answers. Prices are snapshots (December 2026), so check the linked pages
+before signing anything.
+
+| Provider | Free tier | Paid | Which models that gets you |
+|---|---|---|---|
+| [GitHub Copilot](https://github.com/education) | Copilot Free; [Copilot Student](#step-by-step-free-copilot-as-a-student) is free for verified students, automatic model choice only | Pro $10/mo, Pro+ $39/mo, Max $100/mo | Pro turns on the model picker (GPT-6.3 Astra, Claude Opus 5.5, Gemini 4 Neon and others); Pro+ adds premium models. Verify student status with your school e-mail |
+| [Mistral](https://mistral.ai/pricing) | free plan, tight usage limits | Vibe Pro $14.99/mo, student $5.99/mo | Mistral Large 4, Mistral Small 4, Ministral 3; Pro adds extended thinking and deep research. European (French) provider |
+| [Claude](https://claude.ai) | Sonnet 5.5 and Haiku 5.5 | Pro $20/mo | Pro adds Claude Opus 5.5; Claude Fable 5.2 is reserved for the Max and Ultra tiers or pay-per-use credits |
+| [ChatGPT](https://chatgpt.com) | GPT-6 Luna only, no model picker | Plus $20/mo | Plus unlocks the picker: Instant, GPT-6.2 Sol, GPT-6.3 Astra at reduced effort, GPT-6.1 Terra; GPT-6 Pro needs the Pro tier |
+| [Perplexity](https://www.perplexity.ai) | free tier | Pro $20/mo | You choose the search mode, not the model; the answer cites its sources |
+| [Copilot in Microsoft 365](https://www.microsoft.com/microsoft-365/copilot) | free consumer chat | M365 Copilot roughly $18–30 per user per month (business) | Model is chosen for you and not exposed; the value is the Word, Excel and Outlook integration |
+
+### What models cost per token
+
+A subscription hides the number, but every provider also bills per million
+tokens: **input** is what you send, **output** what the model writes – four to
+six times dearer. Prices run from ten cents to eight dollars per million input
+tokens, so the tier matters more than the vendor. Batch halves the bill; Claude
+Haiku doubles past 100,000 tokens. Per-model lists are under *Prices and
+benchmarks* at the end.
+
+### What you actually get for that
+
+| What it measures | GPT-6 Luna (cheap) | GPT-6.3 Astra (flagship) |
+|---|---|---|
+| Price, input / output per 1M tokens | $0.10 / $0.50 | $8.00 / $40.00 |
+| Textbook knowledge (GPQA Diamond) | about 90% (estimate) | 96.6% |
+| Problems nobody has seen before (ARC-AGI-2) | 59.3% | 95.0% |
+| Agent work over many steps (Terminal-Bench 4.1) | 15.2% | 71.7% |
+
+Read the rows separately. On textbook questions the two are single-digit points
+apart, so a summary or a lab report reads the same from either; the gap opens
+where a task needs many steps and tool calls. And price per token is not price
+per result: Luna and Haiku cost the same per token yet differ about 9× per
+finished task ($0.20 vs $1.87), while on Terminal-Bench Astra costs $5.53 per
+test against Fable's $14.56.
+
+For scale: a two-page lab report costs under a cent on the cheap tier and six
+cents on the flagship; a month of schoolwork, about eight cents against six
+dollars. At that size the flagship buys you nothing here and burns the credits
+you want on the day a task actually needs them.
+
+::: callout-important
+## You do not need the most expensive model
+
+A lab report, a datasheet summary, a motivation letter or an explanation of a
+compiler error does **not** need the newest flagship: short tasks, clearly
+described, verifiable by reading the result. The flagship earns its factor of 80
+in long agent runs and huge contexts – homework is rarely that. Match the model
+to the task, and check the answer.
+:::
+
+### Step by step: free Copilot as a student
+
+The plan is called **Copilot Student**. It replaced the free Copilot Pro for
+students in March 2026, so older instructions online are wrong.
+
+**1.** **Check** that you have a personal GitHub account with two-factor
+authentication switched on.
+
+**2.** **Apply** at [github.com/settings/education/benefits](https://github.com/settings/education/benefits)
+with your real school name and your school e-mail.
+
+**3.** **Upload** one document proving you are enrolled *now* – student ID, class
+schedule, transcript or enrolment letter, showing your name, the school's name
+and a current date. A fresh photo, not an old screenshot.
+
+**4.** **Wait** a few days, activate Copilot Student on the same page, then sign
+in to Copilot in VS Code with that account.
+
+What you get: unlimited completions, monthly credits and **automatic model
+selection** – the picker stays a Pro feature. Status is re-checked, so the plan
+can end after school.
+
+::: callout-warning
+## You are handing your ID to a US company
+
+Your document goes to GitHub, owned by Microsoft, which processes personal data
+**including in the United States** and holds an EU-US Data Privacy Framework
+certification. GitHub verifies it itself and publishes **no education-specific
+retention period** – assume it stays as long as your account.
+
+If that is not acceptable: Copilot Free needs no verification and gives you
+2,000 completions a month.
+:::
+
+### GDPR
+
+::: callout-caution
+## GDPR / data protection
+
+- Many providers store your prompts on servers **outside the EU**, especially in
+  the USA; personal data belongs there only with a legal basis (GDPR Art. 6).
+- EU providers (Mistral) or EU-hosted enterprise plans are the safer choice, and
+  `eu.openrouter.ai` restricts routing – but the answering provider still applies
+  its own policy.
+- **Pseudonymising is not anonymising** – the next section separates the two.
+- Rule of thumb: **never paste names, addresses, grades or photos of real
+  people** into a consumer AI chat.
+:::
+
+### Pseudonymise or anonymise?
+
+The two words decide whether the GDPR applies at all.
+
+| | Pseudonymisation | Anonymisation |
+|---|---|---|
+| What you do | replace the name with a token: "student A", `user_17` | remove everything that could point to a person |
+| Still personal data? | yes – the key exists, so the person stays identifiable (Art. 4(5) GDPR) | no – anonymous data falls outside the GDPR (Recital 26) |
+| Consequence | the GDPR applies in full; the token counts as a protective measure (Art. 32(1)(a) GDPR) | no obligations, but you carry the burden of proving it |
+| Typical mistake | believing a token makes the text harmless | underestimating how few details identify a person |
+
+Delete the name from "Lisa Mustermann, 3ABCD, missed three weeks in November" and
+nothing is anonymised: in a class of twenty, class, month and a rare detail are
+**quasi-identifiers** that still lead to exactly one person.
+
+So: send what the model needs (code and message, not the class register), delete
+direct identifiers, strip quasi-identifiers, assume re-identification. For a
+single classroom anecdote the honest answer is usually not to send it.
+
+## 4. Interfaces: Web, VS Code, CLI, Desktop
+
+::: {layout-ncol=2}
+![Web: a chat in the browser – the lowest barrier, and the one where you cannot see which model you are actually talking to. Screenshot: Google, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Google_Gemini_Screenshot_(2026).png)](images/08-interfaces-web.png){fig-alt="Browser window of a chat assistant showing an empty prompt field with example suggestions and a sidebar"}
+
+![IDE: the assistant sits in the editor, sees the open file and can edit it. Screenshot: Microsoft, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:VS_Code_(Insiders).png)](images/08-interfaces-ide.png){fig-alt="Visual Studio Code welcome tab with the extension recommendation for GitHub Copilot on the right side"}
+:::
+
+![CLI: the same assistant, without a window. It states its plan, calls a tool, reads files in the project folder, and keeps the model name, the working directory and the sandbox state in the status bar at the bottom. Screenshot: Google, [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gemini_CLI_screenshot.png), June 2025](images/08-interfaces-cli.png){fig-alt="Dark terminal window with a large ASCII-art banner reading GEMINI, three numbered tips for getting started, a prompt asking for a short paragraph, the agent's plan to search the web and read README and docs files, a bordered box for the GoogleSearch tool call, and a status bar reading ~/code/gemini-cli (release*), no sandbox (see /docs), gemini-2.5-pro (99% context left)"}
+
+| Interface | What it is | Use it when… |
+|---|---|---|
+| **Web** | chat in the browser; the free tier picks the model for you | quick questions, research, writing, image generation |
+| **IDE** | Copilot and friends inside your editor; the model lives in a dropdown (Copilot Pro and up) | writing, debugging, explaining code; completion in context |
+| **CLI** | an agent in the terminal (e.g. Claude Code, Mistral Vibe) | automation, whole-project tasks, scripts, build and test loops |
+| **Desktop app** | installed client, same models as the web app | you work daily in one tool and want shortcuts, local files, offline UI |
+
+::: callout-tip
+## Rule of thumb
+
+- **A quick question** → web chat
+- **Real code** → the IDE
+- **Repetitive or whole-project work** → a CLI agent
+- **Your daily companion** → a desktop app
+
+The rule follows how much context the tool can see, not what the plan costs.
+:::
+
+### What the IDE can reach on your PC
+
+An extension is not a document, it is a program. VS Code's documentation is
+blunt: the extension host runs with the **same permissions as the editor**, so it
+can read and write files, open connections, start processes and change settings.
+There is no sandbox, and Microsoft states that Restricted Mode *cannot* stop a
+malicious extension from executing code and ignoring it.
+
+| What runs | What it can reach by default | What actually limits it |
+|---|---|---|
+| The AI assistant extension | your workspace and open files – and in principle every file your account can read | publisher trust and your own restraint, not a sandbox |
+| A malicious extension | SSH keys, browser profile and cookies, `.env` files with API keys, invoices, photos, network shares | marketplace scanning catches some of them, not all |
+| An agent in agent mode | terminal commands run under your account, so the home directory and other drives come into reach | per-command approval – unless "allow all" or Autopilot is switched on |
+| An MCP server | turns model text into actions; after the project is trusted it can start without another prompt | only the servers you connect, and your review of them |
+
+Not theoretical: the self-spreading **GlassWorm** campaign reached an estimated
+35,800 installs in October 2025, hiding its code in invisible Unicode characters;
+in January 2026 two "AI assistant" extensions with about 1.5 million installs
+were reported to be sending source code abroad.
+
+::: callout-warning
+## The risky part is the permission, not the model
+
+An assistant that may read your project may read everything else your account can
+reach, and "allow all" removes the last checkpoint.
+
+- **The shared school PC.** Browser profile, network share, other people's
+  folders. An agent asked to "clean up the folder" deletes what you never showed
+  it.
+- **The trusted instruction that wasn't.** A README or an MCP tool result that
+  reads like an instruction becomes an action on your machine.
+
+The model is not the attacker here. It is the hand holding your permissions.
+:::
+
+Habits that cover most of it:
+
+- **Install fewer extensions**, from verified publishers, and read what an update
+  adds. Every extension is a program with your rights.
+- **Keep per-command approval on** – no "allow all" or Autopilot on a machine
+  that holds your real data.
+- **Open the project folder, not your home directory**, and keep secrets out of
+  it: a `.env` with an API key is exactly what a compromised extension looks for.
+- **On a school machine behave like a guest:** log out, store no tokens, do not
+  set agents loose on shared drives. Schools can restrict installation with the
+  `extensions.allowed` setting.
+
+## 5. Prompting Basics
+
+A useful prompt answers four questions: **who** is talking (role), **what** the
+situation is (context), **what** should happen (task) and **how** the answer
+should look (format).
+
+> Bad: "make it work"
+>
+> Better: "Explain why this C program segfaults. I compile with gcc on Linux,
+> here is the stack trace: …"
+
+### Why some prompts work and others don't
+
+A model estimates, token by token, the most probable continuation given
+everything before it – and the prompt *is* everything before it (Brown et al.
+2020). A vague prompt leaves that spread wide, so the answer lands in the middle:
+fluent, general, not about your problem. A precise prompt narrows the spread until
+the answer you want is the likely one. The model is not worse after lunch; the
+prompt is.
+
+::: callout-note
+## The polite version of "garbage in, garbage out"
+
+An answer can only be as precise as the question, and a model will not ask for
+what it is missing – it fills the gap with the most probable guess, in the same
+confident tone as a fact you supplied. When the answer is useless, the diagnosis
+is usually "the prompt was a wish, not a specification" – fixable in a minute,
+and your half of the work.
+:::
+
+### What the research shows
+
+| Study | What they changed | What happened |
+|---|---|---|
+| Brown et al. 2020 (GPT-3) | same model, task demonstrated in the prompt instead of only named | TriviaQA 64.3% → 71.2% with a handful of examples |
+| Wei et al. 2022 | asked for intermediate reasoning steps | GSM8K with PaLM 540B: 17.9% → 56.9% |
+| Kojima et al. 2022 | added one sentence: "Let's think step by step" | MultiArith 17.7% → 78.7%, GSM8K 10.4% → 40.7% |
+| Sclar et al. 2024 (ICLR) | nothing but the formatting of an identical prompt | up to 76 accuracy points apart, median 7.5 (LLaMA-2-13B) |
+| Liu et al. 2023 (TACL) | moved the relevant passage around inside a long context | 75.8% at the start, 53.8% in the middle, 63.2% at the end |
+
+Four levers, in the order they usually repay the effort:
+
+- **Show, don't describe.** One example beats a paragraph describing it – a model
+  imitates a pattern better than it follows a specification.
+- **Ask for the working** when the task involves arithmetic, units or logic: it
+  changes what the model computes. Very small models can get worse (4.9% → 4.1%
+  for the 8B model in Wei et al.).
+- **Structure the text**: headings, blank lines, fenced code, one question per
+  paragraph. On flagship models by 2025 the effect was down to about 3 points,
+  so it shrank with scale but did not vanish.
+- **Put the important part at the start or the end.** In the middle it scores
+  53.8% in Liu et al. – *worse than no document at all* (56.1%).
+
+Then iterate. First answer ≠ final answer: shorter, more formal, one more
+example. Ask again.
+
+## 6. Sources & Further Reading
+
+- [GitHub Education](https://github.com/education) – free Copilot for students;
+  [Copilot Student](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students)
+  is what students get
+- [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+  · [Microsoft DPF entities](https://www.microsoft.com/en-us/privacy/microsoft-data-privacy-framework-covered-entities)
+  – where student documents are processed
+- Your school's IT and data-protection guidelines (see Moodle)
+
+Model catalogues – the pages that stay current when a version number changes:
+[OpenAI](https://developers.openai.com/api/docs/models/all) ·
+[Anthropic](https://platform.claude.com/docs/en/models/overview) ·
+[Mistral](https://docs.mistral.ai/models) ·
+[Gemini](https://aistudio.google.com/docs/models)
+
+Routers: [OpenRouter](https://openrouter.ai/docs/faq) (fees, free models,
+provider selection) · [LiteLLM](https://docs.litellm.ai/docs/)
+
+Prices and benchmarks: [OpenAI](https://developers.openai.com/api/docs/pricing) ·
+[Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) ·
+[Mistral](https://docs.mistral.ai/inference/pricing) ·
+[Artificial Analysis](https://artificialanalysis.ai/) (price index, cost per
+task) · [Terminal-Bench 4.1](https://www.vals.ai/benchmarks/terminal-bench-4-1)
+
+Prompting research:
+
+- Brown et al. (2020), [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165),
+  NeurIPS 2020 – demonstration beats description
+- Wei et al. (2022), [Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903),
+  NeurIPS 2022 – intermediate steps
+- Kojima et al. (2022), [Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916),
+  NeurIPS 2022 – one sentence, large effect
+- Sclar et al. (2024), [Sensitivity to Spurious Features in Prompt Design](https://arxiv.org/abs/2310.11324),
+  ICLR 2024 – formatting alone moves scores
+- Liu et al. (2023), [Lost in the Middle](https://arxiv.org/abs/2307.03172),
+  TACL 12 – position of the passage
+- Seleznyov et al. (2025), [When Punctuation Matters](https://aclanthology.org/2025.findings-emnlp.1109),
+  EMNLP 2025 – the effect on newer models
+
+IDE security:
+
+- [Extension runtime security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security)
+  – what an extension may do, and what Restricted Mode cannot stop
+- [Agent approvals](https://code.visualstudio.com/docs/agents/run/approvals)
+  – per-command approval versus allow-all
+- [GlassWorm](https://www.bleepingcomputer.com/news/security/self-spreading-glassworm-malware-hits-openvsx-vs-code-registries/),
+  October 2025 · [AI assistant extensions](https://thehackernews.com/2026/01/malicious-vs-code-ai-extensions-with-15.html),
+  January 2026
+
+AI and mathematics:
+
+- [Gemini Deep Think at the IMO 2025](https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/)
+  · [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
+  – the 2024 and 2025 results behind the timeline
+- [The Alpöge–Claude proof of the Riemann hypothesis](https://en.wikipedia.org/wiki/The_Alp%C3%B6ge-Claude_proof_of_the_Riemann_hypothesis)
+  – what is claimed, what is checked
+- [OpenAI's Beal conjecture claim](https://mlq.ai/news/openai-posts-a-claimed-proof-of-beals-conjecture-a-1m-prize-problem/)
+  – Lean-formalised, unverified
+
+### Legal sources (Austria)
+
+All links go to RIS, the official Rechtsinformationssystem of the republic.
+
+- [§ 21 ABGB](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=21&Artikel=&Anlage=&Uebergangsrecht=)
+  – minority ends with the 18th birthday, *unmündig* under 14
+- [§ 170 ABGB](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=170&Artikel=&Anlage=&Uebergangsrecht=)
+  – consent of the representative; pocket money, own income and everyday
+  purchases as exceptions
+- [§ 865 ABGB](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=865&Artikel=&Anlage=&Uebergangsrecht=)
+  – approval of the representative, contract pending until it arrives
+- [Art. 2 § 4 DSG](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001597&Artikel=2&Paragraf=4&Anlage=&Uebergangsrecht=)
+  – consent to information-society services from 14
+- [§ 11 FAGG](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20008847&Paragraf=11&Anlage=&Uebergangsrecht=)
+  – 14-day right of withdrawal for distance contracts
+- [GDPR, Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+  – Art. 8 age of consent, Art. 4(5) pseudonymisation, Recital 26 and
+  Art. 32(1)(a) on anonymous data and security measures
+
+### Image credits
+
+Six figures, all taken from Wikimedia Commons. Licences as stated on the
+respective file page; check them before you republish a figure elsewhere.
+
+| Figure | Author | Licence |
+|---|---|---|
+| AI history timeline | Tarjomyar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| ELIZA conversation | unknown | public domain |
+| Hype cycle | Olga Tarkovskiy (concept: Gartner) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Web chat screenshot | Google | public domain (per Commons) |
+| VS Code screenshot | Microsoft | public domain (per Commons) |
+| Gemini CLI screenshot | Google | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
