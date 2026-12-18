@@ -27,8 +27,8 @@ leer bleibt und wie du die Regeln in einem echten Projekt änderst.
 ## Voraussetzungen
 
 - KiCad 10 ist installiert (siehe [Installationsanleitung](/posts/01-kicad-installation/))
-- Das InHouse-Plug-in inklusive der InHouse-Vorlage ist installiert
-  (siehe [InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/))
+- Das InHouse-Paket inklusive der InHouse-Vorlage ist installiert
+  (siehe [InHouse-Paket installieren](/posts/02-kicad-inhouse-plugin/))
 
 ::: callout-important
 ### Die Regeln sind da – nur nicht im Editor
@@ -126,7 +126,7 @@ vollkommen leer aussieht.
 ### Häufiger Denkfehler: die Vorlage "reparieren"
 Wer die Werte direkt in der installierten Vorlage ändert, ändert nur zukünftige
 Projekte – bestehende bleiben unverändert. Zusätzlich kann ein Update des
-InHouse-Plug-ins die Vorlage überschreiben. Trag deine Abweichungen deshalb im
+InHouse-Pakets die Vorlage überschreiben. Trag deine Abweichungen deshalb im
 Projekt ein.
 :::
 
@@ -134,7 +134,7 @@ Projekt ein.
 
 - Wie du eine Vorlage importierst und daraus ein Projekt startest, steht im
   Beitrag [KiCad: Projektvorlagen importieren und nutzen](/posts/07-kicad-projektvorlagen/).
-- Installation und Einrichtung des InHouse-Plug-ins:
-  [KiCad: InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/).
+- Installation und Einrichtung des InHouse-Pakets:
+  [KiCad: InHouse-Paket installieren](/posts/02-kicad-inhouse-plugin/).
 - Vom Schaltplan über das Layout bis zu DRC und Fertigungsdaten:
   [KiCad: Erste Schritte – Schaltplan und Leiterplatte](/posts/04-kicad-erste-schritte/).

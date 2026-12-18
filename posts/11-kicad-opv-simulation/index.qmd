@@ -22,7 +22,7 @@ in KiCad auf und untersuchen sie mit den Simulationstools von KiCad.
 
 ## Voraussetzungen und Vorbereitung
 
-- KiCad 10 und das [InHouse-Plug-in](/posts/02-kicad-inhouse-plugin/)
+- KiCad 10 und das [InHouse-Paket](/posts/02-kicad-inhouse-plugin/)
 - Grundkenntnisse der Simulation, wie im
   [Beitrag zur Kondensator-Ladung](/posts/05-kicad-kondensator-simulation/)
 - Ein OPV-Symbol mit einem passenden ngspice-Simulationsmodell; die InHouse-Bibliothek enthält mehrere Modelle.
@@ -142,7 +142,7 @@ dem Eingang um 180° phasenverschoben.
 Damit stimmen die Kurvenverläufe mit den Erwartungen überein.
 
 ::: callout-tip
-Wenn du das InHouse-Plug-in verwendet hast, werden die
+Wenn du das InHouse-Paket verwendet hast, werden die
 Simulationsergebnisse direkt als CSV-Datei exportiert. Das erlaubt dir,
 die Kurvenverläufe genauer zu analysieren und professionelle Diagramme zu
 erstellen. Das geht am besten mit Excel, Python oder der KI deines

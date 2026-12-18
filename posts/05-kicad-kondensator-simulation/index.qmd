@@ -11,8 +11,8 @@ In diesem Beitrag simulieren wir eine einfache **RC-Schaltung (Widerstand-Konden
 mit dem eingebauten ngspice-Simulator und untersuchen die Ladung des Kondensators.
 
 ::: callout-important
-### Wir arbeiten mit dem InHouse-Plug-in
-Diese Anleitung nutzt ausschließlich die Bauteile aus dem InHouse-Plug-in und das Projekt wird mit der InHouse-Vorlage angelegt. Falls noch nicht geschehen: [InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/) – dort steht auch, wie du die Standard-Bibliotheken deaktivierst, sodass nur die InHouse-Bauteile erscheinen.
+### Wir arbeiten mit dem InHouse-Paket
+Diese Anleitung nutzt ausschließlich die Bauteile aus dem InHouse-Paket und das Projekt wird mit der InHouse-Vorlage angelegt. Falls noch nicht geschehen: [InHouse-Paket installieren](/posts/02-kicad-inhouse-plugin/) – dort steht auch, wie du die Standard-Bibliotheken deaktivierst, sodass nur die InHouse-Bauteile erscheinen.
 :::
 
 ## Was du lernst
@@ -25,8 +25,8 @@ Diese Anleitung nutzt ausschließlich die Bauteile aus dem InHouse-Plug-in und d
 ## Voraussetzungen
 
 - KiCad 10 installiert (siehe [Installationsguide](/posts/01-kicad-installation/))
-- InHouse-Plug-in installiert (siehe [InHouse-Plug-in installieren](/posts/02-kicad-inhouse-plugin/))
-- InHouse-Bibliotheken eingerichtet (siehe [Eigene Bibliotheken als Plug-in installieren](/posts/03-kicad-bibliotheken-als-plugin/))
+- InHouse-Paket installiert (siehe [InHouse-Paket installieren](/posts/02-kicad-inhouse-plugin/))
+- InHouse-Bibliotheken eingerichtet (siehe [Eigene Bibliotheken als Paket installieren](/posts/03-kicad-bibliotheken-als-plugin/))
 
 ## Schritt 1: Neues Projekt anlegen
 

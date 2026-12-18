@@ -104,9 +104,9 @@ ist, bevor du weiterarbeitest.
 ## An der Schule: InHouse-Vorlage
 
 Statt eines leeren Projekts arbeiten wir an der Schule mit dem
-InHouse-Plug-in samt Projektvorlage. Wie du das Plug-in installierst
+InHouse-Paket samt Projektvorlage. Wie du es installierst
 und dein erstes Projekt mit der InHouse-Vorlage anlegst, erfährst du im
-Beitrag [KiCad: InHouse-Plug-in installieren](../02-kicad-inhouse-plugin/).
+Beitrag [KiCad: InHouse-Paket installieren](../02-kicad-inhouse-plugin/).
 :::
 
 ::: callout-tip

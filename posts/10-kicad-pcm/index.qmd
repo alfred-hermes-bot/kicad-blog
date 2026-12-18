@@ -70,5 +70,5 @@ Wähle das Paket in **Aktualisierungen (Updates)** oder installiere eine neuere 
 Wähle **Deinstallieren (Uninstall)** beim gewünschten Paket und bestätige die Änderung mit **Änderungen anwenden (Apply Pending Changes)**.
 
 ::: callout-note
-Für das InHouse-Plug-in mit seinen Bauteilen und Vorlagen verwende die [gesonderte Installationsanleitung](../02-kicad-inhouse-plugin/).
+Für das InHouse-Paket mit seinen Bauteilen und Vorlagen verwende die [gesonderte Installationsanleitung](../02-kicad-inhouse-plugin/).
 :::

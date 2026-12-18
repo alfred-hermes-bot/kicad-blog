@@ -27,7 +27,7 @@ Ergebnisse gegen die Wahrheitstabellen aus dem Datenblatt.
 
 ## Voraussetzungen und Vorbereitung
 
-- KiCad 10 und das [InHouse-Plug-in](/posts/02-kicad-inhouse-plugin/)
+- KiCad 10 und das [InHouse-Paket](/posts/02-kicad-inhouse-plugin/)
 - Grundkenntnisse der Simulation, z. B. aus dem
   [Beitrag zur Kondensator-Ladung](/posts/05-kicad-kondensator-simulation/)
   oder der [OPV-Simulation](/posts/11-kicad-opv-simulation/)
@@ -219,7 +219,7 @@ Diagramme in diesem Beitrag entstehen genau so.
 ::: callout-note
 ### Hinweis zu den Modellen
 
-Mit einer **älteren** Installation des InHouse-Plug-ins können zwei
+Mit einer **älteren** Installation des InHouse-Pakets können zwei
 Modell-Eigenheiten auftreten, die inzwischen behoben sind:
 
 - Die Gattermodelle verwendeten in den B-Quellen die Funktion `if(...)`.

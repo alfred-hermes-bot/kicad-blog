@@ -1,5 +1,5 @@
 ---
-title: "KiCad: InHouse-Plug-in installieren"
+title: "KiCad: InHouse-Paket installieren"
 author: ["Human", "Mistral Vibe (KI Assistent)"]
 order: 2
 date: 2026-12-10
@@ -112,7 +112,7 @@ Für die Footprints gilt dasselbe im Leiterplatteneditor (PCB Editor): Dort hei�
 KiCad bringt tausende Standard-Bauteile mit, die sofort aktiv sind – im Dialog **Symbol wählen (Choose Symbol)** verlierst du als Einsteiger leicht den Überblick. Wenn du nur mit den InHouse-Bauteilen arbeiten willst: **Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries)** und in der Spalte **Aktiv (Active)** bei allen Bibliotheken außer `PCM_InHouse_Libary` das Häkchen entfernen; dasselbe im Leiterplatteneditor unter **Footprintbibliotheken verwalten (Manage Footprint Libraries)** für `PCM_InHouse_Libary_Footprints`. Gelöscht wird dabei nichts: Ein Häkchen bringt jede Bibliothek zurück.
 :::
 
-## InHouse-Plug-in aktualisieren
+## InHouse-Paket aktualisieren
 
 **1.** **Öffne** die PCM (Strg+M) und wähle in der Repository-Auswahl das HTL-Repository.
 
@@ -144,4 +144,4 @@ Im Schulnetz brauchst du das nicht: Dort aktualisiert die PCM das Paket selbst. 
 
 - Nach der Installation stehen dir die InHouse-Bauteile und die InHouse-Vorlage in allen Projekten zur Verfügung.
 - Die grundlegende Bedienung der PCM wird im Beitrag [KiCad: Die Plugin- und Content-Verwaltung](/posts/10-kicad-pcm/) erklärt.
-- Die dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag [KiCad: Eigene Bibliotheken als Plug-in installieren](/posts/03-kicad-bibliotheken-als-plugin/) beschrieben.
+- Die dazu passenden Symbol- und Footprint-Bibliotheken installierst du wie im Beitrag [KiCad: Eigene Bibliotheken als Paket installieren](/posts/03-kicad-bibliotheken-als-plugin/) beschrieben.
