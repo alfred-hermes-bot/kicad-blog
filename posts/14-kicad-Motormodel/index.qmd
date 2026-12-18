@@ -1,0 +1,424 @@
+---
+title: "KiCad: Gleichstrommotor simulieren – das Modell Motor_DC"
+author: ["Human", "Mistral Vibe (KI Assistent)"]
+order: 5.7
+date: 2026-12-18
+categories: [Anleitung, Simulation, KiCad, Motor, Analogtechnik]
+description: "Das Simulationsmodell Motor_DC aus dem Paket htl-simulation: eine Gleichstrommaschine mit Ankerwicklung, Gegenspannung, Trägheit und Reibung, samt fünf Messgrößen, die direkt in der Signalliste des Simulators stehen."
+draft: false
+---
+
+Ein **Gleichstrommotor** ist im Modell nichts anderes als eine Reihenschaltung
+aus Widerstand, Induktivität und einer Gegenspannungsquelle, die der Drehzahl
+folgt – plus einer Mechanik, die das Drehmoment in eine Drehzahl umwandelt. Das
+Paket **htl-simulation** bringt dieses Modell als fertiges Symbol `Motor_DC`
+mit: zwei elektrische Anschlüsse und fünf Messgrößen, die du ohne
+Zusatzbeschaltung als Spannung im Simulator ablesen kannst.
+
+Wir bauen in diesem Beitrag die Treiberschaltung eines kleinen Motors auf – 12 V
+über einen MOSFET getaktet, Freilaufdiode, PWM – und prüfen anschließend, ob die
+Simulation das tut, was das Datenblatt verspricht: Drehmoment proportional zum
+Ankerstrom, Gegenspannung proportional zur Drehzahl.
+
+## Was du lernst
+
+- Das Symbol `Motor_DC` aus **PCM_Simulation_Libary** platzieren und beschalten
+- Die Maschinenkonstanten im Feld `Sim.Params` ändern, ohne das Modell zu öffnen
+- Die fünf Messpins `w`, `ia`, `emf`, `tq` und `up` als Spannungen ablesen und in
+  Drehzahl, Strom und Drehmoment umrechnen
+- Eine PWM-Treiberschaltung mit MOSFET und Freilaufdiode simulieren
+- Die Transientenanalyse als SPICE-Direktive `.tran` in den Schaltplan schreiben
+- Die Kurven aus `sim_tran1.csv` mit Python zeichnen
+
+## Voraussetzungen
+
+- KiCad 10 und das Paket **htl-simulation**, installiert über die
+  [Plugin- und Inhaltsverwaltung](/posts/10-kicad-pcm/) oder mit
+  **Install from file …**
+- Das [InHouse-Paket](/posts/02-kicad-inhouse-plugin/) für Vorlage,
+  Bauteilbibliothek und den automatischen CSV-Export
+- Grundkenntnisse der Simulation, etwa aus der
+  [Kondensator-Ladung](/posts/05-kicad-kondensator-simulation/) oder der
+  [OPV-Simulation](/posts/11-kicad-opv-simulation/)
+
+Nach dem Neustart von KiCad erscheint die Bibliothek als
+**PCM_Simulation_Libary**. Sie enthält nur vier Symbole: `BSOURCE`, `ESRC`,
+`VCSW` und `Motor_DC` – gedacht für Kurse, in denen nicht die 22 000 Bauteile
+der KiCad-Bibliotheken, sondern nur die Simulationsbausteine sichtbar sein
+sollen.
+
+## Das Modell ansehen
+
+![Symbol Motor_DC: Kreis mit M, zwei Anschlüsse + und -, rechts ein Kästchen mit den Messpins w, ia, emf, tq und up](images/motor_symbol.svg){fig-alt="Symbol Motor_DC in KiCad: oben Pin 1 mit +, unten Pin 2 mit -, rechts ein Rechteck mit den fünf Messpins 3 w, 4 ia, 5 emf, 6 tq und 7 up" width="45%"}
+
+Links der Motor, rechts die Messgruppe:
+
+| Pin | Name | Bedeutung | im Ersatzbild |
+|---|---|---|---|
+| 1 | `+` | Ankeranschluss, Plusseite | – |
+| 2 | `-` | Ankeranschluss, Minusseite | – |
+| 3 | `w` | Drehzahl, 1 V entspricht 1 rad/s | Strom im mechanischen Zweig |
+| 4 | `ia` | Ankerstrom, 1 V entspricht 1 A | Strom durch die Wicklung |
+| 5 | `emf` | Gegenspannung | Spannung an der Ersatzquelle |
+| 6 | `tq` | Drehmoment, 1 V entspricht 1 N·m | Kt · ia |
+| 7 | `up` | Spannung am Parallelzweig | Verlustzweig Rp, Lp |
+
+Die Konstanten stecken als Parameter im Modell und sind pro Instanz änderbar:
+
+| Parameter | Wert | Bedeutung |
+|---|---|---|
+| `Ra` | 5,5 Ω | Ankerwiderstand |
+| `La` | 50 µH | Ankerinduktivität |
+| `Ke` | 900 µV·s/rad | Gegenspannungskonstante |
+| `Kt` | 900 µN·m/A | Drehmomentkonstante |
+| `J` | 15 nF | Trägheit, im Ersatzbild eine Kapazität |
+| `Bfric` | 300 nS | Reibung, im Ersatzbild ein Leitwert |
+| `Rp` | 5,5 Ω | paralleler Verlustwiderstand |
+| `Lp` | 300 µH | parallele Verlustinduktivität |
+
+::: callout-note
+## Warum F und S bei J und Bfric?
+
+Die Mechanik wird im Modell elektrisch nachgebildet: Das Drehmoment ist ein
+Strom, die Drehzahl eine Spannung. Dann wirkt die Trägheit wie eine
+Kapazität (15 nF) und die Reibung wie ein Leitwert (300 nS). Das Verhältnis
+beider ergibt die mechanische Zeitkonstante: τ = J/Bfric = 50 ms. Genau das
+siehst du später im Anlaufdiagramm.
+:::
+
+## Projekt anlegen
+
+**1.** **Starte** KiCad und wähle **Datei → Neues Projekt aus Vorlage …**.
+
+**2.** **Nimm** die Vorlage **InHouse** – sie bringt Schriftfeld,
+Designregeln und den `.control`-Block mit, der die Messwerte später
+automatisch als `sim_tran1.csv` in den Projektordner schreibt.
+
+**3.** **Benenne** das Projekt zum Beispiel **Motor-Simulation**.
+
+## Treiberschaltung aufbauen
+
+Der Motor hängt an 12 V, geschaltet von einem MOSFET, mit Freilaufdiode und
+einem PWM-Signal am Gate. Das ist die Standardschaltung für einen
+Gleichstrommotor an einer Gleichspannung.
+
+![Schaltplan der Treiberschaltung: Motor M1 mit Messpins, 12-V-Quelle V2, Freilaufdiode D1, MOSFET Q1, Gate-Widerstände und PWM-Quelle V1](images/schaltplan.svg){fig-alt="A4-Schaltplan im HTL-Schriftfeld: oben Motor M1 mit den fünf Messpins w, ia, emf, tq und up, daneben die 12-V-Quelle V2 und die Freilaufdiode D1, unten der MOSFET Q1 mit R_g1 100 Ω, R_gs1 100 kΩ und der Pulsquelle V1"}
+
+**1.** **Platziere** `Motor_DC` aus **PCM_Simulation_Libary** und dreh es so,
+dass Pin 1 (`+`) oben liegt.
+
+**2.** **Lege** die Versorgung an: `VDC` mit 12 V von `U_B` nach `GND`.
+
+**3.** **Schalte** die Minusseite über einen `IRF540N`: Drain an den Knoten
+`SW`, Source an `GND`, Gate über 100 Ω an die Pulsquelle und über 100 kΩ nach
+`GND`.
+
+**4.** **Setze** die Freilaufdiode `DI_1N5818` parallel zum Motor, Kathode an
+`U_B`, Anode an `SW`.
+
+**5.** **Stelle** die Pulsquelle `V1` auf **PULSE(0 12 0 100n 100n 5m 10m)**:
+100 Hz, 50 % Tastverhältnis, also 5 ms ein und 5 ms aus.
+
+**6.** **Verbinde** die fünf Messpins jeweils über einen kurzen Draht mit einem
+Netzlabel – `w`, `ia`, `emf`, `tq` und `up`. Damit heißen die Netze im
+Simulator `V(/w)`, `V(/ia)` und so weiter.
+
+::: callout-tip
+## Messpins dürfen offen bleiben
+
+Jeder Messpin ist im Modell gegen Masse definiert. Du kannst den Pin also offen
+lassen, ohne dass etwas „schwebt“ oder die Simulation scheitert – du siehst die
+Größe dann nur nicht in der Signalliste. Ein kurzer Draht mit Label genügt, um
+sie sichtbar zu machen, und ein angeschlossener Verbraucher zieht seinen Strom
+über die Messquelle, nie über die Maschine.
+:::
+
+## Konstanten einstellen
+
+Die Werte des Modells stehen im Feld `Sim.Params` des Symbols. Du musst die
+Modelldatei also nie öffnen.
+
+**1.** **Wähle** das Symbol aus und drücke **E**, um die Eigenschaften zu
+öffnen. Dasselbe erreicht ein Doppelklick auf das Symbol.
+
+**2.** **Suche** in der Liste die Zeile `Sim.Params`. Sie enthält
+`Ra=5.5 La=50u Ke=900u Kt=900u J=15n Bfric=300n Rp=5.5 Lp=0.3m`.
+
+**3.** **Ändere** dort zum Beispiel `Ra=5.5` auf `Ra=12` und simuliere erneut –
+der Ankerstrom sinkt, die Drehzahl steigt langsamer. Jeder Parameter wirkt nur
+auf diese eine Instanz. Ausführlicher geht es im Dialog **Simulation Model …**,
+der dieselben Eigenschaften anbietet.
+
+## Simulation starten
+
+**1.** **Öffne** im Schaltplaneditor den Simulator: **Inspect → Simulator**.
+
+**2.** **Lege** in der Signalliste eine **Transientenanalyse** an und trage
+**Time step** 2 µs, **Final time** 100 ms und **Start time** 0 ein.
+
+**3.** **Starte** die Analyse mit **Starte Simulation**.
+
+**4.** **Wähle** rechts in der Signalliste `V(/sw)`, `V(/w)`, `V(/ia)` und
+`V(/tq)` aus. Die Größen erscheinen sofort im Diagramm – ohne Ausdrucksfeld und
+ohne interne ngspice-Namen.
+
+### Die Analyse als SPICE-Direktive
+
+Dieselbe Analyse lässt sich statt im Dialog auch als Text in den Schaltplan
+schreiben. Sie steht dann im Netzlistenkopf, gilt für jeden Start und wandert
+mit dem Projekt auf jeden Rechner.
+
+**1.** **Wähle** im Schaltplaneditor **Place → Text hinzufügen** und klicke
+neben das Schaltbild.
+
+**2.** **Tippe** die Zeile `.tran 2u 100m 0 2u` ein. Jede Textzeile, die mit
+einem Punkt beginnt, gibt KiCad als SPICE-Anweisung in die Netzliste weiter.
+
+**3.** **Lade** sie im Simulator mit **Anweisungen aus Schaltplan laden** – danach
+steht dieselbe Transientenanalyse in der Signalliste wie nach Schritt 2 oben.
+
+In der exportierten SPICE-Netzliste steht die Zeile als erste Anweisung über den
+Bauteilen, noch vor dem `.control`-Block der Vorlage.
+
+| Feld | Wert | Bedeutung |
+|---|---|---|
+| Zeitschritt | `2u` | 2 µs, fein genug für die 100 ns Flanken der Pulsquelle |
+| Endzeit | `100m` | 100 ms, also zehn PWM-Perioden und zwei Zeitkonstanten |
+| Startzeit | `0` | ab dem Einschalten aufzeichnen |
+| maximale Schrittweite | `2u` | bremst den Solver an den Schaltflanken |
+
+Die vier Zahlen stehen in genau dieser Reihenfolge: `.tran <Schritt> <Ende>
+<Start> <Maximum>`. Fehlt die letzte, wählt ngspice sie selbst – bei geschalteten
+Strömen wird das Ergebnis dann schnell ungenau.
+
+::: callout-note
+## Zwei Anweisungen, zwei Aufgaben
+
+Die Analyse und der CSV-Export sind getrennt. Das `.tran` oben sagt, *wie lange*
+und *wie fein* gerechnet wird; der `.control`-Block aus der Vorlage
+(Abschnitt *Projekt anlegen*) sagt, *was mit den Ergebnissen passiert*, und
+schreibt `sim_tran1.csv`. Beide stehen als eigener Text im Schaltplan, und beide
+gehören dazu: ohne das `.tran` rechnet der Simulator nur das, was im
+Analysefenster eingestellt ist, ohne den `.control`-Block bleibt die CSV aus.
+:::
+
+## Ergebnisse
+
+Nach 100 ms hat der Motor rund 2,2 · 10³ rad/s erreicht. Der Ankerstrom sinkt im
+Mittel von rund 1 A auf 0,78 A, weil die Gegenspannung mit der Drehzahl wächst.
+Die Mittelwerte je PWM-Periode:
+
+| Zeitfenster | Drehzahl n in rad/s | Ankerstrom i in A | Drehmoment M in mN·m |
+|---|---|---|---|
+| 0 … 10 ms | 433 | 1,02 | 0,92 |
+| 40 … 50 ms | 1718 | 0,81 | 0,73 |
+| 90 … 100 ms | 2194 | 0,78 | 0,70 |
+
+![Vier Diagramme über 100 ms: Schaltknoten mit 100-Hz-Rechteck, ansteigende Drehzahl, Ankerstrom mit Rippel und Drehmoment](images/motor_zeitverlauf.png){fig-alt="2x2-Diagramm: u(/sw) als Rechteck zwischen 0 V und 12 V mit zehn Perioden, n(/w) steigt von 0 auf über 2000 rad/s, i(/ia) pendelt zwischen 2 A und leicht negativen Werten, M(/tq) folgt dem Strom zwischen 1,9 mN·m und -0,1 mN·m"}
+
+Zwei Dinge lohnen sich genauer anzusehen:
+
+- Der **Ankerstrom** ist kein glatter Wert. Während der Einschaltzeit steigt er
+  auf gut 2 A, in der Ausschaltzeit fließt er über die Freilaufdiode weiter und
+  wird leicht negativ. Erst die Trägheit macht daraus eine ruhige Drehzahl.
+- Die **Drehzahl** steigt mit einer Zeitkonstante in der Größenordnung von
+  J/Bfric = 50 ms an. Nach dieser Zeit sind rund 1,6 · 10³ rad/s erreicht.
+
+![Links der Drehzahlverlauf mit markierter Zeitkonstante 50 ms, rechts ein Ausschnitt von 10 ms mit dem Stromrippel einer PWM-Periode](images/motor_anlauf.png){fig-alt="Zwei Diagramme: links n(/w) über 100 ms mit gestrichelter Linie bei 50 ms, rechts i(/ia) über 10 ms mit Sprung auf 2,15 A, langsamem Abfall und Freilauf auf etwa -0,1 A"}
+
+## Messgrößen lesen
+
+Die Messpins geben ihre Größe als Spannung aus. Damit du die Kurven richtig
+interpretierst, hier die Umrechnung – und zwei Proben, die das Modell selbst
+bestehen muss:
+
+| Anzeige im Simulator | Bedeutung | Probe |
+|---|---|---|
+| `V(/w)` = 2194 V | n = 2194 rad/s | – |
+| `V(/emf)` = 1,97 V | Gegenspannung | `V(/emf)` / `V(/w)` = 900,0 µV·s/rad = `Ke` |
+| `V(/ia)` = 0,78 V | i = 0,78 A | – |
+| `V(/tq)` = 0,70 mV | M = 0,70 mN·m | `V(/tq)` / `V(/ia)` = 900,0 µN·m/A = `Kt` |
+| `V(/up)` ≈ `V(/sw)` | Spannung am Parallelzweig | – |
+
+Beide Quotienten stimmen auf drei Stellen mit den eingestellten Konstanten
+überein – die Maschine rechnet also mit genau den Werten aus `Sim.Params`.
+
+::: callout-warning
+## Nicht den Pin-Strom ablesen
+
+In der Signalliste stehen neben den Netzspannungen auch Ströme wie `I(XM1:w)`.
+Bei einem offenen Messpin ist das nur der Rechenrest des Solvers (rund 10⁻¹⁵ des
+Werts) und keine Messgröße. Nimm immer die **Spannung** des Netzes, also
+`V(/w)` und nicht `I(XM1:w)`.
+:::
+
+## Diagramme aus der CSV
+
+Die InHouse-Vorlage schreibt bei jedem Start der Simulation alle Kurven als
+`sim_tran1.csv` in den Projektordner – eine Kopfzeile mit den Netznamen, danach
+eine Zeile je Zeitpunkt. Das Skript im Anhang liest diese Datei und zeichnet
+daraus die beiden Diagramme dieses Beitrags; zusätzlich rechnet es die Proben
+aus der Tabelle oben nach:
+
+```text
+gelesen: sim_tran1.csv
+Drehzahl n: 598 rad/s bei 5 ms, 1645 rad/s bei 50 ms, 2338 rad/s bei 95 ms
+U(/emf)/n = 900.0 µV·s/rad    (Modell: Ke = 900)
+M(/tq)/i  = 900.0 µN·m/A      (Modell: Kt = 900)
+Eine mechanische Zeitkonstante J/Bfric = 50 ms entspricht hier 1645 rad/s
+Diagramme geschrieben nach images/
+```
+
+Aufruf im Projektordner, in dem die CSV liegt:
+
+```bash
+python run_sim.py sim_tran1.csv
+```
+
+Die Diagramme schreibt das Skript in den Ordner `images/` neben dem Skript –
+kopierst du `run_sim.py` in deinen Projektordner, entsteht der Ordner dort.
+
+## Zusammenfassung
+
+- Das Paket **htl-simulation** liefert mit `Motor_DC` eine vollständige
+  Gleichstrommaschine: Ankerwicklung, Gegenspannung, Trägheit, Reibung und
+  Verlustzweig.
+- Die fünf Messpins `w`, `ia`, `emf`, `tq` und `up` stehen als Spannungen in der
+  Signalliste; ein kurzer Draht mit Label genügt.
+- Alle Konstanten sind Parameter im `Sim.Params`-Feld und pro Instanz änderbar.
+- Die Analyse steht als `.tran 2u 100m 0 2u` im Schaltplan, der `.control`-Block
+  der Vorlage schreibt die Ergebnisse als CSV – zwei Anweisungen, zwei Aufgaben.
+- Die Simulation bestätigt die beiden Grundgleichungen der Maschine:
+  Gegenspannung proportional zur Drehzahl, Drehmoment proportional zum
+  Ankerstrom – beide mit demselben Zahlenwert 900 µ.
+
+Wer das Modell für eine andere Maschine braucht, ändert `Ke`, `Kt`, `Ra` und
+`La` und lässt die Mechanik zunächst stehen; erst wenn auch das Anlaufverhalten
+stimmen soll, kommen `J` und `Bfric` dazu.
+
+## Anhang: `run_sim.py` – Diagramme aus der CSV
+
+```{.python filename="run_sim.py"}
+"""Zeichnet die Diagramme des Motor-Modells aus der sim_tran1.csv, die die
+InHouse-Vorlage bei jedem Simulationsstart in den Projektordner schreibt.
+
+Usage:  python run_sim.py [pfad/zur/sim_tran1.csv]
+        (ohne Argument wird sim_tran1.csv im aktuellen Ordner gelesen)
+"""
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("sim_tran1.csv")
+OUT = Path(__file__).parent / "images"
+
+# Die Maschinenkonstanten des Modells. Jeder Messpin gibt seine Größe als
+# Spannung aus: 1 V an /w entspricht 1 rad/s, 1 V an /ia entspricht 1 A, 1 V an
+# /tq entspricht 1 N·m.
+KE = 900e-6      # Vs/rad
+KT = 900e-6      # Nm/A
+J = 15e-9        # "F" im elektrischen Ersatzbild
+BFRIC = 300e-9   # "S" im elektrischen Ersatzbild
+TAU_MECH = J / BFRIC          # 50 ms
+
+
+def read_csv(path):
+    """KiCad schreibt eine Kopfzeile mit den Netznamen, dann eine Zeile je
+    Zeitpunkt (Leerzeichen als Trenner, Zeit in s)."""
+    rows = [line.split() for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    # Die Zeit steht zweimal in der Kopfzeile (als Vektor und als Achse):
+    # je Name gilt die erste Spalte.
+    index = {}
+    for position, name in enumerate(rows[0]):
+        index.setdefault(name.lower(), position)
+    columns = {name: [] for name in index}
+    for row in rows[1:]:
+        for name, position in index.items():
+            columns[name].append(float(row[position]))
+    return columns
+
+
+def pick(columns, net, fallback=None):
+    """Ein Netz suchen: mit Label heißt es /w, ohne Label unconnected-(M1-w-Pad3)."""
+    for name in (net, net.lstrip("/")):
+        if name in columns:
+            return columns[name]
+    if fallback:
+        for name in columns:
+            if fallback in name.replace("_", "-"):
+                return columns[name]
+    raise SystemExit(f"Spalte {net} fehlt in {CSV}: {sorted(columns)}")
+
+
+def plot_overview(t_ms, sw, w, ia, tq):
+    fig, axes = plt.subplots(2, 2, figsize=(9, 5.6), sharex=True)
+    axes.flat[0].plot(t_ms, sw, color="tab:blue")
+    axes.flat[0].set(ylabel="$u$(/sw) in V", title="Schaltknoten: 100-Hz-PWM")
+    axes.flat[1].plot(t_ms, w, color="tab:orange")
+    axes.flat[1].set(ylabel="$n$(/w) in rad/s", title="Drehzahl")
+    axes.flat[2].plot(t_ms, ia, color="tab:green")
+    axes.flat[2].set(xlabel="$t$ in ms", ylabel="$i$(/ia) in A", title="Ankerstrom")
+    axes.flat[3].plot(t_ms, tq, color="tab:red")
+    axes.flat[3].set(xlabel="$t$ in ms", ylabel="$M$(/tq) in mN·m", title="Drehmoment")
+    for ax in axes.flat:
+        ax.grid(alpha=0.3)
+    fig.suptitle("Motor_DC im PWM-Betrieb: die vier Messgrößen über 100 ms")
+    fig.tight_layout()
+    fig.savefig(OUT / "motor_zeitverlauf.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_details(t_ms, w, ia):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.9))
+
+    ax1.plot(t_ms, w, color="tab:orange")
+    ax1.axvline(TAU_MECH * 1000, color="0.4", linestyle="--", linewidth=1)
+    ax1.annotate("$J/B_{\\mathrm{fric}}$ = 50 ms",
+                 xy=(TAU_MECH * 1000, 0.5), xycoords=("data", "axes fraction"),
+                 xytext=(6, 0), textcoords="offset points", fontsize=9, color="0.3")
+    ax1.set(xlabel="$t$ in ms", ylabel="$n$(/w) in rad/s",
+            title="Anlauf: Drehzahl über 100 ms")
+    ax1.grid(alpha=0.3)
+
+    zoom = [(ti, value) for ti, value in zip(t_ms, ia) if ti <= 10]
+    ax2.plot([ti for ti, _ in zoom], [value for _, value in zoom], color="tab:green")
+    ax2.set(xlabel="$t$ in ms", ylabel="$i$(/ia) in A",
+            title="Ausschnitt: Stromrippel im Takt der PWM")
+    ax2.grid(alpha=0.3)
+
+    fig.tight_layout()
+    fig.savefig(OUT / "motor_anlauf.png", dpi=150)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    data = read_csv(CSV)
+    t_ms = [value * 1000 for value in data["time"]]
+    sw = pick(data, "/sw")
+    w = pick(data, "/w", fallback="m1-w-pad3")
+    ia = pick(data, "/ia", fallback="m1-ia-pad4")
+    emf = pick(data, "/emf", fallback="m1-emf-pad5")
+    tq = pick(data, "/tq", fallback="m1-tq-pad6")
+
+    plot_overview(t_ms, sw, w, ia, [value * 1000 for value in tq])
+    plot_details(t_ms, w, ia)
+
+    at = dict(zip(t_ms, w))
+
+    def near(ms):
+        return at[min(at, key=lambda key: abs(key - ms))]
+
+    print(f"gelesen: {CSV.name}")
+    print(f"Drehzahl n: {near(5):.0f} rad/s bei 5 ms, {near(50):.0f} rad/s bei 50 ms, "
+          f"{near(95):.0f} rad/s bei 95 ms")
+    print(f"U(/emf)/n = {emf[-1] / w[-1] * 1e6:.1f} µV·s/rad    (Modell: Ke = {KE * 1e6:.0f})")
+    print(f"M(/tq)/i  = {tq[-1] / ia[-1] * 1e6:.1f} µN·m/A      (Modell: Kt = {KT * 1e6:.0f})")
+    print(f"Eine mechanische Zeitkonstante J/Bfric = {TAU_MECH * 1000:.0f} ms "
+          f"entspricht hier {near(TAU_MECH * 1000):.0f} rad/s")
+    print(f"Diagramme geschrieben nach {OUT.name}/")
+```
