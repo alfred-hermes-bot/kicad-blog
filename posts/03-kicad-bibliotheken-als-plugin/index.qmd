@@ -1,111 +1,116 @@
 ---
-title: "KiCad: Eigene Bibliotheken als Plug-in installieren"
+title: "KiCad: Eigene Bibliotheken als Paket installieren"
 author: ["Human", "Mistral Vibe (KI Assistent)"]
 order: 3
-date: 2026-11-25
+date: 2026-12-18
 categories: [Anleitung, Bibliotheken, KiCad, PCM]
-description: "Importiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Plug-in-Paket von der HTLinn Cloud über die Plugin- und Content-Verwaltung (Plugin and Content Manager)."
+description: "Installiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Paket aus dem HTL-Repository über die Plugin- und Content-Verwaltung (Plugin and Content Manager) – Beispiel: die Raumluftsensor-Bibliothek."
 ---
 
-Installiere eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, SPICE-Modellen und 3D-Modellen als Plug-in-Paket über die Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Die Pakete stammen aus der HTLinn Cloud – derselben Quelle wie das InHouse-Plug-in.
+Eigene Bibliotheken (Libraries) mit Symbolen (Symbols), Footprints, 3D-Modellen und SPICE-Modellen kommen als Paket aus dem Repository der HTLinn Cloud – derselben Quelle wie das InHouse-Paket. Du trägst die Adresse des Repositorys einmal ein, danach installierst und aktualisierst du dort jedes Bibliotheks-Paket direkt in der Plugin- und Content-Verwaltung (Plugin and Content Manager, PCM). Eine ZIP-Datei musst du dafür nicht mehr herunterladen.
+
+Als Beispiel dient in diesem Beitrag das Paket **HTL Raumluftsensor**: Es bringt den Feuchte-/Temperatursensor DHT22, das Wemos D1 Mini (ESP8266), das OLED-Display mit SH1106-Controller und die Leuchtdiode TLDR5800 mit – jeweils mit Footprint und 3D-Modell.
 
 ## Voraussetzungen
 
-- KiCad 10 ist installiert.
-- Du hast die ZIP-Datei des Bibliotheks-Pakets (Libraries) von [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661) heruntergeladen.
-- Die ZIP-Datei wurde nicht entpackt.
+- KiCad 10 ist installiert. Ältere Versionen können das Repository nicht lesen.
+- Du bist im Schulnetz (WLAN oder LAN der HTL Anichstrasse). Von zu Hause nimmst du den Weg am Ende des Beitrags.
 
-## Paket installieren
+## Repository eintragen (einmalig)
 
-**1.** **Lade** die ZIP-Datei über den oben genannten HTLinn-Cloud-Link herunter.
+Kennst du das Repository schon aus dem Beitrag [KiCad: InHouse-Paket installieren](/posts/02-kicad-inhouse-plugin/), ist es bereits eingetragen – dann springe zu **Bibliotheks-Paket installieren**.
 
-**2.** **Starte** die KiCad-Projektverwaltung (KiCad Project Manager).
+**1.** **Starte** die KiCad-Projektverwaltung (KiCad Project Manager).
 
-**3.** **Öffne** über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)** die PCM.
+**2.** **Öffne** über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager)** die PCM – oder drücke **Strg+M**.
 
-**4.** **Wähle** oben rechts **Aus Datei installieren (Install from file…)**.
+**3.** **Wähle** oben neben der Repository-Auswahl **Verwalten … (Manage Repositories)**.
 
-**5.** **Wähle** im Dateidialog die heruntergeladene ZIP-Datei aus. Entpacke sie nicht.
+**4.** **Klicke** **Repository hinzufügen (Add Repository)** und trage als Adresse das HTL-Repository ein:
 
-**6.** **Die** PCM prüft die Paketmetadaten und die Kompatibilität mit deiner KiCad-Version. Klicke zur Installation auf **Installieren (Install)**, falls ein Bestätigungsdialog angezeigt wird.
+```text
+https://cloud.htlinn.ac.at/kicadinternal/pcm/repository.json
+```
 
-**7.** **Schließe** das Plugin- und Content-Verwaltungsfenster (Plugin and Content Manager) nach der Installation.
+Als Namen kannst du `HTL Anichstrasse` verwenden.
 
-**8.** **Die** Bauteile stehen nun zur Verfügung.
+**5.** **Bestätige** mit **OK** und schließe das Fenster. In der Repository-Auswahl steht jetzt das HTL-Repository – seine Pakete kommen aus der HTLinn Cloud.
+
+## Bibliotheks-Paket installieren
+
+**1.** **Bleibe** in der PCM und wähle in der Repository-Auswahl das HTL-Repository.
+
+**2.** **Wähle** die Kategorie **Bibliotheken (Libraries)** und links das Paket **HTL Raumluftsensor**. Rechts erscheint die Beschreibung mit Symbolen, Footprints und 3D-Modellen.
+
+Neben dem Raumluftsensor liegen dort weitere Bibliotheks-Pakete, etwa **HTL Powerbank**.
+
+**3.** **Klicke** beim Paket auf **Installieren (Install)**.
+
+**4.** **Wechsle** auf den Reiter **Ausstehend (Pending)**. Dort steht das Paket als **Installation ausstehend (Install Pending)**.
+
+**5.** **Klicke** unten **Änderungen anwenden (Apply Pending Changes)**. Die PCM lädt das Paket und installiert es.
+
+**6.** **Prüfe** das Ergebnis: Das Paket bietet jetzt **Deinstallieren (Uninstall)** statt **Installieren** an, und im Reiter **Installiert (Installed)** steht es in der Liste. Schließe die PCM.
+
+**7.** **Schließe** alle KiCad-Fenster und starte KiCad neu. Die PCM trägt die Bibliotheken dabei in deine Bibliothekstabellen ein.
+
+::: callout-note
+### Wie die Bibliotheken heißen
+Die PCM stellt jedem Bibliotheksnamen das Kürzel `PCM_` voran. Aus dem Raumluftsensor-Paket werden so die Symbolbibliothek `PCM_HTL_Raumluftsensor` und die Footprintbibliothek `PCM_HTL_Raumluftsensor_Footprints`. Die Dateien liegen unter `Dokumente > KiCad > 10.0 > 3rdparty` und gehören der PCM: Ändere sie nicht von Hand, sondern installiere oder deinstalliere das Paket in der PCM.
+:::
+
+## Bibliotheken testen
+
+**1.** **Öffne** ein neues oder bestehendes Projekt und starte den Schaltplaneditor (Schematic Editor).
+
+**2.** **Wähle** die Aktion zum Platzieren eines Symbols (Place Symbol) und öffne den Dialog **Symbol wählen (Choose Symbol)**.
+
+**3.** **Prüfe,** ob `PCM_HTL_Raumluftsensor` in der Bibliotheksliste steht – darin der DHT22, das D1 Mini, das OLED-Display und die Leuchtdiode TLDR5800.
+
+**4.** **Öffne** den Leiterplatteneditor (PCB Editor) und dort **Footprint wählen (Choose Footprint)**. Hier heißt die Bibliothek `PCM_HTL_Raumluftsensor_Footprints`.
+
+**5.** **Öffne** den 3D-Betrachter (3D Viewer): Die Bauteile erscheinen mit ihren 3D-Modellen, ohne dass du eine Datei zuordnen musst.
+
+Die Leuchtdiode TLDR5800 bringt ein SPICE-Modell mit, das auf ihre Datenblatt-Kennlinie angepasst ist. Ihr Symbol setzt `Sim.Library` und `Sim.Name` – eine Simulation läuft also ohne weitere Einstellungen.
 
 ::: callout-important
 ## Empfohlen für Einsteiger: Standard-Bibliotheken deaktivieren
 
-KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort mitinstalliert und aktiviert sind. Als Einsteiger siehst du im Dialog **Symbol wählen** dadurch Hunderte ähnliche Bauteile – und verlierst leicht den Überblick. Deaktiviere die KiCad-Standard-Bibliotheken und arbeite ausschließlich mit der installierten Bibliothek. Diese Einstellung ist besonders für Einsteiger dringend empfohlen.
+KiCad bringt tausende Symbol- und Footprint-Einträge mit, die sofort aktiv sind. Als Einsteiger siehst du im Dialog **Symbol wählen (Choose Symbol)** dadurch hunderte ähnliche Bauteile und verlierst leicht den Überblick. Wenn du nur mit den Schul-Bauteilen arbeiten willst: **Einstellungen (Preferences) → Symbolbibliotheken verwalten (Manage Symbol Libraries)** und in der Spalte **Aktiv (Active)** bei allen Bibliotheken außer `PCM_HTL_Raumluftsensor` (und `PCM_InHouse_Libary`, falls installiert) das Häkchen entfernen; dasselbe im Leiterplatteneditor unter **Footprintbibliotheken verwalten (Manage Footprint Libraries)**.
 
-### Symbol-Bibliotheken deaktivieren
-
-**1.** **Öffne** den Schaltplaneditor (Schematic Editor).
-
-**2.** **Wähle** **Einstellungen → Symbolbibliotheken verwalten**.
-
-**3.** **Entferne** in der Spalte **Aktiv (Active)** das Häkchen bei allen Bibliotheken außer den selbst installierten Bibliotheken aus dem Bibliotheks-Paket.
-
-**4.** **Bestätige** mit **OK**.
-
-### Footprint-Bibliotheken deaktivieren
-
-**1.** **Öffne** den Leiterplatteneditor (PCB Editor).
-
-**2.** **Wähle** **Einstellungen → Footprintbibliotheken verwalten**.
-
-**3.** **Entferne** in der Spalte **Aktiv (Active)** das Häkchen bei allen Bibliotheken außer den selbst installierten Bibliotheken aus dem Bibliotheks-Paket.
-
-**4.** **Bestätige** mit **OK**.
-
-Im Dialog **Symbol wählen** bzw. **Footprint wählen** erscheinen danach nur noch die Bauteile deiner installierten Bibliotheken – übersichtlich und einheitlich.
-
-**Keine Sorge:** Die Standard-Bibliotheken werden dadurch nicht gelöscht, sie werden nur nicht mehr geladen. Setze das Häkchen in der Spalte **Aktiv (Active)** erneut, bringst du sie jederzeit zurück. Dieselben Dialoge nutzt du auch, um Bibliotheken zu priorisieren.
+Gelöscht wird dabei nichts: Ein Häkchen in der Spalte **Aktiv (Active)** bringt jede Bibliothek zurück.
 :::
 
-## Symbolbibliothek testen
+## Bibliotheks-Paket aktualisieren
 
-**1.** **Öffne** ein neues oder bestehendes Projekt.
+**1.** **Öffne** die PCM (Strg+M) und wähle in der Repository-Auswahl das HTL-Repository.
 
-**2.** **Starte** den Schaltplaneditor (Schematic Editor).
+**2.** **Wähle** das Paket *HTL Raumluftsensor*. Ist eine neue Version verfügbar, zeigt die PCM **Aktualisieren (Update)** an – klicke darauf.
 
-**3.** **Wähle** die Aktion zum Platzieren eines Symbols (Place Symbol).
+**3.** **Klicke** unter **Ausstehend (Pending)** auf **Änderungen anwenden (Apply Pending Changes)** und starte KiCad neu.
 
-**4.** **Öffne** den Dialog **Symbol wählen**.
+Die installierte Version siehst du, wenn du das Paket auswählst; die Versionshistorie steht in der HTLinn Cloud. Deinstallieren geht an derselben Stelle über **Deinstallieren (Uninstall)**.
 
-**5.** **Prüfe,** ob die neue Symbolbibliothek in der Bibliotheksliste verfügbar ist.
+::: callout-warning
+## Nur im Schulnetz erreichbar
 
-
-## Hintergrund und Tipps
-
-::: callout-note
-### Was ist im Paket enthalten?
-
-Ein Bibliotheks-Paket kann mehr als nur Symbole (Symbols) und Footprints enthalten:
-
-- SPICE-Modelle – erlauben die Simulation der Bauteile direkt im Schaltplaneditor (Schematic Editor)
-- 3D-Modelle (`.step`/`.wrl`) – sind den Footprints bereits zugeordnet und erscheinen automatisch im 3D-Betrachter (3D Viewer) des Leiterplatteneditors (PCB Editor)
-
-All diese Dateien werden gemeinsam vom Paket installiert – du musst sie nicht einzeln einbinden oder konfigurieren.
+Das Repository liegt in der HTLinn Cloud und antwortet nur im Schulnetz. Von zu Hause aus kannst du es zwar eintragen, es bleibt dann aber leer.
 :::
 
-::: callout-tip
-### Download vereinfachen: Nextcloud-Desktop-App
+## Nicht im Schulnetz: Paket aus ZIP-Datei installieren
 
-Statt die ZIP-Datei jedes Mal im Browser herunterzuladen, installiere dir einmalig die [Nextcloud-Desktop-App](https://nextcloud.com/install/#install-clients) (Nextcloud Desktop Client) und melde dich mit deinem HTLinn-Konto bei `https://cloud.htlinn.ac.at` an. Die Dateien der HTLinn Cloud werden dann automatisch mit deinem Nextcloud-Ordner synchronisiert – immer auf dem neuesten Stand. Wähle die ZIP-Datei bei der Installation direkt aus diesem Ordner aus, ein separater Browser-Download entfällt.
+**1.** **Lade** die ZIP-Datei des Bibliotheks-Pakets von [HTLinn Cloud](https://cloud.htlinn.ac.at/f/3704661) herunter – beim Raumluftsensor heißt sie z. B. `htl-raumluftsensor-1.4.zip`. Entpacke sie nicht.
 
-Die App ist auch für das InHouse-Plug-in aus dem Beitrag [KiCad: InHouse-Plug-in installieren](../02-kicad-inhouse-plugin/) nützlich.
-:::
+**2.** **Öffne** die PCM und wähle unten **Von Datei installieren … (Install from File…)**.
 
-## Pakete aktualisieren
+**3.** **Wähle** die heruntergeladene ZIP-Datei aus und klicke beim Paket auf **Installieren (Install)**.
 
-Lade die aktuelle ZIP-Datei über den HTLinn-Cloud-Link herunter und installiere sie über **Werkzeuge (Tools) → Plugin- und Content-Verwaltung (Plugin and Content Manager) → Aus Datei installieren (Install from file…)**. Wähle die ZIP-Datei unentpackt aus und bestätige die Aktualisierung. Schließe danach die PCM und starte KiCad neu.
+**4.** **Klicke** unter **Ausstehend (Pending)** auf **Änderungen anwenden (Apply Pending Changes)** und starte KiCad neu.
 
+Im Schulnetz brauchst du das nicht: Dort aktualisiert die PCM das Paket selbst. Ein bereits installiertes Paket wird durch die ZIP-Datei genauso ersetzt – eine Deinstallation ist vorher nicht nötig.
 
 ## Nächste Schritte
 
-- Nach der Installation stehen dir die Inhalte des Bibliotheks-Pakets in allen Projekten zur Verfügung – Symbole, Footprints, SPICE- und 3D-Modelle, egal ob InHouse-Bibliothek oder ein anderes Baukasten-Paket.
-- Die grundlegende Bedienung der PCM wird im Beitrag [KiCad: Plugin- und Content-Verwaltung](../10-kicad-pcm/) erklärt.
-- Im Beitrag [KiCad: InHouse-Plug-in installieren](../02-kicad-inhouse-plugin/) erfährst du, wie du zusätzlich die InHouse-Vorlage (InHouse Template) für neue Projekte nutzt.
-
-
+- Nach der Installation stehen dir die Bauteile in allen Projekten zur Verfügung – Symbole, Footprints, SPICE- und 3D-Modelle, egal ob Raumluftsensor, Powerbank oder ein anderes Bibliotheks-Paket.
+- Die grundlegende Bedienung der PCM wird im Beitrag [KiCad: Die Plugin- und Content-Verwaltung](/posts/10-kicad-pcm/) erklärt.
+- Im Beitrag [KiCad: InHouse-Paket installieren](/posts/02-kicad-inhouse-plugin/) erfährst du, wie du zusätzlich die InHouse-Vorlage (InHouse Template) für neue Projekte nutzt.
