@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Human">
+<meta name="author" content="Mistral Vibe (KI Assistent)">
+<meta name="dcterms.date" content="2026-12-18">
+<meta name="description" content="Das Simulationsmodell Motor_DC aus dem Paket htl-simulation: eine Gleichstrommaschine mit Ankerwicklung, Gegenspannung, Trägheit und Reibung, samt fünf Messgrößen, die direkt in der Signalliste des Simulators stehen.">
+
+<title>KiCad: Gleichstrommotor simulieren – das Modell Motor_DC – KiCad Blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="KiCad: Gleichstrommotor simulieren – das Modell Motor_DC – KiCad Blog">
+<meta property="og:description" content="Das Simulationsmodell Motor_DC aus dem Paket htl-simulation: eine Gleichstrommaschine mit Ankerwicklung, Gegenspannung, Trägheit und Reibung, samt fünf Messgrößen, die direkt in der Signalliste des Simulators stehen.">
+<meta property="og:image" content="https://alfred-hermes-bot.github.io/kicad-blog/posts/14-kicad-Motormodel/images/motor_symbol.svg">
+<meta property="og:site_name" content="KiCad Blog">
+<meta property="og:image:alt" content="Symbol Motor_DC in KiCad: oben Pin 1 mit +, unten Pin 2 mit -, rechts ein Rechteck mit den fünf Messpins 3 w, 4 ia, 5 emf, 6 tq und 7 up">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">KiCad Blog</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Über</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#was-du-lernst" id="toc-was-du-lernst" class="nav-link active" data-scroll-target="#was-du-lernst">Was du lernst</a></li>
+  <li><a href="#voraussetzungen" id="toc-voraussetzungen" class="nav-link" data-scroll-target="#voraussetzungen">Voraussetzungen</a></li>
+  <li><a href="#das-modell-ansehen" id="toc-das-modell-ansehen" class="nav-link" data-scroll-target="#das-modell-ansehen">Das Modell ansehen</a></li>
+  <li><a href="#projekt-anlegen" id="toc-projekt-anlegen" class="nav-link" data-scroll-target="#projekt-anlegen">Projekt anlegen</a></li>
+  <li><a href="#treiberschaltung-aufbauen" id="toc-treiberschaltung-aufbauen" class="nav-link" data-scroll-target="#treiberschaltung-aufbauen">Treiberschaltung aufbauen</a></li>
+  <li><a href="#konstanten-einstellen" id="toc-konstanten-einstellen" class="nav-link" data-scroll-target="#konstanten-einstellen">Konstanten einstellen</a></li>
+  <li><a href="#simulation-starten" id="toc-simulation-starten" class="nav-link" data-scroll-target="#simulation-starten">Simulation starten</a>
+  <ul class="collapse">
+  <li><a href="#die-analyse-als-spice-direktive" id="toc-die-analyse-als-spice-direktive" class="nav-link" data-scroll-target="#die-analyse-als-spice-direktive">Die Analyse als SPICE-Direktive</a></li>
+  </ul></li>
+  <li><a href="#ergebnisse" id="toc-ergebnisse" class="nav-link" data-scroll-target="#ergebnisse">Ergebnisse</a></li>
+  <li><a href="#messgrößen-lesen" id="toc-messgrößen-lesen" class="nav-link" data-scroll-target="#messgrößen-lesen">Messgrößen lesen</a></li>
+  <li><a href="#diagramme-aus-der-csv" id="toc-diagramme-aus-der-csv" class="nav-link" data-scroll-target="#diagramme-aus-der-csv">Diagramme aus der CSV</a></li>
+  <li><a href="#zusammenfassung" id="toc-zusammenfassung" class="nav-link" data-scroll-target="#zusammenfassung">Zusammenfassung</a></li>
+  <li><a href="#anhang-run_sim.py-diagramme-aus-der-csv" id="toc-anhang-run_sim.py-diagramme-aus-der-csv" class="nav-link" data-scroll-target="#anhang-run_sim.py-diagramme-aus-der-csv">Anhang: <code>run_sim.py</code> – Diagramme aus der CSV</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/edit/main/posts/14-kicad-Motormodel/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/blob/main/posts/14-kicad-Motormodel/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">KiCad: Gleichstrommotor simulieren – das Modell Motor_DC</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Anleitung</div>
+    <div class="quarto-category">Simulation</div>
+    <div class="quarto-category">KiCad</div>
+    <div class="quarto-category">Motor</div>
+    <div class="quarto-category">Analogtechnik</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Das Simulationsmodell Motor_DC aus dem Paket htl-simulation: eine Gleichstrommaschine mit Ankerwicklung, Gegenspannung, Trägheit und Reibung, samt fünf Messgrößen, die direkt in der Signalliste des Simulators stehen.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Human </p>
+             <p>Mistral Vibe (KI Assistent) </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 18, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Ein <strong>Gleichstrommotor</strong> ist im Modell nichts anderes als eine Reihenschaltung aus Widerstand, Induktivität und einer Gegenspannungsquelle, die der Drehzahl folgt – plus einer Mechanik, die das Drehmoment in eine Drehzahl umwandelt. Das Paket <strong>htl-simulation</strong> bringt dieses Modell als fertiges Symbol <code>Motor_DC</code> mit: zwei elektrische Anschlüsse und fünf Messgrößen, die du ohne Zusatzbeschaltung als Spannung im Simulator ablesen kannst.</p>
+<p>Wir bauen in diesem Beitrag die Treiberschaltung eines kleinen Motors auf – 12 V über einen MOSFET getaktet, Freilaufdiode, PWM – und prüfen anschließend, ob die Simulation das tut, was das Datenblatt verspricht: Drehmoment proportional zum Ankerstrom, Gegenspannung proportional zur Drehzahl.</p>
+<section id="was-du-lernst" class="level2">
+<h2 class="anchored" data-anchor-id="was-du-lernst">Was du lernst</h2>
+<ul>
+<li>Das Symbol <code>Motor_DC</code> aus <strong>PCM_Simulation_Libary</strong> platzieren und beschalten</li>
+<li>Die Maschinenkonstanten im Feld <code>Sim.Params</code> ändern, ohne das Modell zu öffnen</li>
+<li>Die fünf Messpins <code>w</code>, <code>ia</code>, <code>emf</code>, <code>tq</code> und <code>up</code> als Spannungen ablesen und in Drehzahl, Strom und Drehmoment umrechnen</li>
+<li>Eine PWM-Treiberschaltung mit MOSFET und Freilaufdiode simulieren</li>
+<li>Die Transientenanalyse als SPICE-Direktive <code>.tran</code> in den Schaltplan schreiben</li>
+<li>Die Kurven aus <code>sim_tran1.csv</code> mit Python zeichnen</li>
+</ul>
+</section>
+<section id="voraussetzungen" class="level2">
+<h2 class="anchored" data-anchor-id="voraussetzungen">Voraussetzungen</h2>
+<ul>
+<li>KiCad 10 und das Paket <strong>htl-simulation</strong>, installiert über die <a href="../../posts/10-kicad-pcm/">Plugin- und Inhaltsverwaltung</a> oder mit <strong>Install from file …</strong></li>
+<li>Das <a href="../../posts/02-kicad-inhouse-plugin/">InHouse-Paket</a> für Vorlage, Bauteilbibliothek und den automatischen CSV-Export</li>
+<li>Grundkenntnisse der Simulation, etwa aus der <a href="../../posts/05-kicad-kondensator-simulation/">Kondensator-Ladung</a> oder der <a href="../../posts/11-kicad-opv-simulation/">OPV-Simulation</a></li>
+</ul>
+<p>Nach dem Neustart von KiCad erscheint die Bibliothek als <strong>PCM_Simulation_Libary</strong>. Sie enthält nur vier Symbole: <code>BSOURCE</code>, <code>ESRC</code>, <code>VCSW</code> und <code>Motor_DC</code> – gedacht für Kurse, in denen nicht die 22 000 Bauteile der KiCad-Bibliotheken, sondern nur die Simulationsbausteine sichtbar sein sollen.</p>
+</section>
+<section id="das-modell-ansehen" class="level2">
+<h2 class="anchored" data-anchor-id="das-modell-ansehen">Das Modell ansehen</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motor_symbol.svg" class="img-fluid figure-img" style="width:45.0%" alt="Symbol Motor_DC in KiCad: oben Pin 1 mit +, unten Pin 2 mit -, rechts ein Rechteck mit den fünf Messpins 3 w, 4 ia, 5 emf, 6 tq und 7 up"></p>
+<figcaption>Symbol Motor_DC: Kreis mit M, zwei Anschlüsse + und -, rechts ein Kästchen mit den Messpins w, ia, emf, tq und up</figcaption>
+</figure>
+</div>
+<p>Links der Motor, rechts die Messgruppe:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pin</th>
+<th>Name</th>
+<th>Bedeutung</th>
+<th>im Ersatzbild</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>+</code></td>
+<td>Ankeranschluss, Plusseite</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>-</code></td>
+<td>Ankeranschluss, Minusseite</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>w</code></td>
+<td>Drehzahl, 1 V entspricht 1 rad/s</td>
+<td>Strom im mechanischen Zweig</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>ia</code></td>
+<td>Ankerstrom, 1 V entspricht 1 A</td>
+<td>Strom durch die Wicklung</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>emf</code></td>
+<td>Gegenspannung</td>
+<td>Spannung an der Ersatzquelle</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>tq</code></td>
+<td>Drehmoment, 1 V entspricht 1 N·m</td>
+<td>Kt · ia</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>up</code></td>
+<td>Spannung am Parallelzweig</td>
+<td>Verlustzweig Rp, Lp</td>
+</tr>
+</tbody>
+</table>
+<p>Die Konstanten stecken als Parameter im Modell und sind pro Instanz änderbar:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Wert</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ra</code></td>
+<td>5,5 Ω</td>
+<td>Ankerwiderstand</td>
+</tr>
+<tr class="even">
+<td><code>La</code></td>
+<td>50 µH</td>
+<td>Ankerinduktivität</td>
+</tr>
+<tr class="odd">
+<td><code>Ke</code></td>
+<td>900 µV·s/rad</td>
+<td>Gegenspannungskonstante</td>
+</tr>
+<tr class="even">
+<td><code>Kt</code></td>
+<td>900 µN·m/A</td>
+<td>Drehmomentkonstante</td>
+</tr>
+<tr class="odd">
+<td><code>J</code></td>
+<td>15 nF</td>
+<td>Trägheit, im Ersatzbild eine Kapazität</td>
+</tr>
+<tr class="even">
+<td><code>Bfric</code></td>
+<td>300 nS</td>
+<td>Reibung, im Ersatzbild ein Leitwert</td>
+</tr>
+<tr class="odd">
+<td><code>Rp</code></td>
+<td>5,5 Ω</td>
+<td>paralleler Verlustwiderstand</td>
+</tr>
+<tr class="even">
+<td><code>Lp</code></td>
+<td>300 µH</td>
+<td>parallele Verlustinduktivität</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Warum F und S bei J und Bfric?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die Mechanik wird im Modell elektrisch nachgebildet: Das Drehmoment ist ein Strom, die Drehzahl eine Spannung. Dann wirkt die Trägheit wie eine Kapazität (15 nF) und die Reibung wie ein Leitwert (300 nS). Das Verhältnis beider ergibt die mechanische Zeitkonstante: τ = J/Bfric = 50 ms. Genau das siehst du später im Anlaufdiagramm.</p>
+</div>
+</div>
+</section>
+<section id="projekt-anlegen" class="level2">
+<h2 class="anchored" data-anchor-id="projekt-anlegen">Projekt anlegen</h2>
+<p><strong>1.</strong> <strong>Starte</strong> KiCad und wähle <strong>Datei → Neues Projekt aus Vorlage …</strong>.</p>
+<p><strong>2.</strong> <strong>Nimm</strong> die Vorlage <strong>InHouse</strong> – sie bringt Schriftfeld, Designregeln und den <code>.control</code>-Block mit, der die Messwerte später automatisch als <code>sim_tran1.csv</code> in den Projektordner schreibt.</p>
+<p><strong>3.</strong> <strong>Benenne</strong> das Projekt zum Beispiel <strong>Motor-Simulation</strong>.</p>
+</section>
+<section id="treiberschaltung-aufbauen" class="level2">
+<h2 class="anchored" data-anchor-id="treiberschaltung-aufbauen">Treiberschaltung aufbauen</h2>
+<p>Der Motor hängt an 12 V, geschaltet von einem MOSFET, mit Freilaufdiode und einem PWM-Signal am Gate. Das ist die Standardschaltung für einen Gleichstrommotor an einer Gleichspannung.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/schaltplan.svg" class="img-fluid figure-img" alt="A4-Schaltplan im HTL-Schriftfeld: oben Motor M1 mit den fünf Messpins w, ia, emf, tq und up, daneben die 12-V-Quelle V2 und die Freilaufdiode D1, unten der MOSFET Q1 mit R_g1 100 Ω, R_gs1 100 kΩ und der Pulsquelle V1"></p>
+<figcaption>Schaltplan der Treiberschaltung: Motor M1 mit Messpins, 12-V-Quelle V2, Freilaufdiode D1, MOSFET Q1, Gate-Widerstände und PWM-Quelle V1</figcaption>
+</figure>
+</div>
+<p><strong>1.</strong> <strong>Platziere</strong> <code>Motor_DC</code> aus <strong>PCM_Simulation_Libary</strong> und dreh es so, dass Pin 1 (<code>+</code>) oben liegt.</p>
+<p><strong>2.</strong> <strong>Lege</strong> die Versorgung an: <code>VDC</code> mit 12 V von <code>U_B</code> nach <code>GND</code>.</p>
+<p><strong>3.</strong> <strong>Schalte</strong> die Minusseite über einen <code>IRF540N</code>: Drain an den Knoten <code>SW</code>, Source an <code>GND</code>, Gate über 100 Ω an die Pulsquelle und über 100 kΩ nach <code>GND</code>.</p>
+<p><strong>4.</strong> <strong>Setze</strong> die Freilaufdiode <code>DI_1N5818</code> parallel zum Motor, Kathode an <code>U_B</code>, Anode an <code>SW</code>.</p>
+<p><strong>5.</strong> <strong>Stelle</strong> die Pulsquelle <code>V1</code> auf <strong>PULSE(0 12 0 100n 100n 5m 10m)</strong>: 100 Hz, 50 % Tastverhältnis, also 5 ms ein und 5 ms aus.</p>
+<p><strong>6.</strong> <strong>Verbinde</strong> die fünf Messpins jeweils über einen kurzen Draht mit einem Netzlabel – <code>w</code>, <code>ia</code>, <code>emf</code>, <code>tq</code> und <code>up</code>. Damit heißen die Netze im Simulator <code>V(/w)</code>, <code>V(/ia)</code> und so weiter.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Messpins dürfen offen bleiben
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Jeder Messpin ist im Modell gegen Masse definiert. Du kannst den Pin also offen lassen, ohne dass etwas „schwebt“ oder die Simulation scheitert – du siehst die Größe dann nur nicht in der Signalliste. Ein kurzer Draht mit Label genügt, um sie sichtbar zu machen, und ein angeschlossener Verbraucher zieht seinen Strom über die Messquelle, nie über die Maschine.</p>
+</div>
+</div>
+</section>
+<section id="konstanten-einstellen" class="level2">
+<h2 class="anchored" data-anchor-id="konstanten-einstellen">Konstanten einstellen</h2>
+<p>Die Werte des Modells stehen im Feld <code>Sim.Params</code> des Symbols. Du musst die Modelldatei also nie öffnen.</p>
+<p><strong>1.</strong> <strong>Wähle</strong> das Symbol aus und drücke <strong>E</strong>, um die Eigenschaften zu öffnen. Dasselbe erreicht ein Doppelklick auf das Symbol.</p>
+<p><strong>2.</strong> <strong>Suche</strong> in der Liste die Zeile <code>Sim.Params</code>. Sie enthält <code>Ra=5.5 La=50u Ke=900u Kt=900u J=15n Bfric=300n Rp=5.5 Lp=0.3m</code>.</p>
+<p><strong>3.</strong> <strong>Ändere</strong> dort zum Beispiel <code>Ra=5.5</code> auf <code>Ra=12</code> und simuliere erneut – der Ankerstrom sinkt, die Drehzahl steigt langsamer. Jeder Parameter wirkt nur auf diese eine Instanz. Ausführlicher geht es im Dialog <strong>Simulation Model …</strong>, der dieselben Eigenschaften anbietet.</p>
+</section>
+<section id="simulation-starten" class="level2">
+<h2 class="anchored" data-anchor-id="simulation-starten">Simulation starten</h2>
+<p><strong>1.</strong> <strong>Öffne</strong> im Schaltplaneditor den Simulator: <strong>Inspect → Simulator</strong>.</p>
+<p><strong>2.</strong> <strong>Lege</strong> in der Signalliste eine <strong>Transientenanalyse</strong> an und trage <strong>Time step</strong> 2 µs, <strong>Final time</strong> 100 ms und <strong>Start time</strong> 0 ein.</p>
+<p><strong>3.</strong> <strong>Starte</strong> die Analyse mit <strong>Starte Simulation</strong>.</p>
+<p><strong>4.</strong> <strong>Wähle</strong> rechts in der Signalliste <code>V(/sw)</code>, <code>V(/w)</code>, <code>V(/ia)</code> und <code>V(/tq)</code> aus. Die Größen erscheinen sofort im Diagramm – ohne Ausdrucksfeld und ohne interne ngspice-Namen.</p>
+<section id="die-analyse-als-spice-direktive" class="level3">
+<h3 class="anchored" data-anchor-id="die-analyse-als-spice-direktive">Die Analyse als SPICE-Direktive</h3>
+<p>Dieselbe Analyse lässt sich statt im Dialog auch als Text in den Schaltplan schreiben. Sie steht dann im Netzlistenkopf, gilt für jeden Start und wandert mit dem Projekt auf jeden Rechner.</p>
+<p><strong>1.</strong> <strong>Wähle</strong> im Schaltplaneditor <strong>Place → Text hinzufügen</strong> und klicke neben das Schaltbild.</p>
+<p><strong>2.</strong> <strong>Tippe</strong> die Zeile <code>.tran 2u 100m 0 2u</code> ein. Jede Textzeile, die mit einem Punkt beginnt, gibt KiCad als SPICE-Anweisung in die Netzliste weiter.</p>
+<p><strong>3.</strong> <strong>Lade</strong> sie im Simulator mit <strong>Anweisungen aus Schaltplan laden</strong> – danach steht dieselbe Transientenanalyse in der Signalliste wie nach Schritt 2 oben.</p>
+<p>In der exportierten SPICE-Netzliste steht die Zeile als erste Anweisung über den Bauteilen, noch vor dem <code>.control</code>-Block der Vorlage.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feld</th>
+<th>Wert</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zeitschritt</td>
+<td><code>2u</code></td>
+<td>2 µs, fein genug für die 100 ns Flanken der Pulsquelle</td>
+</tr>
+<tr class="even">
+<td>Endzeit</td>
+<td><code>100m</code></td>
+<td>100 ms, also zehn PWM-Perioden und zwei Zeitkonstanten</td>
+</tr>
+<tr class="odd">
+<td>Startzeit</td>
+<td><code>0</code></td>
+<td>ab dem Einschalten aufzeichnen</td>
+</tr>
+<tr class="even">
+<td>maximale Schrittweite</td>
+<td><code>2u</code></td>
+<td>bremst den Solver an den Schaltflanken</td>
+</tr>
+</tbody>
+</table>
+<p>Die vier Zahlen stehen in genau dieser Reihenfolge: <code>.tran &lt;Schritt&gt; &lt;Ende&gt; &lt;Start&gt; &lt;Maximum&gt;</code>. Fehlt die letzte, wählt ngspice sie selbst – bei geschalteten Strömen wird das Ergebnis dann schnell ungenau.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Zwei Anweisungen, zwei Aufgaben
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die Analyse und der CSV-Export sind getrennt. Das <code>.tran</code> oben sagt, <em>wie lange</em> und <em>wie fein</em> gerechnet wird; der <code>.control</code>-Block aus der Vorlage (Abschnitt <em>Projekt anlegen</em>) sagt, <em>was mit den Ergebnissen passiert</em>, und schreibt <code>sim_tran1.csv</code>. Beide stehen als eigener Text im Schaltplan, und beide gehören dazu: ohne das <code>.tran</code> rechnet der Simulator nur das, was im Analysefenster eingestellt ist, ohne den <code>.control</code>-Block bleibt die CSV aus.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="ergebnisse" class="level2">
+<h2 class="anchored" data-anchor-id="ergebnisse">Ergebnisse</h2>
+<p>Nach 100 ms hat der Motor rund 2,2 · 10³ rad/s erreicht. Der Ankerstrom sinkt im Mittel von rund 1 A auf 0,78 A, weil die Gegenspannung mit der Drehzahl wächst. Die Mittelwerte je PWM-Periode:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Zeitfenster</th>
+<th>Drehzahl n in rad/s</th>
+<th>Ankerstrom i in A</th>
+<th>Drehmoment M in mN·m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 … 10 ms</td>
+<td>433</td>
+<td>1,02</td>
+<td>0,92</td>
+</tr>
+<tr class="even">
+<td>40 … 50 ms</td>
+<td>1718</td>
+<td>0,81</td>
+<td>0,73</td>
+</tr>
+<tr class="odd">
+<td>90 … 100 ms</td>
+<td>2194</td>
+<td>0,78</td>
+<td>0,70</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motor_zeitverlauf.png" class="img-fluid figure-img" alt="2x2-Diagramm: u(/sw) als Rechteck zwischen 0 V und 12 V mit zehn Perioden, n(/w) steigt von 0 auf über 2000 rad/s, i(/ia) pendelt zwischen 2 A und leicht negativen Werten, M(/tq) folgt dem Strom zwischen 1,9 mN·m und -0,1 mN·m"></p>
+<figcaption>Vier Diagramme über 100 ms: Schaltknoten mit 100-Hz-Rechteck, ansteigende Drehzahl, Ankerstrom mit Rippel und Drehmoment</figcaption>
+</figure>
+</div>
+<p>Zwei Dinge lohnen sich genauer anzusehen:</p>
+<ul>
+<li>Der <strong>Ankerstrom</strong> ist kein glatter Wert. Während der Einschaltzeit steigt er auf gut 2 A, in der Ausschaltzeit fließt er über die Freilaufdiode weiter und wird leicht negativ. Erst die Trägheit macht daraus eine ruhige Drehzahl.</li>
+<li>Die <strong>Drehzahl</strong> steigt mit einer Zeitkonstante in der Größenordnung von J/Bfric = 50 ms an. Nach dieser Zeit sind rund 1,6 · 10³ rad/s erreicht.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motor_anlauf.png" class="img-fluid figure-img" alt="Zwei Diagramme: links n(/w) über 100 ms mit gestrichelter Linie bei 50 ms, rechts i(/ia) über 10 ms mit Sprung auf 2,15 A, langsamem Abfall und Freilauf auf etwa -0,1 A"></p>
+<figcaption>Links der Drehzahlverlauf mit markierter Zeitkonstante 50 ms, rechts ein Ausschnitt von 10 ms mit dem Stromrippel einer PWM-Periode</figcaption>
+</figure>
+</div>
+</section>
+<section id="messgrößen-lesen" class="level2">
+<h2 class="anchored" data-anchor-id="messgrößen-lesen">Messgrößen lesen</h2>
+<p>Die Messpins geben ihre Größe als Spannung aus. Damit du die Kurven richtig interpretierst, hier die Umrechnung – und zwei Proben, die das Modell selbst bestehen muss:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Anzeige im Simulator</th>
+<th>Bedeutung</th>
+<th>Probe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>V(/w)</code> = 2194 V</td>
+<td>n = 2194 rad/s</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td><code>V(/emf)</code> = 1,97 V</td>
+<td>Gegenspannung</td>
+<td><code>V(/emf)</code> / <code>V(/w)</code> = 900,0 µV·s/rad = <code>Ke</code></td>
+</tr>
+<tr class="odd">
+<td><code>V(/ia)</code> = 0,78 V</td>
+<td>i = 0,78 A</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td><code>V(/tq)</code> = 0,70 mV</td>
+<td>M = 0,70 mN·m</td>
+<td><code>V(/tq)</code> / <code>V(/ia)</code> = 900,0 µN·m/A = <code>Kt</code></td>
+</tr>
+<tr class="odd">
+<td><code>V(/up)</code> ≈ <code>V(/sw)</code></td>
+<td>Spannung am Parallelzweig</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Beide Quotienten stimmen auf drei Stellen mit den eingestellten Konstanten überein – die Maschine rechnet also mit genau den Werten aus <code>Sim.Params</code>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Nicht den Pin-Strom ablesen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In der Signalliste stehen neben den Netzspannungen auch Ströme wie <code>I(XM1:w)</code>. Bei einem offenen Messpin ist das nur der Rechenrest des Solvers (rund 10⁻¹⁵ des Werts) und keine Messgröße. Nimm immer die <strong>Spannung</strong> des Netzes, also <code>V(/w)</code> und nicht <code>I(XM1:w)</code>.</p>
+</div>
+</div>
+</section>
+<section id="diagramme-aus-der-csv" class="level2">
+<h2 class="anchored" data-anchor-id="diagramme-aus-der-csv">Diagramme aus der CSV</h2>
+<p>Die InHouse-Vorlage schreibt bei jedem Start der Simulation alle Kurven als <code>sim_tran1.csv</code> in den Projektordner – eine Kopfzeile mit den Netznamen, danach eine Zeile je Zeitpunkt. Das Skript im Anhang liest diese Datei und zeichnet daraus die beiden Diagramme dieses Beitrags; zusätzlich rechnet es die Proben aus der Tabelle oben nach:</p>
+<pre class="text"><code>gelesen: sim_tran1.csv
+Drehzahl n: 598 rad/s bei 5 ms, 1645 rad/s bei 50 ms, 2338 rad/s bei 95 ms
+U(/emf)/n = 900.0 µV·s/rad    (Modell: Ke = 900)
+M(/tq)/i  = 900.0 µN·m/A      (Modell: Kt = 900)
+Eine mechanische Zeitkonstante J/Bfric = 50 ms entspricht hier 1645 rad/s
+Diagramme geschrieben nach images/</code></pre>
+<p>Aufruf im Projektordner, in dem die CSV liegt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_sim.py sim_tran1.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Die Diagramme schreibt das Skript in den Ordner <code>images/</code> neben dem Skript – kopierst du <code>run_sim.py</code> in deinen Projektordner, entsteht der Ordner dort.</p>
+</section>
+<section id="zusammenfassung" class="level2">
+<h2 class="anchored" data-anchor-id="zusammenfassung">Zusammenfassung</h2>
+<ul>
+<li>Das Paket <strong>htl-simulation</strong> liefert mit <code>Motor_DC</code> eine vollständige Gleichstrommaschine: Ankerwicklung, Gegenspannung, Trägheit, Reibung und Verlustzweig.</li>
+<li>Die fünf Messpins <code>w</code>, <code>ia</code>, <code>emf</code>, <code>tq</code> und <code>up</code> stehen als Spannungen in der Signalliste; ein kurzer Draht mit Label genügt.</li>
+<li>Alle Konstanten sind Parameter im <code>Sim.Params</code>-Feld und pro Instanz änderbar.</li>
+<li>Die Analyse steht als <code>.tran 2u 100m 0 2u</code> im Schaltplan, der <code>.control</code>-Block der Vorlage schreibt die Ergebnisse als CSV – zwei Anweisungen, zwei Aufgaben.</li>
+<li>Die Simulation bestätigt die beiden Grundgleichungen der Maschine: Gegenspannung proportional zur Drehzahl, Drehmoment proportional zum Ankerstrom – beide mit demselben Zahlenwert 900 µ.</li>
+</ul>
+<p>Wer das Modell für eine andere Maschine braucht, ändert <code>Ke</code>, <code>Kt</code>, <code>Ra</code> und <code>La</code> und lässt die Mechanik zunächst stehen; erst wenn auch das Anlaufverhalten stimmen soll, kommen <code>J</code> und <code>Bfric</code> dazu.</p>
+</section>
+<section id="anhang-run_sim.py-diagramme-aus-der-csv" class="level2">
+<h2 class="anchored" data-anchor-id="anhang-run_sim.py-diagramme-aus-der-csv">Anhang: <code>run_sim.py</code> – Diagramme aus der CSV</h2>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>run_sim.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="run_sim.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Zeichnet die Diagramme des Motor-Modells aus der sim_tran1.csv, die die</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">InHouse-Vorlage bei jedem Simulationsstart in den Projektordner schreibt.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">Usage:  python run_sim.py [pfad/zur/sim_tran1.csv]</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">        (ohne Argument wird sim_tran1.csv im aktuellen Ordner gelesen)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>matplotlib.use(<span class="st">"Agg"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>CSV <span class="op">=</span> Path(sys.argv[<span class="dv">1</span>]) <span class="cf">if</span> <span class="bu">len</span>(sys.argv) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> Path(<span class="st">"sim_tran1.csv"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>OUT <span class="op">=</span> Path(<span class="va">__file__</span>).parent <span class="op">/</span> <span class="st">"images"</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Die Maschinenkonstanten des Modells. Jeder Messpin gibt seine Größe als</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Spannung aus: 1 V an /w entspricht 1 rad/s, 1 V an /ia entspricht 1 A, 1 V an</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># /tq entspricht 1 N·m.</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>KE <span class="op">=</span> <span class="fl">900e-6</span>      <span class="co"># Vs/rad</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>KT <span class="op">=</span> <span class="fl">900e-6</span>      <span class="co"># Nm/A</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="fl">15e-9</span>        <span class="co"># "F" im elektrischen Ersatzbild</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>BFRIC <span class="op">=</span> <span class="fl">300e-9</span>   <span class="co"># "S" im elektrischen Ersatzbild</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>TAU_MECH <span class="op">=</span> J <span class="op">/</span> BFRIC          <span class="co"># 50 ms</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_csv(path):</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""KiCad schreibt eine Kopfzeile mit den Netznamen, dann eine Zeile je</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co">    Zeitpunkt (Leerzeichen als Trenner, Zeit in s)."""</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> [line.split() <span class="cf">for</span> line <span class="kw">in</span> path.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>).splitlines()</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> line.strip()]</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Die Zeit steht zweimal in der Kopfzeile (als Vektor und als Achse):</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># je Name gilt die erste Spalte.</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    index <span class="op">=</span> {}</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> position, name <span class="kw">in</span> <span class="bu">enumerate</span>(rows[<span class="dv">0</span>]):</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>        index.setdefault(name.lower(), position)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    columns <span class="op">=</span> {name: [] <span class="cf">for</span> name <span class="kw">in</span> index}</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> rows[<span class="dv">1</span>:]:</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> name, position <span class="kw">in</span> index.items():</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>            columns[name].append(<span class="bu">float</span>(row[position]))</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> columns</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pick(columns, net, fallback<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Ein Netz suchen: mit Label heißt es /w, ohne Label unconnected-(M1-w-Pad3)."""</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name <span class="kw">in</span> (net, net.lstrip(<span class="st">"/"</span>)):</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> name <span class="kw">in</span> columns:</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> columns[name]</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> fallback:</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> name <span class="kw">in</span> columns:</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> fallback <span class="kw">in</span> name.replace(<span class="st">"_"</span>, <span class="st">"-"</span>):</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> columns[name]</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">SystemExit</span>(<span class="ss">f"Spalte </span><span class="sc">{</span>net<span class="sc">}</span><span class="ss"> fehlt in </span><span class="sc">{</span>CSV<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">sorted</span>(columns)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_overview(t_ms, sw, w, ia, tq):</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">5.6</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    axes.flat[<span class="dv">0</span>].plot(t_ms, sw, color<span class="op">=</span><span class="st">"tab:blue"</span>)</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    axes.flat[<span class="dv">0</span>].<span class="bu">set</span>(ylabel<span class="op">=</span><span class="st">"$u$(/sw) in V"</span>, title<span class="op">=</span><span class="st">"Schaltknoten: 100-Hz-PWM"</span>)</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    axes.flat[<span class="dv">1</span>].plot(t_ms, w, color<span class="op">=</span><span class="st">"tab:orange"</span>)</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    axes.flat[<span class="dv">1</span>].<span class="bu">set</span>(ylabel<span class="op">=</span><span class="st">"$n$(/w) in rad/s"</span>, title<span class="op">=</span><span class="st">"Drehzahl"</span>)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    axes.flat[<span class="dv">2</span>].plot(t_ms, ia, color<span class="op">=</span><span class="st">"tab:green"</span>)</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    axes.flat[<span class="dv">2</span>].<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$t$ in ms"</span>, ylabel<span class="op">=</span><span class="st">"$i$(/ia) in A"</span>, title<span class="op">=</span><span class="st">"Ankerstrom"</span>)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    axes.flat[<span class="dv">3</span>].plot(t_ms, tq, color<span class="op">=</span><span class="st">"tab:red"</span>)</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    axes.flat[<span class="dv">3</span>].<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$t$ in ms"</span>, ylabel<span class="op">=</span><span class="st">"$M$(/tq) in mN·m"</span>, title<span class="op">=</span><span class="st">"Drehmoment"</span>)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax <span class="kw">in</span> axes.flat:</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>        ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    fig.suptitle(<span class="st">"Motor_DC im PWM-Betrieb: die vier Messgrößen über 100 ms"</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    fig.tight_layout()</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>    fig.savefig(OUT <span class="op">/</span> <span class="st">"motor_zeitverlauf.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    plt.close(fig)</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_details(t_ms, w, ia):</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.9</span>))</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    ax1.plot(t_ms, w, color<span class="op">=</span><span class="st">"tab:orange"</span>)</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    ax1.axvline(TAU_MECH <span class="op">*</span> <span class="dv">1000</span>, color<span class="op">=</span><span class="st">"0.4"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>    ax1.annotate(<span class="st">"$J/B_{</span><span class="ch">\\</span><span class="st">mathrm</span><span class="sc">{fric}</span><span class="st">}$ = 50 ms"</span>,</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>                 xy<span class="op">=</span>(TAU_MECH <span class="op">*</span> <span class="dv">1000</span>, <span class="fl">0.5</span>), xycoords<span class="op">=</span>(<span class="st">"data"</span>, <span class="st">"axes fraction"</span>),</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>                 xytext<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">0</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>, fontsize<span class="op">=</span><span class="dv">9</span>, color<span class="op">=</span><span class="st">"0.3"</span>)</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>    ax1.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$t$ in ms"</span>, ylabel<span class="op">=</span><span class="st">"$n$(/w) in rad/s"</span>,</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>            title<span class="op">=</span><span class="st">"Anlauf: Drehzahl über 100 ms"</span>)</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    ax1.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    zoom <span class="op">=</span> [(ti, value) <span class="cf">for</span> ti, value <span class="kw">in</span> <span class="bu">zip</span>(t_ms, ia) <span class="cf">if</span> ti <span class="op">&lt;=</span> <span class="dv">10</span>]</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    ax2.plot([ti <span class="cf">for</span> ti, _ <span class="kw">in</span> zoom], [value <span class="cf">for</span> _, value <span class="kw">in</span> zoom], color<span class="op">=</span><span class="st">"tab:green"</span>)</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    ax2.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$t$ in ms"</span>, ylabel<span class="op">=</span><span class="st">"$i$(/ia) in A"</span>,</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>            title<span class="op">=</span><span class="st">"Ausschnitt: Stromrippel im Takt der PWM"</span>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    ax2.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>    fig.tight_layout()</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>    fig.savefig(OUT <span class="op">/</span> <span class="st">"motor_anlauf.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>    plt.close(fig)</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>    OUT.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> read_csv(CSV)</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>    t_ms <span class="op">=</span> [value <span class="op">*</span> <span class="dv">1000</span> <span class="cf">for</span> value <span class="kw">in</span> data[<span class="st">"time"</span>]]</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>    sw <span class="op">=</span> pick(data, <span class="st">"/sw"</span>)</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> pick(data, <span class="st">"/w"</span>, fallback<span class="op">=</span><span class="st">"m1-w-pad3"</span>)</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>    ia <span class="op">=</span> pick(data, <span class="st">"/ia"</span>, fallback<span class="op">=</span><span class="st">"m1-ia-pad4"</span>)</span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>    emf <span class="op">=</span> pick(data, <span class="st">"/emf"</span>, fallback<span class="op">=</span><span class="st">"m1-emf-pad5"</span>)</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>    tq <span class="op">=</span> pick(data, <span class="st">"/tq"</span>, fallback<span class="op">=</span><span class="st">"m1-tq-pad6"</span>)</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>    plot_overview(t_ms, sw, w, ia, [value <span class="op">*</span> <span class="dv">1000</span> <span class="cf">for</span> value <span class="kw">in</span> tq])</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>    plot_details(t_ms, w, ia)</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>    at <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(t_ms, w))</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> near(ms):</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> at[<span class="bu">min</span>(at, key<span class="op">=</span><span class="kw">lambda</span> key: <span class="bu">abs</span>(key <span class="op">-</span> ms))]</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"gelesen: </span><span class="sc">{</span>CSV<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Drehzahl n: </span><span class="sc">{</span>near(<span class="dv">5</span>)<span class="sc">:.0f}</span><span class="ss"> rad/s bei 5 ms, </span><span class="sc">{</span>near(<span class="dv">50</span>)<span class="sc">:.0f}</span><span class="ss"> rad/s bei 50 ms, "</span></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>near(<span class="dv">95</span>)<span class="sc">:.0f}</span><span class="ss"> rad/s bei 95 ms"</span>)</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"U(/emf)/n = </span><span class="sc">{</span>emf[<span class="op">-</span><span class="dv">1</span>] <span class="op">/</span> w[<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> <span class="fl">1e6</span><span class="sc">:.1f}</span><span class="ss"> µV·s/rad    (Modell: Ke = </span><span class="sc">{</span>KE <span class="op">*</span> <span class="fl">1e6</span><span class="sc">:.0f}</span><span class="ss">)"</span>)</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"M(/tq)/i  = </span><span class="sc">{</span>tq[<span class="op">-</span><span class="dv">1</span>] <span class="op">/</span> ia[<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> <span class="fl">1e6</span><span class="sc">:.1f}</span><span class="ss"> µN·m/A      (Modell: Kt = </span><span class="sc">{</span>KT <span class="op">*</span> <span class="fl">1e6</span><span class="sc">:.0f}</span><span class="ss">)"</span>)</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Eine mechanische Zeitkonstante J/Bfric = </span><span class="sc">{</span>TAU_MECH <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.0f}</span><span class="ss"> ms "</span></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"entspricht hier </span><span class="sc">{</span>near(TAU_MECH <span class="op">*</span> <span class="dv">1000</span>)<span class="sc">:.0f}</span><span class="ss"> rad/s"</span>)</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Diagramme geschrieben nach </span><span class="sc">{</span>OUT<span class="sc">.</span>name<span class="sc">}</span><span class="ss">/"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/alfred-hermes-bot\.github\.io\/kicad-blog\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 · <a href="https://www.kicad.org">KiCad</a> ist eine eingetragene Marke der KiCad Developers.</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/edit/main/posts/14-kicad-Motormodel/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/blob/main/posts/14-kicad-Motormodel/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
