@@ -19,8 +19,8 @@ OUT = Path(__file__).parent / "images"
 # /tq entspricht 1 N·m.
 KE = 900e-6      # Vs/rad
 KT = 900e-6      # Nm/A
-J = 15e-9        # "F" im elektrischen Ersatzbild
-BFRIC = 300e-9   # "S" im elektrischen Ersatzbild
+J = 15e-9        # H im elektrischen Ersatzbild
+BFRIC = 300e-9   # Ω im elektrischen Ersatzbild
 TAU_MECH = J / BFRIC          # 50 ms
 
 

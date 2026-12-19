@@ -71,19 +71,19 @@ Die Konstanten stecken als Parameter im Modell und sind pro Instanz änderbar:
 | `La` | 50 µH | Ankerinduktivität |
 | `Ke` | 900 µV·s/rad | Gegenspannungskonstante |
 | `Kt` | 900 µN·m/A | Drehmomentkonstante |
-| `J` | 15 nF | Trägheit, im Ersatzbild eine Kapazität |
-| `Bfric` | 300 nS | Reibung, im Ersatzbild ein Leitwert |
+| `J` | 15 nH | Trägheit, im Ersatzbild eine Induktivität |
+| `Bfric` | 300 nΩ | Reibung, im Ersatzbild ein Widerstand |
 | `Rp` | 5,5 Ω | paralleler Verlustwiderstand |
 | `Lp` | 300 µH | parallele Verlustinduktivität |
 
 ::: callout-note
-## Warum F und S bei J und Bfric?
+## Warum H und Ω bei J und Bfric?
 
-Die Mechanik wird im Modell elektrisch nachgebildet: Das Drehmoment ist ein
-Strom, die Drehzahl eine Spannung. Dann wirkt die Trägheit wie eine
-Kapazität (15 nF) und die Reibung wie ein Leitwert (300 nS). Das Verhältnis
-beider ergibt die mechanische Zeitkonstante: τ = J/Bfric = 50 ms. Genau das
-siehst du später im Anlaufdiagramm.
+Die Mechanik wird im Modell elektrisch nachgebildet: Das Drehmoment ist eine
+Spannung, die Drehzahl ein Strom. Dann wirkt die Trägheit wie eine Induktivität
+(15 nH) und die Reibung wie ein Widerstand (300 nΩ). Das Verhältnis beider
+ergibt die mechanische Zeitkonstante: τ = J/Bfric = 50 ms. Genau das siehst du
+später im Anlaufdiagramm.
 :::
 
 ## Projekt anlegen
@@ -296,6 +296,211 @@ Wer das Modell für eine andere Maschine braucht, ändert `Ke`, `Kt`, `Ra` und
 `La` und lässt die Mechanik zunächst stehen; erst wenn auch das Anlaufverhalten
 stimmen soll, kommen `J` und `Bfric` dazu.
 
+## Anhang: Wie das Modell Motor_DC rechnet
+
+Hinter dem Symbol steckt kein schwarzer Kasten, sondern ein Ersatzschaltbild aus
+zehn Simulationsbauteilen: zwei elektrische Zweige an den Klemmen und eine
+Masche, die die Mechanik nachbildet. Dieser Anhang zeigt, woher die Werte
+stammen, wie die drei Gruppen zusammenhängen und was zwischen dem ersten Entwurf
+und dem ausgelieferten Bauteil noch dazukam.
+
+### Die Vorlage: ein Application Bulletin, kein Datenblatt
+
+Das Modell beschreibt keinen bestimmten Motor, sondern eine didaktische
+Gleichstrommaschine mit frei gewählten Konstanten. Die Vorlage ist ein
+Application Bulletin über SPICE-Motormodelle; die Quellenangabe steht als
+Textnotiz oben links auf dem Blatt `MotorModell.kicad_sch`:
+
+> Precision Microdrives, Application Bulletin AB-025: *Using SPICE To Model DC
+> Motors*, <https://www.precisionmicrodrives.com/ab-025>, abgerufen am
+> 19.12.2026.
+
+Der Abgleich mit der abgerufenen Seite bestätigt das Blatt in drei Punkten:
+
+- Die Parameterliste ist wörtlich übernommen: `K_t = 900u`, `K_EMF = 900u`,
+  `L_Motor = 50u`, `R_motor = 5.5`, `R_loss = 300n`, `L_inertia = 15n`.
+- Die beiden 0-V-Quellen sind dort genauso erklärt: Sie ändern nichts am
+  Verhalten, sie machen nur Ströme ablesbar – in SPICE ist der Zweigstrom einer
+  Spannungsquelle direkt zugänglich.
+- Die Zuordnung elektrisch/mechanisch im nächsten Abschnitt ist die Tabelle des
+  Bulletins.
+
+### Das Ersatzbild auf dem Blatt
+
+![Ersatzschaltbild des Motormodells: Klemmen M_In und M_Out, dazwischen der Ankerzweig mit L_Motor, R_Motor, Back_emf und V_SENSE_1, links der Parallelzweig mit R_Motor_2 und L_Motor_2, rechts die mechanische Masche mit B_V_torque, L_inertia, R_loss und V_SENSE_2](images/motor_ersatzbild.svg){fig-alt="KiCad-Blatt MotorModell: oben die Klemme M_In, unten M_Out. In der Mitte von M_In nach M_Out die Reihenschaltung L_Motor 50 µH, R_Motor 5,5 Ω, die gesteuerte Quelle Back_emf mit 900u*i(V_sense_2), darunter V_SENSE_1 mit 0 V. Links davon R_Motor_2 5,5 Ω und L_Motor_2 0,3 mH, dazwischen der Knoten UL_Motor. Rechts eine eigene Masche von M_Out über B_V_torque mit i(V_sense_1)*900u, L_inertia 15 n, R_loss 300n zurück nach M_Out, mit V_SENSE_2 0 V am Fußpunkt"}
+
+Drei Gruppen:
+
+- **Ankerzweig A** – `L_Motor`, `R_Motor` und die Gegenspannungsquelle
+  `Back_emf` in Reihe. Das ist die Wicklung: Induktivität, ohmscher Widerstand
+  und die Spannung, die der Drehzahl folgt.
+- **Ankerzweig B** – `R_Motor_2` und `L_Motor_2`, parallel zu Zweig A an
+  denselben Klemmen und ohne Gegenspannung. Er allein halbiert den
+  Gleichstromwiderstand der Klemmen auf 2,75 Ω. Der Knoten zwischen beiden
+  heißt `UL_Motor` und ist der Messpunkt `up`.
+- **Mechanische Masche** – `B_V_torque`, `L_inertia`, `R_loss` und `V_SENSE_2`,
+  eine in sich geschlossene Schleife, die nur an `M_Out` hängt. Sie belastet die
+  Klemmen nicht; sie wirkt ausschließlich über die Gegenspannung in Zweig A.
+
+| Bauteil | Wert | Rolle |
+|---|---|---|
+| `L_Motor` | 50 µH | Ankerinduktivität |
+| `R_Motor` | 5,5 Ω | Ankerwiderstand |
+| `Back_emf` | 900 µV·s/rad · i(V_SENSE_2) | Gegenspannung, folgt der Drehzahl |
+| `V_SENSE_1` | 0 V | Strommessgerät für den Ankerstrom |
+| `R_Motor_2` | 5,5 Ω | Widerstand des Parallelzweigs |
+| `L_Motor_2` | 0,3 mH | Induktivität des Parallelzweigs |
+| `L_inertia` | 15 nH | Trägheit, im Ersatzbild eine Induktivität |
+| `R_loss` | 300 nΩ | viskose Reibung, im Ersatzbild ein Widerstand |
+| `B_V_torque` | 900 µN·m/A · i(V_SENSE_1) | Antriebsmoment, folgt dem Ankerstrom |
+| `V_SENSE_2` | 0 V | Strommessgerät für die Drehzahl |
+
+Auf dem Blatt stehen die Werte in der Schreibweise des Entwurfs (`5.5R`,
+`0.3mH`, `15n`); im ausgelieferten Modell sind es reine SPICE-Zahlen (`5.5`,
+`0.3m`, `15n`).
+
+### Elektrisch rechnen, mechanisch denken
+
+Die Mechanik lässt sich nicht unmittelbar in SPICE rechnen. Das Bulletin
+behilft sich mit einer Analogie: Die mechanische Masche ist ein elektrischer
+Kreis, in dem die Spannung das Drehmoment und der Strom die Drehzahl vertritt.
+
+| Elektrische Größe im Modell | Mechanische Bedeutung |
+|---|---|
+| Spannung u | Drehmoment M |
+| Strom i | Drehzahl ω |
+| Induktivität L | Trägheit J |
+| Widerstand R | viskose Reibung b |
+
+Damit wird aus der Newtonschen Gleichung eine Maschengleichung, und die beiden
+Bauteile bekommen ihre Rollen: `L_inertia` verzögert jede Änderung der Drehzahl,
+`R_loss` bremst sie proportional zur Drehzahl. Im Modell gilt dabei: 1 V
+entspricht 1 N·m, 1 A entspricht 1 rad/s; die Bauteilwerte 15 nH und 300 nΩ
+stehen für Trägheit und Reibung.
+
+M = b · ω + J · dω/dt entspricht u = R · i + L · di/dt
+
+Das Verhältnis der beiden ist die mechanische Zeitkonstante:
+
+τ = J/Bfric = 15 nH / 300 nΩ = 50 ms
+
+Der Zahlenwert von `Bfric` bestimmt zusammen mit `Kt` auch die Drehzahl, die sich
+bei einem gegebenen Strom einstellt: im Beharrungszustand ist
+ω = Kt · i / Bfric. Die Konstanten sind also keine Physik einer bestimmten
+Maschine, sondern eine Skalierung, die das Modell so dimensioniert, dass 12 V
+eine plausible Drehzahl ergeben.
+
+### Die Kopplung wirkt in beide Richtungen
+
+Zwei gesteuerte Quellen verbinden die beiden Welten, und beide benutzen
+denselben Faktor 900 µ:
+
+- `Back_emf` erzeugt in Zweig A die Gegenspannung `Ke · i(V_SENSE_2)`, also
+  proportional zur Drehzahl.
+- `B_V_torque` treibt die mechanische Masche mit `Kt · i(V_SENSE_1)`, also
+  proportional zum Ankerstrom.
+
+Weil beide Richtungen denselben Faktor verwenden, ist die Wandlung verlustfrei
+und umkehrbar: Das Modell kann auch generatorisch bremsen – genau das passiert
+im Freilauf, wenn der Strom über die Diode zurückfließt.
+
+::: callout-warning
+### Beide Faktoren nur gemeinsam ändern
+
+`Ke` und `Kt` stehen in zwei verschiedenen Quellen. Ändert man nur eine, ist das
+Modell nicht mehr reziprok: Es entsteht oder verschwindet Energie, und die
+Simulation wird unsinnig. Ändere immer beide.
+:::
+
+### Was das Modell vorhersagt
+
+Im Beharrungszustand wirkt die Gegen-EMK wie ein zusätzlicher Widerstand in
+Reihe zur Wicklung:
+
+u_emf = Ke · ω = (Ke · Kt / Bfric) · i = 2,7 Ω · i
+
+Bei 12 V Gleichspannung schwingt der Ankerstrom deshalb nicht auf
+12 V / 5,5 Ω = 2,2 A ein, sondern auf 12 V / (5,5 Ω + 2,7 Ω) = 1,46 A; die
+Drehzahl landet bei u_emf / Ke = 3,95 V / 900 µV·s/rad = 4,4 · 10³ rad/s, also
+rund 42 000 min⁻¹. Der Leerlaufstrom ist aus demselben Grund nicht null: Die
+Reibung braucht ein Moment, und das Moment braucht einen Strom.
+
+Im PWM-Betrieb dieses Beitrags gilt dasselbe mit der mittleren
+Klemmenspannung. Über die letzte Periode (90 … 100 ms) gemittelt geht die
+elektrische Masche auf: 5,5 Ω · 0,8 A + 1,97 V = 6,4 V. Die Maschine ist zu
+diesem Zeitpunkt noch nicht eingeschwungen – der quasistationäre Wert läge bei
+2,4 · 10³ rad/s.
+
+### Vom Blatt zum fertigen Bauteil
+
+Das Blatt ist ein Unterschaltblatt: zehn lose Bauteile, keine Analyse und als
+Messgrößen nur Ausdrücke wie `i(V_SENSE_1)` oder `V(UL_Motor)`. Für den Kurs
+wurde daraus ein einziges Bauteil: das Subcircuit `MOTOR_DC` in der Datei
+`motor_dc.lib`, gezeichnet als Symbol `Motor_DC`. Dabei kam über das Blatt
+hinaus dazu:
+
+| Auf dem Blatt | Im Subcircuit | Parameter |
+|---|---|---|
+| `R_Motor` | `R_a` | `Ra` = 5,5 Ω |
+| `L_Motor` | `L_a` | `La` = 50 µH |
+| `Back_emf` | `B_emf`, liest `V(w)` | `Ke` = 900 µV·s/rad |
+| `V_SENSE_1` | `V_a`, 0 V | – |
+| `B_V_torque` | `B_tq` | `Kt` = 900 µN·m/A |
+| `L_inertia` | `L_j` | `J` = 15 nH |
+| `R_loss` | `R_fric` | `Bfric` = 300 nΩ |
+| `V_SENSE_2` | `V_w`, 0 V | – |
+| `R_Motor_2`, `L_Motor_2` | `R_p`, `L_p` | `Rp` = 5,5 Ω, `Lp` = 0,3 mH |
+
+::: callout-note
+### Der Kommentar im Kopf der Modelldatei
+
+Der Kommentar oben in `motor_dc.lib` nennt `J` eine Kapazität in F und `Bfric`
+einen Leitwert in S. Verdrahtet sind in derselben Datei eine Induktivität mit
+15 nH und ein Widerstand mit 300 nΩ – und ausgeführt wird die Verdrahtung, nicht
+der Kommentar. Für die Einheiten dieses Beitrags gilt deshalb H und Ω, so wie es
+die Analogie des Bulletins und das Modellblatt vorgeben.
+:::
+
+Die Messgrößen des Blatts sind im Bauteil fünf Anschlüsse:
+
+| Auf dem Blatt abgelesen | Im Bauteil |
+|---|---|
+| `i(V_SENSE_1)` | `V(/ia)` |
+| `i(V_SENSE_2)` | `V(/w)` |
+| Spannung an `Back_emf` | `V(/emf)` |
+| `Kt · i(V_SENSE_1)` | `V(/tq)` |
+| `V(UL_Motor)` | `V(/up)` |
+
+- Jede dieser fünf Größen ist im Subcircuit ein eigener Knoten, den eine Quelle
+  gegen 0 hält und die keinen Strom zieht. Deshalb darf der Pin offen bleiben,
+  und ein Verbraucher am Pin zieht seinen Strom über diese Quelle, nie über die
+  Maschine.
+- Alle acht Konstanten sind Parameter des Subcircuits und stehen zusätzlich im
+  Feld `Sim.Params` des Symbols – was dort steht, gilt für diese eine Instanz.
+- Das Symbol ist KiCads Motorzeichnung, ergänzt um das Kästchen mit den fünf
+  Messpins; `Sim.Pins` verbindet die Pin-Nummern mit den Knotennamen des
+  Subcircuits (`1=M_In`, `3=w` und so weiter).
+- Ein Test vergleicht das Subcircuit Element für Element mit der Netzliste des
+  Blatts; eine geänderte Zahl fällt dort auf, statt still das Verhalten zu
+  verschieben.
+- Ein Messpin braucht im Schaltplan einen kurzen Draht mit Label, sonst heißt
+  das Netz `unconnected-(M1-w-Pad3)` und der Simulator bietet nur den
+  Pin-Strom an. Das Symbol ungespiegelt platzieren, sonst wandern die Pins auf
+  die andere Seite und die Stummel hängen in der Luft.
+
+### Grenzen des Modells
+
+- **linear** – keine Sättigung des Magnetkreises, `Ke` und `Kt` hängen nicht vom
+  Strom ab
+- **kein Kommutator** – keine Rastmomente, kein Rippel durch das Bürstenfeuer
+- **keine Temperatur** – der Wicklungswiderstand bleibt konstant
+- **kein Lastmoment** – belastet wird nur über die Reibung; eine Welle mit Last
+  wäre eine zusätzliche Momentenquelle in der mechanischen Masche
+- **keine Haftreibung** – nur viskose Reibung, der Rotor läuft bei jeder noch so
+  kleinen Spannung an
+- **Zweig B ohne EMK** – ein ohmsch-induktiver Parallelpfad, keine zweite
+  Wicklung mit eigener Drehzahlspannung
+
 ## Anhang: `run_sim.py` – Diagramme aus der CSV
 
 ```{.python filename="run_sim.py"}
@@ -320,8 +525,8 @@ OUT = Path(__file__).parent / "images"
 # /tq entspricht 1 N·m.
 KE = 900e-6      # Vs/rad
 KT = 900e-6      # Nm/A
-J = 15e-9        # "F" im elektrischen Ersatzbild
-BFRIC = 300e-9   # "S" im elektrischen Ersatzbild
+J = 15e-9        # H im elektrischen Ersatzbild
+BFRIC = 300e-9   # Ω im elektrischen Ersatzbild
 TAU_MECH = J / BFRIC          # 50 ms
 
 
