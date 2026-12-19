@@ -177,6 +177,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#messgrößen-lesen" id="toc-messgrößen-lesen" class="nav-link" data-scroll-target="#messgrößen-lesen">Messgrößen lesen</a></li>
   <li><a href="#diagramme-aus-der-csv" id="toc-diagramme-aus-der-csv" class="nav-link" data-scroll-target="#diagramme-aus-der-csv">Diagramme aus der CSV</a></li>
   <li><a href="#zusammenfassung" id="toc-zusammenfassung" class="nav-link" data-scroll-target="#zusammenfassung">Zusammenfassung</a></li>
+  <li><a href="#anhang-wie-das-modell-motor_dc-rechnet" id="toc-anhang-wie-das-modell-motor_dc-rechnet" class="nav-link" data-scroll-target="#anhang-wie-das-modell-motor_dc-rechnet">Anhang: Wie das Modell Motor_DC rechnet</a>
+  <ul class="collapse">
+  <li><a href="#die-vorlage-ein-application-bulletin-kein-datenblatt" id="toc-die-vorlage-ein-application-bulletin-kein-datenblatt" class="nav-link" data-scroll-target="#die-vorlage-ein-application-bulletin-kein-datenblatt">Die Vorlage: ein Application Bulletin, kein Datenblatt</a></li>
+  <li><a href="#das-ersatzbild-auf-dem-blatt" id="toc-das-ersatzbild-auf-dem-blatt" class="nav-link" data-scroll-target="#das-ersatzbild-auf-dem-blatt">Das Ersatzbild auf dem Blatt</a></li>
+  <li><a href="#elektrisch-rechnen-mechanisch-denken" id="toc-elektrisch-rechnen-mechanisch-denken" class="nav-link" data-scroll-target="#elektrisch-rechnen-mechanisch-denken">Elektrisch rechnen, mechanisch denken</a></li>
+  <li><a href="#die-kopplung-wirkt-in-beide-richtungen" id="toc-die-kopplung-wirkt-in-beide-richtungen" class="nav-link" data-scroll-target="#die-kopplung-wirkt-in-beide-richtungen">Die Kopplung wirkt in beide Richtungen</a></li>
+  <li><a href="#was-das-modell-vorhersagt" id="toc-was-das-modell-vorhersagt" class="nav-link" data-scroll-target="#was-das-modell-vorhersagt">Was das Modell vorhersagt</a></li>
+  <li><a href="#vom-blatt-zum-fertigen-bauteil" id="toc-vom-blatt-zum-fertigen-bauteil" class="nav-link" data-scroll-target="#vom-blatt-zum-fertigen-bauteil">Vom Blatt zum fertigen Bauteil</a></li>
+  <li><a href="#grenzen-des-modells" id="toc-grenzen-des-modells" class="nav-link" data-scroll-target="#grenzen-des-modells">Grenzen des Modells</a></li>
+  </ul></li>
   <li><a href="#anhang-run_sim.py-diagramme-aus-der-csv" id="toc-anhang-run_sim.py-diagramme-aus-der-csv" class="nav-link" data-scroll-target="#anhang-run_sim.py-diagramme-aus-der-csv">Anhang: <code>run_sim.py</code> – Diagramme aus der CSV</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/edit/main/posts/14-kicad-Motormodel/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/alfred-hermes-bot/kicad-blog/blob/main/posts/14-kicad-Motormodel/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -351,13 +361,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>J</code></td>
-<td>15 nF</td>
-<td>Trägheit, im Ersatzbild eine Kapazität</td>
+<td>15 nH</td>
+<td>Trägheit, im Ersatzbild eine Induktivität</td>
 </tr>
 <tr class="even">
 <td><code>Bfric</code></td>
-<td>300 nS</td>
-<td>Reibung, im Ersatzbild ein Leitwert</td>
+<td>300 nΩ</td>
+<td>Reibung, im Ersatzbild ein Widerstand</td>
 </tr>
 <tr class="odd">
 <td><code>Rp</code></td>
@@ -377,11 +387,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Warum F und S bei J und Bfric?
+<span class="screen-reader-only">Note</span>Warum H und Ω bei J und Bfric?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Die Mechanik wird im Modell elektrisch nachgebildet: Das Drehmoment ist ein Strom, die Drehzahl eine Spannung. Dann wirkt die Trägheit wie eine Kapazität (15 nF) und die Reibung wie ein Leitwert (300 nS). Das Verhältnis beider ergibt die mechanische Zeitkonstante: τ = J/Bfric = 50 ms. Genau das siehst du später im Anlaufdiagramm.</p>
+<p>Die Mechanik wird im Modell elektrisch nachgebildet: Das Drehmoment ist eine Spannung, die Drehzahl ein Strom. Dann wirkt die Trägheit wie eine Induktivität (15 nH) und die Reibung wie ein Widerstand (300 nΩ). Das Verhältnis beider ergibt die mechanische Zeitkonstante: τ = J/Bfric = 50 ms. Genau das siehst du später im Anlaufdiagramm.</p>
 </div>
 </div>
 </section>
@@ -632,6 +642,296 @@ Diagramme geschrieben nach images/</code></pre>
 </ul>
 <p>Wer das Modell für eine andere Maschine braucht, ändert <code>Ke</code>, <code>Kt</code>, <code>Ra</code> und <code>La</code> und lässt die Mechanik zunächst stehen; erst wenn auch das Anlaufverhalten stimmen soll, kommen <code>J</code> und <code>Bfric</code> dazu.</p>
 </section>
+<section id="anhang-wie-das-modell-motor_dc-rechnet" class="level2">
+<h2 class="anchored" data-anchor-id="anhang-wie-das-modell-motor_dc-rechnet">Anhang: Wie das Modell Motor_DC rechnet</h2>
+<p>Hinter dem Symbol steckt kein schwarzer Kasten, sondern ein Ersatzschaltbild aus zehn Simulationsbauteilen: zwei elektrische Zweige an den Klemmen und eine Masche, die die Mechanik nachbildet. Dieser Anhang zeigt, woher die Werte stammen, wie die drei Gruppen zusammenhängen und was zwischen dem ersten Entwurf und dem ausgelieferten Bauteil noch dazukam.</p>
+<section id="die-vorlage-ein-application-bulletin-kein-datenblatt" class="level3">
+<h3 class="anchored" data-anchor-id="die-vorlage-ein-application-bulletin-kein-datenblatt">Die Vorlage: ein Application Bulletin, kein Datenblatt</h3>
+<p>Das Modell beschreibt keinen bestimmten Motor, sondern eine didaktische Gleichstrommaschine mit frei gewählten Konstanten. Die Vorlage ist ein Application Bulletin über SPICE-Motormodelle; die Quellenangabe steht als Textnotiz oben links auf dem Blatt <code>MotorModell.kicad_sch</code>:</p>
+<blockquote class="blockquote">
+<p>Precision Microdrives, Application Bulletin AB-025: <em>Using SPICE To Model DC Motors</em>, <a href="https://www.precisionmicrodrives.com/ab-025" class="uri">https://www.precisionmicrodrives.com/ab-025</a>, abgerufen am 19.12.2026.</p>
+</blockquote>
+<p>Der Abgleich mit der abgerufenen Seite bestätigt das Blatt in drei Punkten:</p>
+<ul>
+<li>Die Parameterliste ist wörtlich übernommen: <code>K_t = 900u</code>, <code>K_EMF = 900u</code>, <code>L_Motor = 50u</code>, <code>R_motor = 5.5</code>, <code>R_loss = 300n</code>, <code>L_inertia = 15n</code>.</li>
+<li>Die beiden 0-V-Quellen sind dort genauso erklärt: Sie ändern nichts am Verhalten, sie machen nur Ströme ablesbar – in SPICE ist der Zweigstrom einer Spannungsquelle direkt zugänglich.</li>
+<li>Die Zuordnung elektrisch/mechanisch im nächsten Abschnitt ist die Tabelle des Bulletins.</li>
+</ul>
+</section>
+<section id="das-ersatzbild-auf-dem-blatt" class="level3">
+<h3 class="anchored" data-anchor-id="das-ersatzbild-auf-dem-blatt">Das Ersatzbild auf dem Blatt</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/motor_ersatzbild.svg" class="img-fluid figure-img" alt="KiCad-Blatt MotorModell: oben die Klemme M_In, unten M_Out. In der Mitte von M_In nach M_Out die Reihenschaltung L_Motor 50 µH, R_Motor 5,5 Ω, die gesteuerte Quelle Back_emf mit 900u*i(V_sense_2), darunter V_SENSE_1 mit 0 V. Links davon R_Motor_2 5,5 Ω und L_Motor_2 0,3 mH, dazwischen der Knoten UL_Motor. Rechts eine eigene Masche von M_Out über B_V_torque mit i(V_sense_1)*900u, L_inertia 15 n, R_loss 300n zurück nach M_Out, mit V_SENSE_2 0 V am Fußpunkt"></p>
+<figcaption>Ersatzschaltbild des Motormodells: Klemmen M_In und M_Out, dazwischen der Ankerzweig mit L_Motor, R_Motor, Back_emf und V_SENSE_1, links der Parallelzweig mit R_Motor_2 und L_Motor_2, rechts die mechanische Masche mit B_V_torque, L_inertia, R_loss und V_SENSE_2</figcaption>
+</figure>
+</div>
+<p>Drei Gruppen:</p>
+<ul>
+<li><strong>Ankerzweig A</strong> – <code>L_Motor</code>, <code>R_Motor</code> und die Gegenspannungsquelle <code>Back_emf</code> in Reihe. Das ist die Wicklung: Induktivität, ohmscher Widerstand und die Spannung, die der Drehzahl folgt.</li>
+<li><strong>Ankerzweig B</strong> – <code>R_Motor_2</code> und <code>L_Motor_2</code>, parallel zu Zweig A an denselben Klemmen und ohne Gegenspannung. Er allein halbiert den Gleichstromwiderstand der Klemmen auf 2,75 Ω. Der Knoten zwischen beiden heißt <code>UL_Motor</code> und ist der Messpunkt <code>up</code>.</li>
+<li><strong>Mechanische Masche</strong> – <code>B_V_torque</code>, <code>L_inertia</code>, <code>R_loss</code> und <code>V_SENSE_2</code>, eine in sich geschlossene Schleife, die nur an <code>M_Out</code> hängt. Sie belastet die Klemmen nicht; sie wirkt ausschließlich über die Gegenspannung in Zweig A.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bauteil</th>
+<th>Wert</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>L_Motor</code></td>
+<td>50 µH</td>
+<td>Ankerinduktivität</td>
+</tr>
+<tr class="even">
+<td><code>R_Motor</code></td>
+<td>5,5 Ω</td>
+<td>Ankerwiderstand</td>
+</tr>
+<tr class="odd">
+<td><code>Back_emf</code></td>
+<td>900 µV·s/rad · i(V_SENSE_2)</td>
+<td>Gegenspannung, folgt der Drehzahl</td>
+</tr>
+<tr class="even">
+<td><code>V_SENSE_1</code></td>
+<td>0 V</td>
+<td>Strommessgerät für den Ankerstrom</td>
+</tr>
+<tr class="odd">
+<td><code>R_Motor_2</code></td>
+<td>5,5 Ω</td>
+<td>Widerstand des Parallelzweigs</td>
+</tr>
+<tr class="even">
+<td><code>L_Motor_2</code></td>
+<td>0,3 mH</td>
+<td>Induktivität des Parallelzweigs</td>
+</tr>
+<tr class="odd">
+<td><code>L_inertia</code></td>
+<td>15 nH</td>
+<td>Trägheit, im Ersatzbild eine Induktivität</td>
+</tr>
+<tr class="even">
+<td><code>R_loss</code></td>
+<td>300 nΩ</td>
+<td>viskose Reibung, im Ersatzbild ein Widerstand</td>
+</tr>
+<tr class="odd">
+<td><code>B_V_torque</code></td>
+<td>900 µN·m/A · i(V_SENSE_1)</td>
+<td>Antriebsmoment, folgt dem Ankerstrom</td>
+</tr>
+<tr class="even">
+<td><code>V_SENSE_2</code></td>
+<td>0 V</td>
+<td>Strommessgerät für die Drehzahl</td>
+</tr>
+</tbody>
+</table>
+<p>Auf dem Blatt stehen die Werte in der Schreibweise des Entwurfs (<code>5.5R</code>, <code>0.3mH</code>, <code>15n</code>); im ausgelieferten Modell sind es reine SPICE-Zahlen (<code>5.5</code>, <code>0.3m</code>, <code>15n</code>).</p>
+</section>
+<section id="elektrisch-rechnen-mechanisch-denken" class="level3">
+<h3 class="anchored" data-anchor-id="elektrisch-rechnen-mechanisch-denken">Elektrisch rechnen, mechanisch denken</h3>
+<p>Die Mechanik lässt sich nicht unmittelbar in SPICE rechnen. Das Bulletin behilft sich mit einer Analogie: Die mechanische Masche ist ein elektrischer Kreis, in dem die Spannung das Drehmoment und der Strom die Drehzahl vertritt.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Elektrische Größe im Modell</th>
+<th>Mechanische Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Spannung u</td>
+<td>Drehmoment M</td>
+</tr>
+<tr class="even">
+<td>Strom i</td>
+<td>Drehzahl ω</td>
+</tr>
+<tr class="odd">
+<td>Induktivität L</td>
+<td>Trägheit J</td>
+</tr>
+<tr class="even">
+<td>Widerstand R</td>
+<td>viskose Reibung b</td>
+</tr>
+</tbody>
+</table>
+<p>Damit wird aus der Newtonschen Gleichung eine Maschengleichung, und die beiden Bauteile bekommen ihre Rollen: <code>L_inertia</code> verzögert jede Änderung der Drehzahl, <code>R_loss</code> bremst sie proportional zur Drehzahl. Im Modell gilt dabei: 1 V entspricht 1 N·m, 1 A entspricht 1 rad/s; die Bauteilwerte 15 nH und 300 nΩ stehen für Trägheit und Reibung.</p>
+<p>M = b · ω + J · dω/dt entspricht u = R · i + L · di/dt</p>
+<p>Das Verhältnis der beiden ist die mechanische Zeitkonstante:</p>
+<p>τ = J/Bfric = 15 nH / 300 nΩ = 50 ms</p>
+<p>Der Zahlenwert von <code>Bfric</code> bestimmt zusammen mit <code>Kt</code> auch die Drehzahl, die sich bei einem gegebenen Strom einstellt: im Beharrungszustand ist ω = Kt · i / Bfric. Die Konstanten sind also keine Physik einer bestimmten Maschine, sondern eine Skalierung, die das Modell so dimensioniert, dass 12 V eine plausible Drehzahl ergeben.</p>
+</section>
+<section id="die-kopplung-wirkt-in-beide-richtungen" class="level3">
+<h3 class="anchored" data-anchor-id="die-kopplung-wirkt-in-beide-richtungen">Die Kopplung wirkt in beide Richtungen</h3>
+<p>Zwei gesteuerte Quellen verbinden die beiden Welten, und beide benutzen denselben Faktor 900 µ:</p>
+<ul>
+<li><code>Back_emf</code> erzeugt in Zweig A die Gegenspannung <code>Ke · i(V_SENSE_2)</code>, also proportional zur Drehzahl.</li>
+<li><code>B_V_torque</code> treibt die mechanische Masche mit <code>Kt · i(V_SENSE_1)</code>, also proportional zum Ankerstrom.</li>
+</ul>
+<p>Weil beide Richtungen denselben Faktor verwenden, ist die Wandlung verlustfrei und umkehrbar: Das Modell kann auch generatorisch bremsen – genau das passiert im Freilauf, wenn der Strom über die Diode zurückfließt.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Beide Faktoren nur gemeinsam ändern
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Ke</code> und <code>Kt</code> stehen in zwei verschiedenen Quellen. Ändert man nur eine, ist das Modell nicht mehr reziprok: Es entsteht oder verschwindet Energie, und die Simulation wird unsinnig. Ändere immer beide.</p>
+</div>
+</div>
+</section>
+<section id="was-das-modell-vorhersagt" class="level3">
+<h3 class="anchored" data-anchor-id="was-das-modell-vorhersagt">Was das Modell vorhersagt</h3>
+<p>Im Beharrungszustand wirkt die Gegen-EMK wie ein zusätzlicher Widerstand in Reihe zur Wicklung:</p>
+<p>u_emf = Ke · ω = (Ke · Kt / Bfric) · i = 2,7 Ω · i</p>
+<p>Bei 12 V Gleichspannung schwingt der Ankerstrom deshalb nicht auf 12 V / 5,5 Ω = 2,2 A ein, sondern auf 12 V / (5,5 Ω + 2,7 Ω) = 1,46 A; die Drehzahl landet bei u_emf / Ke = 3,95 V / 900 µV·s/rad = 4,4 · 10³ rad/s, also rund 42 000 min⁻¹. Der Leerlaufstrom ist aus demselben Grund nicht null: Die Reibung braucht ein Moment, und das Moment braucht einen Strom.</p>
+<p>Im PWM-Betrieb dieses Beitrags gilt dasselbe mit der mittleren Klemmenspannung. Über die letzte Periode (90 … 100 ms) gemittelt geht die elektrische Masche auf: 5,5 Ω · 0,8 A + 1,97 V = 6,4 V. Die Maschine ist zu diesem Zeitpunkt noch nicht eingeschwungen – der quasistationäre Wert läge bei 2,4 · 10³ rad/s.</p>
+</section>
+<section id="vom-blatt-zum-fertigen-bauteil" class="level3">
+<h3 class="anchored" data-anchor-id="vom-blatt-zum-fertigen-bauteil">Vom Blatt zum fertigen Bauteil</h3>
+<p>Das Blatt ist ein Unterschaltblatt: zehn lose Bauteile, keine Analyse und als Messgrößen nur Ausdrücke wie <code>i(V_SENSE_1)</code> oder <code>V(UL_Motor)</code>. Für den Kurs wurde daraus ein einziges Bauteil: das Subcircuit <code>MOTOR_DC</code> in der Datei <code>motor_dc.lib</code>, gezeichnet als Symbol <code>Motor_DC</code>. Dabei kam über das Blatt hinaus dazu:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Auf dem Blatt</th>
+<th>Im Subcircuit</th>
+<th>Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>R_Motor</code></td>
+<td><code>R_a</code></td>
+<td><code>Ra</code> = 5,5 Ω</td>
+</tr>
+<tr class="even">
+<td><code>L_Motor</code></td>
+<td><code>L_a</code></td>
+<td><code>La</code> = 50 µH</td>
+</tr>
+<tr class="odd">
+<td><code>Back_emf</code></td>
+<td><code>B_emf</code>, liest <code>V(w)</code></td>
+<td><code>Ke</code> = 900 µV·s/rad</td>
+</tr>
+<tr class="even">
+<td><code>V_SENSE_1</code></td>
+<td><code>V_a</code>, 0 V</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td><code>B_V_torque</code></td>
+<td><code>B_tq</code></td>
+<td><code>Kt</code> = 900 µN·m/A</td>
+</tr>
+<tr class="even">
+<td><code>L_inertia</code></td>
+<td><code>L_j</code></td>
+<td><code>J</code> = 15 nH</td>
+</tr>
+<tr class="odd">
+<td><code>R_loss</code></td>
+<td><code>R_fric</code></td>
+<td><code>Bfric</code> = 300 nΩ</td>
+</tr>
+<tr class="even">
+<td><code>V_SENSE_2</code></td>
+<td><code>V_w</code>, 0 V</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td><code>R_Motor_2</code>, <code>L_Motor_2</code></td>
+<td><code>R_p</code>, <code>L_p</code></td>
+<td><code>Rp</code> = 5,5 Ω, <code>Lp</code> = 0,3 mH</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Der Kommentar im Kopf der Modelldatei
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Der Kommentar oben in <code>motor_dc.lib</code> nennt <code>J</code> eine Kapazität in F und <code>Bfric</code> einen Leitwert in S. Verdrahtet sind in derselben Datei eine Induktivität mit 15 nH und ein Widerstand mit 300 nΩ – und ausgeführt wird die Verdrahtung, nicht der Kommentar. Für die Einheiten dieses Beitrags gilt deshalb H und Ω, so wie es die Analogie des Bulletins und das Modellblatt vorgeben.</p>
+</div>
+</div>
+<p>Die Messgrößen des Blatts sind im Bauteil fünf Anschlüsse:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Auf dem Blatt abgelesen</th>
+<th>Im Bauteil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>i(V_SENSE_1)</code></td>
+<td><code>V(/ia)</code></td>
+</tr>
+<tr class="even">
+<td><code>i(V_SENSE_2)</code></td>
+<td><code>V(/w)</code></td>
+</tr>
+<tr class="odd">
+<td>Spannung an <code>Back_emf</code></td>
+<td><code>V(/emf)</code></td>
+</tr>
+<tr class="even">
+<td><code>Kt · i(V_SENSE_1)</code></td>
+<td><code>V(/tq)</code></td>
+</tr>
+<tr class="odd">
+<td><code>V(UL_Motor)</code></td>
+<td><code>V(/up)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Jede dieser fünf Größen ist im Subcircuit ein eigener Knoten, den eine Quelle gegen 0 hält und die keinen Strom zieht. Deshalb darf der Pin offen bleiben, und ein Verbraucher am Pin zieht seinen Strom über diese Quelle, nie über die Maschine.</li>
+<li>Alle acht Konstanten sind Parameter des Subcircuits und stehen zusätzlich im Feld <code>Sim.Params</code> des Symbols – was dort steht, gilt für diese eine Instanz.</li>
+<li>Das Symbol ist KiCads Motorzeichnung, ergänzt um das Kästchen mit den fünf Messpins; <code>Sim.Pins</code> verbindet die Pin-Nummern mit den Knotennamen des Subcircuits (<code>1=M_In</code>, <code>3=w</code> und so weiter).</li>
+<li>Ein Test vergleicht das Subcircuit Element für Element mit der Netzliste des Blatts; eine geänderte Zahl fällt dort auf, statt still das Verhalten zu verschieben.</li>
+<li>Ein Messpin braucht im Schaltplan einen kurzen Draht mit Label, sonst heißt das Netz <code>unconnected-(M1-w-Pad3)</code> und der Simulator bietet nur den Pin-Strom an. Das Symbol ungespiegelt platzieren, sonst wandern die Pins auf die andere Seite und die Stummel hängen in der Luft.</li>
+</ul>
+</section>
+<section id="grenzen-des-modells" class="level3">
+<h3 class="anchored" data-anchor-id="grenzen-des-modells">Grenzen des Modells</h3>
+<ul>
+<li><strong>linear</strong> – keine Sättigung des Magnetkreises, <code>Ke</code> und <code>Kt</code> hängen nicht vom Strom ab</li>
+<li><strong>kein Kommutator</strong> – keine Rastmomente, kein Rippel durch das Bürstenfeuer</li>
+<li><strong>keine Temperatur</strong> – der Wicklungswiderstand bleibt konstant</li>
+<li><strong>kein Lastmoment</strong> – belastet wird nur über die Reibung; eine Welle mit Last wäre eine zusätzliche Momentenquelle in der mechanischen Masche</li>
+<li><strong>keine Haftreibung</strong> – nur viskose Reibung, der Rotor läuft bei jeder noch so kleinen Spannung an</li>
+<li><strong>Zweig B ohne EMK</strong> – ein ohmsch-induktiver Parallelpfad, keine zweite Wicklung mit eigener Drehzahlspannung</li>
+</ul>
+</section>
+</section>
 <section id="anhang-run_sim.py-diagramme-aus-der-csv" class="level2">
 <h2 class="anchored" data-anchor-id="anhang-run_sim.py-diagramme-aus-der-csv">Anhang: <code>run_sim.py</code> – Diagramme aus der CSV</h2>
 <div class="code-with-filename">
@@ -659,8 +959,8 @@ Diagramme geschrieben nach images/</code></pre>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># /tq entspricht 1 N·m.</span></span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>KE <span class="op">=</span> <span class="fl">900e-6</span>      <span class="co"># Vs/rad</span></span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>KT <span class="op">=</span> <span class="fl">900e-6</span>      <span class="co"># Nm/A</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="fl">15e-9</span>        <span class="co"># "F" im elektrischen Ersatzbild</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>BFRIC <span class="op">=</span> <span class="fl">300e-9</span>   <span class="co"># "S" im elektrischen Ersatzbild</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="fl">15e-9</span>        <span class="co"># H im elektrischen Ersatzbild</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>BFRIC <span class="op">=</span> <span class="fl">300e-9</span>   <span class="co"># Ω im elektrischen Ersatzbild</span></span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>TAU_MECH <span class="op">=</span> J <span class="op">/</span> BFRIC          <span class="co"># 50 ms</span></span>
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
